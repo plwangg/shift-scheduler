@@ -525,6 +525,27 @@ body.mode-mobile #fairnessCards{display:flex;flex-direction:column;gap:8px;margi
 body.mode-mobile .p2-person-row{flex-direction:column;align-items:stretch}
 body.mode-mobile .p2-person-controls{width:100%}
 
+
+/* Headcount scaling & dynamic capacity UI */
+.cap-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cap-pill{flex:1;min-width:170px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12px;line-height:1.5}
+.cap-pill strong{display:block;font-size:13px;color:var(--ink)}
+.cap-pill .cap-shifts{color:var(--muted);font-size:11px;margin-top:2px}
+.cap-pill.warn{background:#fffbeb;border-color:#fcd34d}
+.cap-pill.over{background:#fef2f2;border-color:#fca5a5}
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px}
+.cap-card{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.cap-card h4{margin:0;font-size:13px;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.cap-card label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#334155}
+.cap-card input[type="number"]{width:76px;text-align:right}
+.roster-box ul{max-height:320px;overflow-y:auto}
+.roster-box li .li-acts{display:inline-flex;align-items:center;gap:2px;flex-shrink:0}
+.roster-box li .xfer-btn{font-size:12px;padding:0 4px;border-radius:6px;color:#475569}
+.roster-box li .xfer-btn:hover{color:#1d4ed8;background:#dbeafe}
+.p2-filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;background:#f8fafc;border:1px solid var(--line);border-radius:10px}
+.p2-filter-bar input[type="text"]{min-width:150px;flex:1;max-width:240px}
+.audit-more-wrap{text-align:center;padding:12px 0 4px}
+.xfer-warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:10px;padding:8px 10px;font-size:12px;margin:8px 0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -561,10 +582,19 @@ body.mode-mobile .p2-person-controls{width:100%}
       <span class="hint">設定各組各班固定名單；儲存後會依日期的 A/B 輪班自動套入「當班應出席」（日班 A→DA、日班 B→DB、夜班 A→NA、夜班 B→NB）。</span>
     </div>
     <div class="row">
+      <input type="text" id="rosterSearch" placeholder="🔍 篩選人員姓名..." maxlength="30" style="width:180px">
       <button type="button" id="btnSample">載入範例測試名單</button>
       <button type="button" id="btnClearRoster" class="danger">清空所有名單</button>
       <span class="hint" id="rosterState"></span>
     </div>
+    <div id="rosterCapStrip" class="cap-strip"></div>
+  </div>
+  <div class="panel" id="staffingCapsPanel">
+    <div class="row" style="justify-content:space-between">
+      <strong>📊 各組每班人數基準與編制上限（支援動態擴編至 300+ 人）</strong>
+      <span class="hint">「最低在場」用於人力不足警示；「編制上限」設為 0 表示不限制</span>
+    </div>
+    <div id="staffingCapsGrid" class="cap-grid"></div>
   </div>
   <div id="rosterGroups"></div>
   <div class="panel" id="p2ConfigPanel">
@@ -589,15 +619,21 @@ body.mode-mobile .p2-person-controls{width:100%}
     <div class="p2-sec-box">
       <strong>👥 輪班人員權限、戰力等級（資深／普通／新人）與 Recipe 機台資格（BBP／EL／Voya）</strong>
       <span class="hint">點擊 Recipe 組員的 BBP／EL／Voya 可複選負責機台；若組員忘記個人 4 碼 PIN，可按「🔄 重設 PIN」一鍵清除。</span>
+      <div class="p2-filter-bar" id="p2FilterBar">
+        <input type="text" id="p2FilterSearch" placeholder="🔍 搜尋輪班人員姓名..." maxlength="30">
+        <select id="p2FilterGroup" aria-label="篩選組別"><option value="">全部組別</option><option value="Recipe">Recipe</option><option value="Inform">Inform</option><option value="Review">Review</option></select>
+        <select id="p2FilterShift" aria-label="篩選班別"><option value="">全部班別</option><option value="DA">DA</option><option value="DB">DB</option><option value="NA">NA</option><option value="NB">NB</option></select>
+        <span class="hint" id="p2FilterCount"></span>
+      </div>
       <div id="p2PersonMatrix" style="margin-top:8px"></div>
     </div>
   </div>
   <div class="panel">
     <strong>加班人數上限</strong> <span class="hint">每日每班加班上限：Review 4｜Inform 2｜Recipe 1</span>
     <div class="limits" style="margin-top:8px">
-      <label>Recipe 每日每班加班人數上限 <input type="number" min="0" max="99" id="capRecipe"></label>
-      <label>Inform 每日每班加班人數上限 <input type="number" min="0" max="99" id="capInform"></label>
-      <label>Review 每日每班加班人數上限 <input type="number" min="0" max="99" id="capReview"></label>
+      <label>Recipe 每日每班加班人數上限 <input type="number" min="0" max="999" id="capRecipe"></label>
+      <label>Inform 每日每班加班人數上限 <input type="number" min="0" max="999" id="capInform"></label>
+      <label>Review 每日每班加班人數上限 <input type="number" min="0" max="999" id="capReview"></label>
       <label>每人每月加班天數上限 <input type="number" min="0" max="31" id="capPerson"></label>
     </div>
     <p class="hint">預設每日每班加班上限：Review 4｜Inform 2｜Recipe 1（每組、每日、日班或夜班各自計算）。每人每月加班天數上限用於下方加班統計面板的警示。</p>
@@ -781,6 +817,7 @@ body.mode-mobile .p2-person-controls{width:100%}
   <div class="panel" style="overflow:auto">
     <table id="auditTable" class="audit-table"></table>
     <div id="auditCards"></div>
+    <div id="auditMoreWrap" class="audit-more-wrap"></div>
   </div>
 </section>
 
@@ -1078,6 +1115,23 @@ body.mode-mobile .p2-person-controls{width:100%}
     <button type="button" class="primary" id="snapDlgRefresh">🔄 以最新名單更新快照</button>
   </div>
 </dialog>
+<dialog id="transferDlg">
+  <h3 id="transferTitle">⇄ 調班／換組</h3>
+  <p class="hint" id="transferFromHint"></p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0">
+    <label style="font-size:13px">目標組別
+      <select id="transferGroup" style="width:100%;margin-top:4px"><option value="Recipe">Recipe</option><option value="Inform">Inform</option><option value="Review">Review</option></select>
+    </label>
+    <label style="font-size:13px">目標班別
+      <select id="transferShift" style="width:100%;margin-top:4px"><option value="DA">DA 日班A</option><option value="DB">DB 日班B</option><option value="NA">NA 夜班A</option><option value="NB">NB 夜班B</option></select>
+    </label>
+  </div>
+  <div id="transferWarn" class="xfer-warn" hidden></div>
+  <div class="dlg-actions">
+    <button type="button" id="transferCancel">取消</button>
+    <button type="button" class="primary" id="transferOk">確認調動</button>
+  </div>
+</dialog>
 <script>
 'use strict';
 /* ===================== 國定假日（2026–2027） ===================== */
@@ -1222,7 +1276,7 @@ function sanitizeConfig(raw) {
   }
   if (raw.otCap && typeof raw.otCap === 'object') for (const g of GROUPS) {
     const v = Number(raw.otCap[g]);
-    if (Number.isFinite(v) && v >= 0) c.otCap[g] = Math.min(99, Math.round(v));
+    if (Number.isFinite(v) && v >= 0) c.otCap[g] = Math.min(999, Math.round(v));
   }
   const pm = Number(raw.personMonthCap);
   if (Number.isFinite(pm) && pm >= 0) c.personMonthCap = Math.min(31, Math.round(pm));
@@ -1277,6 +1331,7 @@ function saveConfig(opts) {
     autoFreezePastMonths(prevLiveRoster);
   }
   prevLiveRoster = cloneRoster(cfg.roster);
+  if (!(opts && opts.skipReanchor)) reanchorP2ConfigIfNeeded();
   cloudNoteConfigSaved();
   try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); $('rosterState').textContent = '已儲存 ' + new Date().toLocaleTimeString('zh-TW', { hour12: false }); }
   catch (e) { $('rosterState').textContent = '⚠ 無法寫入本機儲存空間'; }
@@ -1362,7 +1417,7 @@ function expectedList(dn, g, d) {
 function presentCount(dn, g, d) { return expectedList(dn, g, d).filter(x => !x.onLeave).length; }
 function actualCount(dn, g, d) {
   const covered = leavesOf(dn, g, d).filter(hasCover).length;
-  if (!rosterHasAny()) return GROUP_BASELINE[g] - leavesOf(dn, g, d).length + covered + overtimeOf(dn, g, d).length;
+  if (!rosterHasAny()) return getGroupCap(g).min - leavesOf(dn, g, d).length + covered + overtimeOf(dn, g, d).length;
   return presentCount(dn, g, d) + covered + overtimeOf(dn, g, d).length;
 }
 
@@ -1622,16 +1677,9 @@ function renderExpectedCell(dn, g, d) {
       td.appendChild(el('div', { class: 'chip gone', title: x.name + ' 當天請假' }, [el('span', { class: 'nm', text: x.name }), el('span', { class: 'tag-leave', text: '請假' })]));
       continue;
     }
-    const chip = el('div', { class: 'chip drag', draggable: 'true', title: '拖曳到同一天「請假人員」，或點擊申請請假', 'data-name': x.name }, [
+    td.appendChild(el('div', { class: 'chip drag', draggable: 'true', title: '拖曳到同一天「請假人員」，或點擊申請請假', 'data-name': x.name, 'data-d': String(d) }, [
       el('span', { class: 'grip', text: '⋮⋮' }), el('span', { class: 'nm', text: x.name })
-    ]);
-    chip.addEventListener('dragstart', (ev) => {
-      dragCtx = { dn, g, d, name: x.name };
-      try { ev.dataTransfer.setData('text/plain', JSON.stringify(dragCtx)); ev.dataTransfer.effectAllowed = 'move'; } catch (e) {}
-    });
-    chip.addEventListener('dragend', () => { dragCtx = null; document.querySelectorAll('.dropzone').forEach(z => z.classList.remove('over', 'bad')); });
-    chip.addEventListener('click', () => openLeaveDialog(dn, g, d, x.name));
-    td.appendChild(chip);
+    ]));
   }
   return td;
 }
@@ -1720,7 +1768,7 @@ function renderGroup(dn, g) {
   sec.appendChild(el('div', { class: 'group-head' }, [
     el('h2', { text: g + ' 組' }),
     el('span', { class: 'badge', text: dnInfo.label + ' ' + dnInfo.time, style: dn === 'night' ? 'background:#4338ca' : 'background:#0f766e' }),
-    el('span', { class: 'ref', text: GROUP_INFO[g].ref + '｜每日每班加班上限 ' + cfg.otCap[g] + ' 人｜班別時間：日班 07:20–19:20｜夜班 19:20–07:20' })
+    el('span', { class: 'ref', text: groupRefText(g, monthKey) + '｜每日每班加班上限 ' + cfg.otCap[g] + ' 人｜日班 07:20–19:20｜夜班 19:20–07:20' })
   ]));
   const table = el('table');
   table.appendChild(el('thead', null, renderHeaderRow(dn)));
@@ -1741,7 +1789,7 @@ function renderGroup(dn, g) {
   for (let d = 1; d <= n; d++) {
     const a = actualCount(dn, g, d);
     const hasRoster = expectedList(dn, g, d).length > 0;
-    const low = hasRoster && a < GROUP_INFO[g].min;
+    const low = hasRoster && getGroupCap(g).min > 0 && a < getGroupCap(g).min;
     const health = evaluateShiftHealth(dn, g, d);
     const hasWarn = low || health.floorWarnings.length > 0 || health.missingTools.length > 0;
     const tdAct = el('td', { class: (colClass(d) + (hasWarn ? ' low' : '')).trim(), title: d + '日 實際出席 ' + a + ' 人' + (health.allWarnings.length ? '｜' + health.allWarnings.join('；') : '') });
@@ -1750,6 +1798,21 @@ function renderGroup(dn, g) {
     ar.appendChild(tdAct);
   }
   tb.appendChild(ar);
+  const chipFromEv = (ev) => {
+    const t = ev.target instanceof Element ? ev.target : (ev.target && ev.target.parentElement);
+    return t ? t.closest('.cat-expected .chip.drag') : null;
+  };
+  tb.addEventListener('click', (ev) => {
+    const ch = chipFromEv(ev);
+    if (ch) openLeaveDialog(dn, g, Number(ch.dataset.d), ch.dataset.name);
+  });
+  tb.addEventListener('dragstart', (ev) => {
+    const ch = chipFromEv(ev);
+    if (!ch) return;
+    dragCtx = { dn, g, d: Number(ch.dataset.d), name: ch.dataset.name };
+    try { ev.dataTransfer.setData('text/plain', JSON.stringify(dragCtx)); ev.dataTransfer.effectAllowed = 'move'; } catch (e) {}
+  });
+  tb.addEventListener('dragend', () => { dragCtx = null; document.querySelectorAll('.dropzone').forEach(z => z.classList.remove('over', 'bad')); });
   table.appendChild(tb);
   sec.appendChild(el('div', { class: 'tablewrap' }, table));
   return sec;
@@ -1830,30 +1893,108 @@ function renderSched() {
 }
 
 /* ===================== 名單頁畫面 ===================== */
+function findPersonLocations(nm, excludeG, excludeS) {
+  const hits = [];
+  for (const gx of GROUPS) for (const sx of SHIFTS) {
+    if (gx === excludeG && sx === excludeS) continue;
+    if (cfg.roster[gx][sx].some(x => sameName(x, nm))) hits.push(gx + ' ' + sx);
+  }
+  return hits;
+}
+function renderRosterCapStrip() {
+  const strip = $('rosterCapStrip'); if (!strip) return;
+  strip.textContent = '';
+  const totalShift = rosterCountIn(cfg.roster);
+  const mgrCnt = (p2Meta.managers || []).length;
+  const totalCap = GROUPS.reduce((s, g) => s + (getGroupCap(g).max > 0 ? getGroupCap(g).max * 4 : 0), 0);
+  const allHaveCap = GROUPS.every(g => getGroupCap(g).max > 0);
+  strip.appendChild(el('div', { class: 'cap-pill' }, [
+    el('strong', { text: '👥 輪班總人數 ' + totalShift + ' 人' + (allHaveCap ? ' / 上限 ' + totalCap : '') }),
+    el('div', { class: 'cap-shifts', text: (mgrCnt ? '另含非輪班管理員 ' + mgrCnt + ' 人｜' : '') + '支援 190–300+ 人彈性擴編' })
+  ]));
+  for (const g of GROUPS) {
+    const cap = getGroupCap(g);
+    const counts = SHIFTS.map(s => ({ s, n: cfg.roster[g][s].length }));
+    const gSum = counts.reduce((a, b) => a + b.n, 0);
+    const over = cap.max > 0 && counts.some(c => c.n > cap.max);
+    const low = cap.min > 0 && gSum > 0 && counts.some(c => c.n < cap.min);
+    const cls = 'cap-pill' + (over ? ' over' : (low ? ' warn' : ''));
+    const capTxt = cap.max > 0 ? (' / 上限 ' + (cap.max * 4)) : '（上限不限）';
+    strip.appendChild(el('div', { class: cls }, [
+      el('strong', { text: g + '：' + gSum + ' 人' + capTxt }),
+      el('div', { class: 'cap-shifts', text: counts.map(c => c.s + ' ' + c.n).join(' · ') + (cap.min > 0 ? '｜基準 ≥' + cap.min : '') })
+    ]));
+  }
+}
+function renderStaffingCapsPanel() {
+  const grid = $('staffingCapsGrid'); if (!grid) return;
+  grid.textContent = '';
+  for (const g of GROUPS) {
+    const cap = getGroupCap(g);
+    const gSum = SHIFTS.reduce((a, s) => a + cfg.roster[g][s].length, 0);
+    const card = el('div', { class: 'cap-card' }, [
+      el('h4', null, [el('span', { text: g + ' 組每班標準' }), el('span', { class: 'hint', text: '目前 ' + gSum + ' 人' })])
+    ]);
+    const inpMin = el('input', { type: 'number', min: '0', max: '999', value: String(cap.min), 'data-cap-g': g, 'data-cap-k': 'min' });
+    const inpMax = el('input', { type: 'number', min: '0', max: '999', value: String(cap.max), 'data-cap-g': g, 'data-cap-k': 'max' });
+    const onChg = () => {
+      if (!requireOperator()) { renderStaffingCapsPanel(); return; }
+      if (!canAdminActions()) { toast('⛔ 僅「管理員」可修改各組人數基準與上限'); renderStaffingCapsPanel(); return; }
+      const mn = Math.max(0, Math.min(999, Math.round(Number(inpMin.value) || 0)));
+      const mx = Math.max(0, Math.min(999, Math.round(Number(inpMax.value) || 0)));
+      if (!p2Meta.staffing) p2Meta.staffing = {};
+      p2Meta.staffing[g] = { min: mn, max: mx };
+      saveP2Meta(); syncP2CapsAudit();
+      renderRosterCapStrip(); renderRoster(); renderSched();
+      toast('✅ 已更新 ' + g + ' 組每班基準（最低 ' + mn + '／上限 ' + (mx || '不限') + '）');
+    };
+    inpMin.addEventListener('change', onChg);
+    inpMax.addEventListener('change', onChg);
+    card.appendChild(el('label', null, ['每班最低在場人數', inpMin]));
+    card.appendChild(el('label', null, ['每班編制上限（0=不限）', inpMax]));
+    grid.appendChild(card);
+  }
+}
 function renderRoster() {
+  renderRosterCapStrip();
+  renderStaffingCapsPanel();
+  const q = cleanName($('rosterSearch') ? $('rosterSearch').value : '').toLocaleLowerCase();
   const box = $('rosterGroups'); box.textContent = '';
   for (const g of GROUPS) {
+    const cap = getGroupCap(g);
     const sec = el('section', { class: 'group' });
-    sec.appendChild(el('div', { class: 'group-head' }, [el('h2', { text: g + ' 組' }), el('span', { class: 'ref', text: GROUP_INFO[g].ref })]));
+    sec.appendChild(el('div', { class: 'group-head' }, [el('h2', { text: g + ' 組' }), el('span', { class: 'ref', text: groupRefText(g) })]));
     const grid = el('div', { class: 'roster-grid' });
     for (const s of SHIFTS) {
       const rb = el('div', { class: 'roster-box', 'data-roster': g + '-' + s });
       const list = cfg.roster[g][s];
-      rb.appendChild(el('h3', null, [SHIFT_LABEL[s] + ' ', el('span', { class: 'hint', text: '（' + list.length + ' 人）' }), ' ',
+      const shown = q ? list.filter(nm => nm.toLocaleLowerCase().includes(q)) : list;
+      const capSuffix = cap.max > 0 ? (' / 上限 ' + cap.max) : '';
+      const overCap = cap.max > 0 && list.length > cap.max;
+      const countLbl = '（' + (q ? (shown.length + '/' + list.length) : list.length) + ' 人' + capSuffix + (overCap ? ' ⚠超額' : '') + '）';
+      rb.appendChild(el('h3', null, [SHIFT_LABEL[s] + ' ', el('span', { class: 'hint', style: overCap ? 'color:#dc2626;font-weight:700' : '', text: countLbl }), ' ',
         el('button', { type: 'button', class: 'danger', text: '清空此班', style: 'font-size:11px;padding:1px 6px;float:right', onclick: () => {
           if (!cfg.roster[g][s].length) return;
           if (!requireOperator()) return;
+          if (!canAdminActions()) { toast('⛔ 僅「管理員」可修改名單'); return; }
           if (!confirm('確定清空 ' + g + ' ' + SHIFT_LABEL[s] + ' 的名單嗎？（可用「復原」還原）')) return;
           pushUndo(); cfg.roster[g][s] = []; saveConfig(); renderRoster();
           logAudit('修改名單', '清空 ' + g + ' ' + SHIFT_LABEL[s] + ' 名單', { group: g, shift: s, month: '' });
         } })]));
       const ul = el('ul');
-      if (!list.length) ul.appendChild(el('li', { class: 'hint', text: '（尚無人員）', style: 'background:transparent' }));
-      for (const nm of list) ul.appendChild(el('li', null, [el('span', { text: nm }), xButton('移除 ' + nm, () => {
-        if (!requireOperator()) return;
-        pushUndo(); cfg.roster[g][s] = cfg.roster[g][s].filter(x => !sameName(x, nm)); saveConfig(); renderRoster();
-        logAudit('修改名單', g + ' ' + SHIFT_LABEL[s] + '：移除 ' + nm, { group: g, shift: s, month: '' });
-      })]));
+      if (!shown.length) ul.appendChild(el('li', { class: 'hint', text: q ? '（無符合人員）' : '（尚無人員）', style: 'background:transparent' }));
+      for (const nm of shown) ul.appendChild(el('li', null, [
+        el('span', { text: nm }),
+        el('span', { class: 'li-acts' }, [
+          el('button', { type: 'button', class: 'xfer-btn', title: '調班／換組 ' + nm, text: '⇄', onclick: () => openTransferDialog(g, s, nm) }),
+          xButton('移除 ' + nm, () => {
+            if (!requireOperator()) return;
+            if (!canAdminActions()) { toast('⛔ 僅「管理員」可修改名單'); return; }
+            pushUndo(); cfg.roster[g][s] = cfg.roster[g][s].filter(x => !sameName(x, nm)); saveConfig(); renderRoster();
+            logAudit('修改名單', g + ' ' + SHIFT_LABEL[s] + '：移除 ' + nm, { group: g, shift: s, month: '' });
+          })
+        ])
+      ]));
       rb.appendChild(ul);
       const inp = el('input', { type: 'text', placeholder: '輸入姓名', maxlength: '30', 'aria-label': g + ' ' + s + ' 新增姓名' });
       const addOne = () => {
@@ -1861,13 +2002,23 @@ function renderRoster() {
         if (!names.length) return;
         let added = 0;
         if (!requireOperator()) return;
+        if (!canAdminActions()) { toast('⛔ 僅「管理員」可修改名單'); return; }
         pushUndo();
-        for (const nm of names) if (!cfg.roster[g][s].some(x => sameName(x, nm))) { cfg.roster[g][s].push(nm); added++; }
+        const crossDups = [];
+        for (const nm of names) {
+          if (!cfg.roster[g][s].some(x => sameName(x, nm))) {
+            const loc = findPersonLocations(nm, g, s);
+            if (loc.length) crossDups.push(nm + '(' + loc.join('/') + ')');
+            cfg.roster[g][s].push(nm); added++;
+          }
+        }
         if (added) logAudit('修改名單', g + ' ' + SHIFT_LABEL[s] + '：新增 ' + names.join('、'), { group: g, shift: s, month: '' });
         inp.value = ''; saveConfig(); renderRoster();
         const again = document.querySelector('[data-roster="' + g + '-' + s + '"] .add input');
         if (again) again.focus();
         if (!added) toast('名單中已有相同姓名');
+        else if (crossDups.length) toast('⚠️ 已加入，但提醒同姓名亦存在於：' + crossDups.join('、') + '（同名建議加註工號後碼）');
+        else if (cap.max > 0 && cfg.roster[g][s].length > cap.max) toast('⚠️ 已加入，但 ' + g + ' ' + s + ' 已超過編制上限（' + cfg.roster[g][s].length + '/' + cap.max + '）');
       };
       inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addOne(); } });
       rb.appendChild(el('div', { class: 'add' }, [inp, el('button', { type: 'button', text: '新增', onclick: addOne })]));
@@ -1877,18 +2028,22 @@ function renderRoster() {
           const names = splitNames(ta.value); let added = 0;
           if (!names.length) return;
           if (!requireOperator()) return;
+          if (!canAdminActions()) { toast('⛔ 僅「管理員」可修改名單'); return; }
           pushUndo();
           for (const nm of names) if (!cfg.roster[g][s].some(x => sameName(x, nm))) { cfg.roster[g][s].push(nm); added++; }
-          saveConfig(); renderRoster(); toast('已加入 ' + added + ' 人');
-          if (added) logAudit('修改名單', g + ' ' + SHIFT_LABEL[s] + '：批次加入 ' + added + ' 人（' + names.join('、') + '）', { group: g, shift: s, month: '' });
+          saveConfig(); renderRoster();
+          const overMsg = (cap.max > 0 && cfg.roster[g][s].length > cap.max) ? ('（⚠已超過上限 ' + cap.max + ' 人）') : '';
+          toast('已加入 ' + added + ' 人' + overMsg);
+          if (added) logAudit('修改名單', g + ' ' + SHIFT_LABEL[s] + '：批次加入 ' + added + ' 人（' + names.slice(0, 15).join('、') + (names.length > 15 ? '…等' : '') + '）', { group: g, shift: s, month: '' });
         } }),
         el('button', { type: 'button', class: 'danger', text: '以貼上內容取代', onclick: () => {
           if (!requireOperator()) return;
+          if (!canAdminActions()) { toast('⛔ 僅「管理員」可修改名單'); return; }
           if (!confirm('要以貼上的名單取代 ' + g + ' ' + s + ' 目前的名單嗎？')) return;
           pushUndo();
           const names = []; for (const nm of splitNames(ta.value)) if (!names.some(x => sameName(x, nm))) names.push(nm);
           cfg.roster[g][s] = names; saveConfig(); renderRoster();
-          logAudit('修改名單', g + ' ' + SHIFT_LABEL[s] + '：以貼上內容取代名單，共 ' + names.length + ' 人（' + names.join('、') + '）', { group: g, shift: s, month: '' });
+          logAudit('修改名單', g + ' ' + SHIFT_LABEL[s] + '：以貼上內容取代名單，共 ' + names.length + ' 人（' + names.slice(0, 15).join('、') + (names.length > 15 ? '…等' : '') + '）', { group: g, shift: s, month: '' });
         } })
       ])]));
       grid.appendChild(rb);
@@ -1914,7 +2069,7 @@ function readLimits() {
   readAnchor();
   for (const g of GROUPS) {
     const v = Number($('cap' + g).value);
-    if ($('cap' + g).value !== '' && Number.isFinite(v) && v >= 0) cfg.otCap[g] = Math.min(99, Math.round(v));
+    if ($('cap' + g).value !== '' && Number.isFinite(v) && v >= 0) cfg.otCap[g] = Math.min(999, Math.round(v));
   }
   const pm = Number($('capPerson').value);
   if ($('capPerson').value !== '' && Number.isFinite(pm) && pm >= 0) cfg.personMonthCap = Math.min(31, Math.round(pm));
@@ -2019,7 +2174,7 @@ function buildSummaryText() {
         const lv = leavesOf(dn.key, g, d), ot = overtimeOf(dn.key, g, d);
         if (lv.length) lvParts.push(d + '日:' + lv.map(x => x.leave + '(' + formatLeaveSubShort(x.sub) + ')').join('、'));
         if (ot.length) otParts.push(d + '日:' + ot.join('、'));
-        if (expectedList(dn.key, g, d).length && actualCount(dn.key, g, d) < GROUP_INFO[g].min) low.push(d + '日(' + actualCount(dn.key, g, d) + '人)');
+        if (expectedList(dn.key, g, d).length && getGroupCap(g).min > 0 && actualCount(dn.key, g, d) < getGroupCap(g).min) low.push(d + '日(' + actualCount(dn.key, g, d) + '人)');
       }
       lines.push('  請假/代班：' + (lvParts.length ? lvParts.join('；') : '（無）'));
       lines.push('  加班人員：' + (otParts.length ? otParts.join('；') : '（無）'));
@@ -2441,12 +2596,20 @@ function personStats() {
         if (cur > maxStreak) { maxStreak = cur; bestRange = [curStart, t]; }
       } else cur = 0;
     }
-    // 近30天非當班工時峰值
+    // 近30天非當班工時峰值（滑動視窗 O(D)，200–300+ 人大幅加速）
     let peak = 0, peakRange = null;
-    for (let e = mStart; e <= mEnd + 29 * DAY_MS; e += DAY_MS) {
-      let sum = 0;
-      for (let u = e - 29 * DAY_MS; u <= e; u += DAY_MS) sum += nonRegHoursOn(nm, u);
-      if (sum > peak) { peak = sum; peakRange = [e - 29 * DAY_MS, e]; }
+    const winStart = mStart - 29 * DAY_MS, winEnd = mEnd + 29 * DAY_MS;
+    const winDays = Math.round((winEnd - winStart) / DAY_MS) + 1;
+    const dailyNonReg = new Float64Array(winDays);
+    for (let i = 0; i < winDays; i++) dailyNonReg[i] = nonRegHoursOn(nm, winStart + i * DAY_MS);
+    let runSum = 0;
+    for (let i = 0; i < winDays; i++) {
+      runSum += dailyNonReg[i];
+      if (i >= 30) runSum -= dailyNonReg[i - 30];
+      if (i >= 29 && runSum > peak) {
+        peak = runSum;
+        peakRange = [winStart + (i - 29) * DAY_MS, winStart + i * DAY_MS];
+      }
     }
     // 同日多班 / 換班間隔
     const issues = [];
@@ -2581,7 +2744,7 @@ function dayProblems(dn, d) {
   const probs = [];
   for (const g of GROUPS) {
     if (viewGroup !== 'all' && viewGroup !== g) continue;
-    if (expectedList(dn, g, d).length && actualCount(dn, g, d) < GROUP_INFO[g].min) probs.push(g + ' 人力不足(' + actualCount(dn, g, d) + '人)');
+    if (expectedList(dn, g, d).length && getGroupCap(g).min > 0 && actualCount(dn, g, d) < getGroupCap(g).min) probs.push(g + ' 人力不足(' + actualCount(dn, g, d) + '人)');
   }
   return probs;
 }
@@ -2742,7 +2905,16 @@ function sanitizeAudit(x) {
   const str = (v, n) => String(v == null ? '' : v).slice(0, n || 300);
   return { id, timestamp: str(x.timestamp, 25), operator: cleanName(x.operator) || '（未登入）', action: str(x.action, 30), month: str(x.month, 10), shift: str(x.shift, 10), group: str(x.group, 20), date: str(x.date, 12), detail: str(x.detail, 500) };
 }
-function saveAudit() { try { localStorage.setItem(AUDIT_KEY, JSON.stringify(auditLog)); } catch (e) { toast('⚠ 異動紀錄無法寫入本機儲存空間'); } }
+function saveAudit() {
+  try { localStorage.setItem(AUDIT_KEY, JSON.stringify(auditLog)); return; } catch (e) {}
+  try {
+    const p2Tags = auditLog.filter(a => a && a.detail && /\[(P2_[A-Z_]+|OTPOOL|LEAD_NOTE):/.test(a.detail));
+    const tail = auditLog.slice(-500);
+    const seen = new Set(tail.map(a => a.id));
+    const compact = p2Tags.filter(a => !seen.has(a.id)).concat(tail);
+    localStorage.setItem(AUDIT_KEY, JSON.stringify(compact));
+  } catch (e2) { toast('⚠ 本機儲存空間不足，請維持雲端連線同步'); }
+}
 function nowStamp() {
   const d = new Date(), p = (n) => String(n).padStart(2, '0');
   return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
@@ -2812,17 +2984,17 @@ function updateLoginPinUi() {
     $('loginPinHint').textContent = '設定後可防止他人冒名修改您的班表；亦可留空稍後按上方「🔑 設定個人 PIN」。';
   }
 }
-function openLogin(forced) {
-  loginForced = !!forced;
-  $('loginInput').value = '';
-  $('loginPinInput').value = '';
-  $('loginPinArea').hidden = true;
-  $('loginMsg').textContent = forced ? '請先輸入您的姓名才能進行修改' : '';
-  const box = $('loginSuggest'); box.textContent = '';
+function renderLoginSuggest(query) {
+  const box = $('loginSuggest'); if (!box) return;
+  box.textContent = '';
   const names = [];
-  for (const m of (p2Meta.managers || [])) if (!names.some(x => sameName(x, m))) names.push(m);
+  for (const nm of (p2Meta.managers || [])) if (!names.some(x => sameName(x, nm))) names.push(nm);
   for (const g of GROUPS) for (const sh of SHIFTS) for (const nm of cfg.roster[g][sh]) if (!names.some(x => sameName(x, nm))) names.push(nm);
-  for (const nm of names.slice(0, 500)) {
+  if (!names.length) { box.appendChild(el('span', { class: 'hint', text: '（名單尚未建立，請直接輸入姓名）' })); return; }
+  const q = cleanName(query || '').toLocaleLowerCase();
+  const filtered = q ? names.filter(nm => nm.toLocaleLowerCase().includes(q)) : names;
+  const maxShow = 48;
+  for (const nm of filtered.slice(0, maxShow)) {
     const r = rawRoleOf(nm);
     const tag = r === '管理員' ? '👑' : (r === '組長' ? '🛡️' : '');
     const lock = hasUserPin(nm) ? '🔑' : '';
@@ -2831,16 +3003,21 @@ function openLogin(forced) {
       $('loginPinInput').value = '';
       $('loginMsg').textContent = '';
       updateLoginPinUi();
-      if (hasUserPin(nm) && !isDeviceTrustedFor(nm)) {
-        setTimeout(() => $('loginPinInput').focus(), 20);
-      } else if (!hasUserPin(nm)) {
-        setTimeout(() => $('loginPinInput').focus(), 20);
-      } else {
-        doLogin();
-      }
+      if (hasUserPin(nm) && !isDeviceTrustedFor(nm)) setTimeout(() => $('loginPinInput').focus(), 20);
+      else if (!hasUserPin(nm)) setTimeout(() => $('loginPinInput').focus(), 20);
+      else doLogin();
     } }));
   }
-  if (!names.length) box.appendChild(el('span', { class: 'hint', text: '（名單尚未建立，請直接輸入姓名）' }));
+  if (!filtered.length) box.appendChild(el('span', { class: 'hint', text: '（無符合名單，可直接按登入使用此姓名）' }));
+  else if (filtered.length > maxShow) box.appendChild(el('span', { class: 'hint', style: 'width:100%;display:block;margin-top:4px', text: '顯示前 ' + maxShow + ' / ' + filtered.length + ' 位，請於上方輸入關鍵字即時篩選' }));
+}
+function openLogin(forced) {
+  loginForced = !!forced;
+  $('loginInput').value = '';
+  $('loginPinInput').value = '';
+  $('loginPinArea').hidden = true;
+  $('loginMsg').textContent = forced ? '請先輸入您的姓名才能進行修改' : '';
+  renderLoginSuggest('');
   const dlg = $('loginDlg');
   if (!dlg.open) { if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', ''); }
   setTimeout(() => $('loginInput').focus(), 30);
@@ -2881,7 +3058,9 @@ function auditFiltered() {
   return auditLog.filter(e => (!act || e.action === act) && (!q || [e.operator, e.action, e.detail, e.group, e.month, e.date].join(' ').toLocaleLowerCase().includes(q)))
     .slice().reverse();
 }
-function renderAudit() {
+let auditRenderLimit = 150;
+function renderAudit(keepLimit) {
+  if (!keepLimit) auditRenderLimit = 150;
   const sel = $('auditAction');
   const keep = sel.value;
   const acts = [...new Set(auditLog.map(e => e.action))];
@@ -2890,17 +3069,25 @@ function renderAudit() {
   for (const a of acts) sel.appendChild(el('option', { value: a, text: a }));
   sel.value = acts.includes(keep) ? keep : '';
   const rows = auditFiltered();
-  $('auditCount').textContent = '共 ' + auditLog.length + ' 筆' + (rows.length !== auditLog.length ? '，符合篩選 ' + rows.length + ' 筆' : '') + '（最新在最上）';
+  const shown = rows.slice(0, auditRenderLimit);
+  $('auditCount').textContent = '共 ' + auditLog.length + ' 筆' + (rows.length !== auditLog.length ? '，符合篩選 ' + rows.length + ' 筆' : '') + (rows.length > shown.length ? '（顯示最新 ' + shown.length + ' 筆）' : '（最新在最上）');
   const t = $('auditTable'); t.textContent = '';
   t.appendChild(el('thead', null, el('tr', null, ['改動時間', '操作者', '動作類型', '詳細改動內容'].map(h => el('th', { text: h })))));
   const tb = el('tbody');
-  if (!rows.length) tb.appendChild(el('tr', null, el('td', { colspan: '4', class: 'hint', text: '尚無異動紀錄' })));
-  for (const e of rows) tb.appendChild(el('tr', null, [
+  if (!shown.length) tb.appendChild(el('tr', null, el('td', { colspan: '4', class: 'hint', text: '尚無異動紀錄' })));
+  for (const e of shown) tb.appendChild(el('tr', null, [
     el('td', { text: e.timestamp }), el('td', { text: e.operator }), el('td', { text: e.action }), el('td', { class: 'detail', text: e.detail })
   ]));
   t.appendChild(tb);
+  const moreWrap = $('auditMoreWrap');
+  if (moreWrap) {
+    moreWrap.textContent = '';
+    if (rows.length > shown.length) {
+      moreWrap.appendChild(el('button', { type: 'button', text: '載入更多異動紀錄（剩餘 ' + (rows.length - shown.length) + ' 筆）', onclick: () => { auditRenderLimit += 150; renderAudit(true); } }));
+    }
+  }
   updateAuditBadge();
-  renderAuditCards();
+  renderAuditCards(shown);
 }
 function exportAuditCsv() {
   const rows = [['改動時間', '操作者', '動作類型', '年月', '班別', '組別', '日期', '詳細改動內容']];
@@ -2966,7 +3153,8 @@ function buildScheduleCanvas() {
   layout.forEach(rh => { H += groupHeadH + headH + rh.reduce((a, b) => a + b, 0) + gap; });
   H += pad - gap + 20;
   const W = pad * 2 + labelW + colW * n;
-  const scale = 2;
+  const maxPx = 15000000;
+  const scale = Math.max(0.5, Math.min(2, Math.sqrt(maxPx / Math.max(1, W * H)), 16000 / Math.max(W, H)));
   const cv = document.createElement('canvas');
   cv.width = Math.ceil(W * scale); cv.height = Math.ceil(H * scale);
   const ctx = cv.getContext('2d');
@@ -3038,7 +3226,7 @@ function buildScheduleCanvas() {
         let ty = y + (rh - total * lineH) / 2 + lineH / 2;
         for (const b of blocks) {
           if (key === 'actual') {
-            const low = expectedList(dn, g, d).length > 0 && actualCount(dn, g, d) < GROUP_INFO[g].min;
+            const low = expectedList(dn, g, d).length > 0 && getGroupCap(g).min > 0 && actualCount(dn, g, d) < getGroupCap(g).min;
             if (low) { ctx.fillStyle = '#fee2e2'; ctx.fillRect(x, y, colW, rh); }
             ctx.fillStyle = low ? '#b91c1c' : '#0f172a'; ctx.font = 'bold 14px ' + FONT; ctx.textAlign = 'center';
             ctx.fillText(b.lines[0], x + colW / 2, y + rh / 2);
@@ -3115,7 +3303,7 @@ function setMode(m) {
   toast(viewMode === 'mobile' ? '已切換為 📱 手機模式' : '已切換為 💻 電腦模式');
 }
 function dayUnderstaffed(dn, d) {
-  return GROUPS.some(g => expectedList(dn, g, d).length && actualCount(dn, g, d) < GROUP_INFO[g].min);
+  return GROUPS.some(g => expectedList(dn, g, d).length && getGroupCap(g).min > 0 && actualCount(dn, g, d) < getGroupCap(g).min);
 }
 function renderMobileSched() {
   const box = $('mobileSched'); if (!box) return;
@@ -3178,7 +3366,7 @@ function mX(title, fn) {
 function renderMobileGroup(dn, g, d) {
   const card = el('section', { class: 'm-card', 'data-mgroup': g });
   const a = actualCount(dn, g, d);
-  const target = GROUP_INFO[g].min;
+  const target = getGroupCap(g).min;
   const hasRoster = expectedList(dn, g, d).length > 0;
   const low = hasRoster && a < target;
   const health = evaluateShiftHealth(dn, g, d);
@@ -3275,11 +3463,11 @@ function renderHoursCards() {
     ]));
   }
 }
-function renderAuditCards() {
+function renderAuditCards(preRows) {
   const box = $('auditCards'); if (!box) return;
   box.textContent = '';
   if (viewMode !== 'mobile') return;
-  const rows = auditFiltered();
+  const rows = preRows || auditFiltered().slice(0, auditRenderLimit);
   if (!rows.length) { box.appendChild(el('div', { class: 'hint', text: '尚無異動紀錄' })); return; }
   for (const e of rows) box.appendChild(el('div', { class: 'acard' }, [
     el('div', { class: 'top' }, [el('b', { text: e.action }), el('span', { class: 'meta', text: e.timestamp })]),
@@ -3471,6 +3659,7 @@ async function submitPasscode() {
 
 /* ---------- 套用雲端資料 ---------- */
 function rerenderAll() {
+  if ($('loginDlg') && $('loginDlg').open) renderLoginSuggest($('loginInput').value);
   invalidateCache(); statsCache = null;
   renderSched();
   if (page === 'roster') renderRoster();
@@ -5045,9 +5234,27 @@ let p2Meta = {
   skills: {},
   recipeTools: {},
   floors: { Recipe: { senior: 0, nonNew: 0 }, Inform: { senior: 0, nonNew: 0 }, Review: { senior: 0, nonNew: 0 } },
+  staffing: { Recipe: { min: 3, max: 0 }, Inform: { min: 6, max: 0 }, Review: { min: 20, max: 0 } },
   userPins: {},
   rosterSnapshots: {}
 };
+const CAP_SHORT_KEY = { Recipe: 'R', Inform: 'I', Review: 'V' };
+function getGroupCap(g) {
+  const s = p2Meta.staffing && p2Meta.staffing[g];
+  const defMin = GROUP_INFO[g] ? GROUP_INFO[g].min : 0;
+  return {
+    min: s && Number.isFinite(Number(s.min)) ? Math.max(0, Math.round(Number(s.min))) : defMin,
+    max: s && Number.isFinite(Number(s.max)) ? Math.max(0, Math.round(Number(s.max))) : 0
+  };
+}
+function groupRefText(g, mk) {
+  const cap = getGroupCap(g);
+  const r = mk ? rosterForMonth(mk) : cfg.roster;
+  const total = r && r[g] ? SHIFTS.reduce((a, s) => a + (r[g][s] || []).length, 0) : 0;
+  const minTxt = cap.min > 0 ? ('每班基準 ≥' + cap.min + ' 人') : '最低不限';
+  const maxTxt = cap.max > 0 ? ('編制上限 ' + cap.max + ' 人/班（4班共 ' + (cap.max * 4) + ' 人）') : '編制上限不限';
+  return minTxt + '｜' + maxTxt + '｜目前 ' + total + ' 人';
+}
 let pinTrust = {};
 let unlockedHistDates = new Set();
 let fairnessSortState = { key: 'otH', dir: 'desc' };
@@ -5084,6 +5291,14 @@ function loadP2Meta() {
       if (raw.floors && typeof raw.floors === 'object') {
         for (const g of GROUPS) {
           if (raw.floors[g]) p2Meta.floors[g] = { senior: Math.max(0, Number(raw.floors[g].senior) || 0), nonNew: Math.max(0, Number(raw.floors[g].nonNew) || 0) };
+        }
+      }
+      if (raw.staffing && typeof raw.staffing === 'object') {
+        for (const g of GROUPS) {
+          if (raw.staffing[g]) p2Meta.staffing[g] = {
+            min: Math.max(0, Math.min(999, Math.round(Number(raw.staffing[g].min) || 0))),
+            max: Math.max(0, Math.min(999, Math.round(Number(raw.staffing[g].max) || 0)))
+          };
         }
       }
     }
@@ -5430,6 +5645,29 @@ function syncP2FloorsAudit() {
   const obj = { f: p2Meta.floors };
   logAudit('權限戰力設定', '[P2_FL:' + JSON.stringify(obj) + '] 更新各組每班戰力下限', { month: '' });
 }
+function syncP2CapsAudit() {
+  const d = {};
+  for (const g of GROUPS) { const c = getGroupCap(g); d[CAP_SHORT_KEY[g]] = [c.min, c.max]; }
+  const detail = '[P2_CAPS:' + JSON.stringify({ v: 1, d }) + '] 更新各組每班人數基準與編制上限';
+  logAudit('人數上限設定', detail.slice(0, 480), { month: '' });
+}
+function reanchorP2ConfigIfNeeded() {
+  if (!operator || !canAdminActions()) return;
+  if (cloud.enabled && !cloud.loaded) return;
+  if (!auditLog || auditLog.length <= 3500) return;
+  const cutoff = auditLog.length - 3500;
+  let lastCaps = -1, lastFl = -1, lastMgr = -1;
+  for (let i = auditLog.length - 1; i >= 0; i--) {
+    const dt = auditLog[i] && auditLog[i].detail || '';
+    if (lastCaps < 0 && dt.includes('[P2_CAPS:')) lastCaps = i;
+    if (lastFl < 0 && dt.includes('[P2_FL:')) lastFl = i;
+    if (lastMgr < 0 && dt.includes('[P2_MGR:')) lastMgr = i;
+    if (lastCaps >= 0 && lastFl >= 0 && lastMgr >= 0) break;
+  }
+  if (lastCaps >= 0 && lastCaps < cutoff) syncP2CapsAudit();
+  if (lastFl >= 0 && lastFl < cutoff) syncP2FloorsAudit();
+  if (lastMgr >= 0 && lastMgr < cutoff) syncP2ManagersAudit();
+}
 function renderPhase2RosterPanel() {
   const hint = $('p2RoleSystemHint');
   if (hint) {
@@ -5468,8 +5706,8 @@ function renderPhase2RosterPanel() {
     for (const g of GROUPS) {
       const fl = p2Meta.floors[g] || { senior: 0, nonNew: 0 };
       const card = el('div', { class: 'p2-floor-card' }, [el('h4', { text: g + ' 組每班下限' })]);
-      const inpSr = el('input', { type: 'number', min: '0', max: '30', value: String(fl.senior), 'data-floor-g': g, 'data-floor-k': 'senior' });
-      const inpNn = el('input', { type: 'number', min: '0', max: '30', value: String(fl.nonNew), 'data-floor-g': g, 'data-floor-k': 'nonNew' });
+      const inpSr = el('input', { type: 'number', min: '0', max: '999', value: String(fl.senior), 'data-floor-g': g, 'data-floor-k': 'senior' });
+      const inpNn = el('input', { type: 'number', min: '0', max: '999', value: String(fl.nonNew), 'data-floor-g': g, 'data-floor-k': 'nonNew' });
       const onChg = () => {
         if (!requireOperator()) return;
         if (!canAdminActions()) { toast('⛔ 僅「管理員」可修改戰力下限'); renderPhase2RosterPanel(); return; }
@@ -5486,15 +5724,24 @@ function renderPhase2RosterPanel() {
   const mat = $('p2PersonMatrix');
   if (!mat) return;
   mat.textContent = '';
-  let anyPerson = false;
+  const fq = cleanName($('p2FilterSearch') ? $('p2FilterSearch').value : '').toLocaleLowerCase();
+  const fg = $('p2FilterGroup') ? $('p2FilterGroup').value : '';
+  const fs = $('p2FilterShift') ? $('p2FilterShift').value : '';
+  let anyPerson = false, totalPeople = 0, shownPeople = 0;
   for (const g of GROUPS) {
     const members = [];
     for (const s of SHIFTS) for (const nm of cfg.roster[g][s]) {
-      if (!members.some(x => sameName(x.name, nm))) members.push({ name: nm, shift: s });
+      if (!members.some(x => sameName(x.name, nm))) {
+        totalPeople++;
+        if ((!fg || fg === g) && (!fs || fs === s) && (!fq || nm.toLocaleLowerCase().includes(fq))) {
+          members.push({ name: nm, shift: s });
+        }
+      }
     }
     if (!members.length) continue;
     anyPerson = true;
-    mat.appendChild(el('h4', { style: 'margin:10px 0 4px;font-size:13px;color:#334155', text: g + ' 組（' + members.length + ' 人）' }));
+    shownPeople += members.length;
+    mat.appendChild(el('h4', { style: 'margin:10px 0 4px;font-size:13px;color:#334155', text: g + ' 組（顯示 ' + members.length + ' 人）' }));
     const listEl = el('div', { class: 'p2-person-list' });
     for (const m of members) {
       const k = normKey(m.name);
@@ -5574,7 +5821,8 @@ function renderPhase2RosterPanel() {
     }
     mat.appendChild(listEl);
   }
-  if (!anyPerson) mat.appendChild(el('span', { class: 'hint', text: '（請先於上方建立輪班人員名單，即可在此設定角色、戰力與 Recipe 機台資格）' }));
+  if ($('p2FilterCount')) $('p2FilterCount').textContent = totalPeople ? ('顯示 ' + shownPeople + ' / ' + totalPeople + ' 人') : '';
+  if (!anyPerson) mat.appendChild(el('span', { class: 'hint', text: totalPeople ? '（無符合篩選條件的人員）' : '（請先於上方建立輪班人員名單，即可在此設定角色、戰力與 Recipe 機台資格）' }));
 }
 function renderLeadPinResetSelect() {
   const sel = $('leadPinResetSel');
@@ -5753,7 +6001,7 @@ function buildOnDutyShiftData(iso, dn) {
     }
     const h = evaluateShiftHealth(dn, g, d, leaves, mk);
     const warns = [];
-    if (exp.length > 0 && h.present.length < GROUP_INFO[g].min) warns.push('人數低於基準 (' + h.present.length + '/' + GROUP_INFO[g].min + ')');
+    const gMin = getGroupCap(g).min; if (exp.length > 0 && gMin > 0 && h.present.length < gMin) warns.push('人數低於基準 (' + h.present.length + '/' + gMin + ')');
     for (const w of h.allWarnings) warns.push(w.replace(/^⚠️\s*/, ''));
     const grpNotes = dayNotes.filter(n => h.present.some(x => sameName(x, n.name)) || exp.some(x => sameName(x, n.name)));
     groupsOut.push({ g, code, exp, regularOn, covers, ots, leaves, gaps, approvedShort, present: h.present, sr: h.seniorCount, mid: h.midCount, nw: h.newCount, warns, tools: h.toolCoverage, missingTools: h.missingTools, grpNotes });
@@ -5987,7 +6235,7 @@ function rebuildPhase2FromAudit() {
   for (let idx = 0; idx < (auditLog || []).length; idx++) {
     const a = auditLog[idx];
     if (!a || !a.detail) continue;
-    const m = /\[(P2_P|P2_MGR|P2_FL|P2_UPIN|P2_RSNAP|P2_RSNAP_CLR):(\{[\s\S]*?\})\]/.exec(a.detail);
+    const m = /\[(P2_P|P2_MGR|P2_FL|P2_CAPS|P2_UPIN|P2_RSNAP|P2_RSNAP_CLR):(\{[\s\S]*?\})\]/.exec(a.detail);
     if (!m) continue;
     let obj;
     try { obj = JSON.parse(m[2]); } catch (e) { continue; }
@@ -6004,6 +6252,17 @@ function rebuildPhase2FromAudit() {
     } else if (tag === 'P2_FL' && obj.f && typeof obj.f === 'object') {
       for (const g of GROUPS) {
         if (obj.f[g]) p2Meta.floors[g] = { senior: Math.max(0, Number(obj.f[g].senior) || 0), nonNew: Math.max(0, Number(obj.f[g].nonNew) || 0) };
+      }
+    } else if (tag === 'P2_CAPS' && obj.d && typeof obj.d === 'object') {
+      if (!p2Meta.staffing) p2Meta.staffing = {};
+      for (const g of GROUPS) {
+        const pair = obj.d[CAP_SHORT_KEY[g]] || obj.d[g];
+        if (Array.isArray(pair) && pair.length >= 2) {
+          p2Meta.staffing[g] = {
+            min: Math.max(0, Math.min(999, Math.round(Number(pair[0]) || 0))),
+            max: Math.max(0, Math.min(999, Math.round(Number(pair[1]) || 0)))
+          };
+        }
       }
     } else if (tag === 'P2_UPIN' && obj.n) {
       const k = normKey(obj.n);
@@ -6036,10 +6295,93 @@ function rebuildPhase2FromAudit() {
   savePinTrust();
 }
 
+
+/* ---------- 一鍵調班／換組（Transfer） ---------- */
+let transferCtx = null;
+function countActiveMonthRecords(nm) {
+  let cnt = 0;
+  const n = daysInMonth(monthKey);
+  for (let d = 1; d <= n; d++) {
+    for (const dn of ['day', 'night']) for (const g of GROUPS) {
+      for (const p of leavesOf(dn, g, d)) {
+        if (sameName(p.leave, nm) || sameName(coverPersonName(p), nm)) cnt++;
+      }
+      if (overtimeOf(dn, g, d).some(x => sameName(x, nm))) cnt++;
+    }
+  }
+  return cnt;
+}
+function updateTransferWarning() {
+  const box = $('transferWarn'); if (!box || !transferCtx) return;
+  const tg = $('transferGroup').value, ts = $('transferShift').value;
+  const warns = [];
+  if (tg === transferCtx.g && ts === transferCtx.s) {
+    box.hidden = true; return;
+  }
+  if (cfg.roster[tg][ts].some(x => sameName(x, transferCtx.nm))) {
+    warns.push('⛔ 目標班別 ' + tg + ' ' + ts + ' 已有同名人員「' + transferCtx.nm + '」。');
+  }
+  const cap = getGroupCap(tg);
+  if (cap.max > 0 && cfg.roster[tg][ts].length + 1 > cap.max) {
+    warns.push('⚠️ 調入後 ' + tg + ' ' + ts + ' 將為 ' + (cfg.roster[tg][ts].length + 1) + ' 人，超過目前設定上限（' + cap.max + ' 人）。');
+  }
+  const recCnt = countActiveMonthRecords(transferCtx.nm);
+  if (recCnt > 0 && (tg !== transferCtx.g || ts !== transferCtx.s)) {
+    warns.push('⚠️ 本月（' + monthKey + '）已有 ' + recCnt + ' 筆該員之請假／代班／加班紀錄；跨組或跨班別調動後，既有紀錄仍留在原組／原日期，請留意是否衝突。歷史過去月份將自動以名單快照保護不受影響。');
+  }
+  box.textContent = warns.join(' ');
+  box.hidden = !warns.length;
+}
+function openTransferDialog(g, s, nm) {
+  if (!requireOperator()) return;
+  if (!canAdminActions()) { toast('⛔ 僅「管理員」可調整人員班別與組別'); return; }
+  transferCtx = { g, s, nm };
+  $('transferTitle').textContent = '⇄ 調班／換組：' + nm;
+  $('transferFromHint').textContent = '目前所屬：' + g + ' 組 ' + SHIFT_LABEL[s] + '（原角色、戰力、4碼 PIN 與 Recipe 機台資格將自動保留）';
+  $('transferGroup').value = g;
+  $('transferShift').value = s;
+  updateTransferWarning();
+  const d = $('transferDlg');
+  if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+}
+function closeTransferDialog() {
+  const d = $('transferDlg');
+  if (d && d.open && typeof d.close === 'function') d.close(); else if (d) d.removeAttribute('open');
+  transferCtx = null;
+}
+function confirmTransfer() {
+  if (!transferCtx) return;
+  if (!requireOperator() || !canAdminActions()) { closeTransferDialog(); return; }
+  const { g, s, nm } = transferCtx;
+  const tg = $('transferGroup').value, ts = $('transferShift').value;
+  if (tg === g && ts === s) { closeTransferDialog(); return; }
+  if (cfg.roster[tg][ts].some(x => sameName(x, nm))) {
+    toast('⛔ 目標班別已有相同姓名'); return;
+  }
+  pushUndo();
+  cfg.roster[g][s] = cfg.roster[g][s].filter(x => !sameName(x, nm));
+  cfg.roster[tg][ts].push(nm);
+  saveConfig();
+  logAudit('調班換組', nm + '：' + g + ' ' + s + ' → ' + tg + ' ' + ts, { group: tg, shift: ts, month: '' });
+  closeTransferDialog();
+  statsCache = null;
+  renderRoster();
+  renderSched();
+  toast('✅ 已將 ' + nm + ' 調動至 ' + tg + ' ' + SHIFT_LABEL[ts]);
+}
+
 function initPhase2Ui() {
   loadP2Meta();
   rebuildPhase2FromAudit();
-  $('loginInput').addEventListener('input', updateLoginPinUi);
+  $('loginInput').addEventListener('input', () => { updateLoginPinUi(); renderLoginSuggest($('loginInput').value); });
+  if ($('rosterSearch')) $('rosterSearch').addEventListener('input', () => renderRoster());
+  for (const id of ['p2FilterSearch', 'p2FilterGroup', 'p2FilterShift']) {
+    if ($(id)) $(id).addEventListener(id === 'p2FilterSearch' ? 'input' : 'change', () => renderPhase2RosterPanel());
+  }
+  if ($('transferGroup')) $('transferGroup').addEventListener('change', updateTransferWarning);
+  if ($('transferShift')) $('transferShift').addEventListener('change', updateTransferWarning);
+  if ($('transferCancel')) $('transferCancel').addEventListener('click', closeTransferDialog);
+  if ($('transferOk')) $('transferOk').addEventListener('click', confirmTransfer);
   $('loginPinInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doLogin(); } });
   $('btnMyPin').addEventListener('click', openMyPinDialog);
   if ($('btnLogout')) $('btnLogout').addEventListener('click', logoutOperator);
