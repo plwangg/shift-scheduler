@@ -380,6 +380,76 @@ body.mode-mobile .cloud-badge{font-size:11.5px;padding:4px 8px}
 body.mode-mobile .mode-row{flex-wrap:wrap;gap:6px;justify-content:space-between}
 body.mode-mobile .mode-switch button{white-space:nowrap}
 body.mode-mobile #btnCloudSync{padding:4px 8px}
+
+/* ===================== 安全閥待補認領 / 加班公平登記池 / 領班註記 ===================== */
+.gap-board{background:#fffbeb;border:1.5px solid #f59e0b;border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:0 2px 8px rgba(245,158,11,.12)}
+.gap-board-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.gap-board-head h3{margin:0;font-size:15px;color:#92400e;display:flex;align-items:center;gap:6px}
+.gap-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:10px}
+.gap-card{background:#fff;border:1px solid #fcd34d;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.gap-card-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.gap-tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+.gap-tag.approved{background:#e0f2fe;color:#075985;border-color:#bae6fd}
+.gap-tag.cross{background:#f3e8ff;color:#6b21a8;border-color:#e9d5ff}
+.gap-cands{font-size:12.5px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px}
+.gap-cands b{color:#0f766e}
+.gap-actions{display:flex;flex-wrap:wrap;gap:6px}
+.gap-actions button{min-height:36px;font-size:12.5px;padding:6px 10px;border-radius:8px}
+.chip.pending{background:#fffbeb;border-color:#f59e0b;color:#92400e}
+.chip.approved{background:#f0f9ff;border-color:#7dd3fc;color:#0369a1}
+.chip.cross{background:#faf5ff;border-color:#d8b4fe;color:#6b21a8}
+.m-pill.pending{background:#fffbeb;border:1px solid #f59e0b;color:#92400e}
+.m-pill.approved{background:#f0f9ff;border:1px solid #7dd3fc;color:#0369a1}
+.m-pill.cross{background:#faf5ff;border:1px solid #d8b4fe;color:#6b21a8}
+.sv-box{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fffbeb;border:1px dashed #f59e0b}
+.sv-toggle{display:flex;align-items:center;gap:8px;font-weight:700;color:#92400e;cursor:pointer;min-height:36px}
+.sv-fields{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.sv-fields .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sv-cands{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px;font-size:12.5px;line-height:1.5}
+.sv-warn{font-size:12.5px;color:#b45309;background:#fef3c7;border-radius:8px;padding:6px 8px;font-weight:600}
+.pool-btn-mini{font-size:11px;padding:2px 6px;border-radius:6px;margin-left:4px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;cursor:pointer}
+.pool-btn-mini:hover{background:#e0e7ff}
+.pool-btn-mini.has-pool{background:#4f46e5;color:#fff;border-color:#4338ca}
+#otPoolDlg,#leadNotesDlg,#claimGapDlg{max-width:min(680px,96vw);width:min(680px,96vw);box-sizing:border-box}
+.pool-sec{border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin:8px 0;background:#f8fafc}
+.pool-sec h4{margin:0 0 8px;font-size:14px;color:#1e293b;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.rps-group{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.rps-btn{min-height:40px;padding:6px 12px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:600;font-size:13px}
+.rps-btn.on{border-color:#4f46e5;background:#eef2ff;color:#3730a3}
+.pool-entry{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#fff;border:1px solid #e2e8f0;border-radius:9px;margin-bottom:6px;font-size:13px}
+.pool-entry.winner{border-color:#22c55e;background:#f0fdf4}
+.pool-entry.waitlist{border-color:#93c5fd;background:#eff6ff}
+.pool-entry.disq{border-color:#fca5a5;background:#fef2f2;opacity:.85}
+.pill-sm{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
+.pill-sm.lock{background:#eef2ff;color:#3730a3;border-color:#c7d2fe}
+.pill-sm.win{background:#dcfce7;color:#166534;border-color:#86efac}
+.pill-sm.wait{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+.pill-sm.pen{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.pill-sm.bonus{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.note-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:9px 11px;margin-bottom:7px;display:flex;flex-direction:column;gap:6px}
+.note-card.is-pen{border-color:#fca5a5;background:#fff5f5}
+.note-card-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px}
+.note-actions{display:flex;flex-wrap:wrap;gap:6px}
+.note-actions button{font-size:12px;padding:4px 9px;min-height:32px}
+.banner-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.banner-actions button{min-height:36px;font-size:12.5px;padding:6px 10px;border-radius:8px}
+body.mode-mobile .gap-actions button,
+body.mode-mobile .rps-btn,
+body.mode-mobile .note-actions button,
+body.mode-mobile #otPoolDlg button,
+body.mode-mobile #leadNotesDlg button,
+body.mode-mobile #claimGapDlg button{min-height:44px}
+body.mode-mobile .gap-board,
+body.mode-mobile .gap-card,
+body.mode-mobile .pool-sec,
+body.mode-mobile .pool-entry,
+body.mode-mobile .note-card{max-width:100%;box-sizing:border-box}
+body.mode-mobile #otPoolDlg,
+body.mode-mobile #leadNotesDlg,
+body.mode-mobile #claimGapDlg{max-width:calc(100vw - 16px);width:calc(100vw - 16px);padding:14px;overflow-x:hidden}
+body.mode-mobile .gap-actions{flex-direction:column}
+body.mode-mobile .gap-actions button{width:100%}
+body.mode-mobile .pool-entry{flex-direction:column;align-items:stretch}
 </style>
 </head>
 <body>
@@ -483,6 +553,8 @@ body.mode-mobile #btnCloudSync{padding:4px 8px}
   <div class="row">
     <button type="button" class="primary" id="btnSaveNow">💾 儲存班表</button>
     <button type="button" class="primary" id="btnPng">🖼️ 匯出整月班表圖檔 (PNG)</button>
+    <button type="button" id="btnOtPool" title="技術員自助非同步加班公平登記池（擲骰子／預選猜拳）">🎲 加班公平登記池<span id="otPoolBadge"></span></button>
+    <button type="button" id="btnLeadNotes" title="領班註記、遲到與臨時請假懲罰管理">📝 領班註記<span id="leadNotesBadge"></span></button>
     <button type="button" class="tool-secondary" id="btnCsv">匯出 CSV</button>
     <button type="button" class="tool-secondary" id="btnCopy">一鍵複製彙整文字</button>
     <button type="button" class="tool-secondary" id="btnJson">匯出 JSON</button>
@@ -530,6 +602,7 @@ body.mode-mobile #btnCloudSync{padding:4px 8px}
   <button type="button" id="btnSample2">載入範例測試名單</button>
 </div>
 
+<div id="openCoverageBoard" class="gap-board noprint" hidden></div>
 <div id="mobileSched"></div>
 
 <main id="groups"></main>
@@ -559,6 +632,7 @@ body.mode-mobile #btnCloudSync{padding:4px 8px}
   <div class="row noprint" style="margin-top:8px">
     <button type="button" class="primary" id="btnHoursCsv">匯出工時 CSV</button>
     <button type="button" id="btnHoursCopy">一鍵複製工時彙整</button>
+    <button type="button" id="btnHoursLeadNotes">📝 領班註記／懲罰管理</button>
   </div>
 </section>
 
@@ -627,20 +701,56 @@ body.mode-mobile #btnCloudSync{padding:4px 8px}
 </dialog>
 
 <dialog id="leaveDlg">
-  <h3>請假申請（需指定對班代班人員）</h3>
+  <h3>請假申請（原則需指定對班代班人員）</h3>
   <div class="kv">
     <b>組別</b><span id="lvGroup"></span>
     <b>日期</b><span id="lvDate"></span>
     <b>班別</b><span id="lvShift"></span>
     <b>請假人</b><span id="lvName"></span>
   </div>
-  <div><strong>對班代班人員（<span id="lvOpp"></span>）</strong> <span class="req">＊必填</span></div>
-  <div class="suggest" id="lvSuggest"></div>
-  <input type="text" id="subInput" placeholder="或直接輸入代班人員姓名" maxlength="30">
+  <div id="lvSubSection">
+    <div><strong>對班代班人員（<span id="lvOpp"></span>）</strong> <span class="req">＊必填</span></div>
+    <div class="suggest" id="lvSuggest"></div>
+    <input type="text" id="subInput" placeholder="或直接輸入代班人員姓名" maxlength="30">
+  </div>
+  <div class="sv-box">
+    <label class="sv-toggle"><input type="checkbox" id="lvNoSubToggle"> 🆘 暫無代班人（轉主管／領班協調，保留法定請假權益）</label>
+    <div id="lvSvFields" class="sv-fields" hidden>
+      <div class="row">
+        <label for="lvTypeSelect">假別：</label>
+        <select id="lvTypeSelect">
+          <option value="突發病假">突發病假</option>
+          <option value="特休">特休</option>
+          <option value="喪假">喪假</option>
+          <option value="公假">公假</option>
+          <option value="緊急事假">緊急事假</option>
+        </select>
+        <input type="text" id="lvNoteInput" placeholder="簡短說明（選填，如發燒就醫）" maxlength="14" style="flex:1;min-width:140px">
+      </div>
+      <div id="lvTwoDayWarn" class="sv-warn" hidden></div>
+      <div id="lvCompliantList" class="sv-cands"></div>
+    </div>
+  </div>
   <div class="req blockmsg" id="lvMsg"></div>
   <div class="dlg-actions">
     <button type="button" id="lvCancel">取消</button>
     <button type="button" class="primary" id="lvSave" disabled>確認儲存請假</button>
+  </div>
+</dialog>
+
+<dialog id="claimGapDlg">
+  <h3 id="claimTitle">認領待補缺口／跨組支援</h3>
+  <div class="hint" id="claimSub" style="margin-bottom:8px"></div>
+  <div id="claimCands" class="suggest"></div>
+  <input type="text" id="claimInput" placeholder="或直接輸入支援／代班人員姓名" maxlength="30" style="width:100%;box-sizing:border-box">
+  <div id="claimGroupRow" class="row" style="margin-top:8px" hidden>
+    <label for="claimFromGroup">支援人員原屬組別：</label>
+    <select id="claimFromGroup"><option value="Recipe">Recipe</option><option value="Inform">Inform</option><option value="Review">Review</option></select>
+  </div>
+  <div class="req blockmsg" id="claimMsg"></div>
+  <div class="dlg-actions">
+    <button type="button" id="claimCancel">取消</button>
+    <button type="button" class="primary" id="claimSave">確認指派</button>
   </div>
 </dialog>
 
@@ -650,7 +760,112 @@ body.mode-mobile #btnCloudSync{padding:4px 8px}
   <div class="suggest" id="otSuggest"></div>
   <input type="text" id="otDlgInput" placeholder="輸入姓名後按 Enter 新增" maxlength="30">
   <div class="req blockmsg" id="otMsg"></div>
-  <div class="dlg-actions"><button type="button" class="primary" id="otDone">完成</button></div>
+  <div class="dlg-actions">
+    <button type="button" id="otOpenPoolBtn">🎲 改用公平登記池（非同步抽籤）</button>
+    <button type="button" class="primary" id="otDone">完成</button>
+  </div>
+</dialog>
+
+<dialog id="otPoolDlg">
+  <h3 id="poolTitle">🎲 加班公平登記池（非同步自助分配）</h3>
+  <div class="row" style="gap:8px;margin-bottom:8px;flex-wrap:wrap">
+    <label for="poolDaySel">日期：</label>
+    <select id="poolDaySel"></select>
+    <label for="poolDnSel">班別：</label>
+    <select id="poolDnSel"><option value="day">☀️ 日班</option><option value="night">🌙 夜班</option></select>
+    <label for="poolGrpSel">組別：</label>
+    <select id="poolGrpSel"><option value="Recipe">Recipe</option><option value="Inform">Inform</option><option value="Review">Review</option></select>
+  </div>
+  <div id="poolStatusBar" class="hint" style="margin-bottom:8px"></div>
+  <div id="poolRegSection" class="pool-sec">
+    <h4><span>1. 技術員自助登記（各自找時間報名）</span><span id="poolCapBadge" class="pill-sm"></span></h4>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:6px">
+      <select id="poolPersonSel" style="flex:1;min-width:140px"></select>
+      <input type="text" id="poolPersonInput" placeholder="或輸入姓名" maxlength="30" style="width:130px">
+    </div>
+    <div style="font-size:12.5px;color:#475569;margin-bottom:4px">秘密預選拳（開獎前完全保密遮蔽，大家不用同時在線）：</div>
+    <div class="rps-group" id="poolRpsGroup">
+      <button type="button" class="rps-btn on" data-rps="">🎲 不預選（隨機／擲骰）</button>
+      <button type="button" class="rps-btn" data-rps="scissors">✌️ 剪刀</button>
+      <button type="button" class="rps-btn" data-rps="rock">✊ 石頭</button>
+      <button type="button" class="rps-btn" data-rps="paper">🖐️ 布</button>
+    </div>
+    <div class="row" style="margin-top:6px;gap:8px">
+      <button type="button" class="primary" id="poolRegBtn">✋ 登記進入公平池</button>
+    </div>
+    <div class="req blockmsg" id="poolRegMsg"></div>
+  </div>
+  <div id="poolRulesSection" class="pool-sec">
+    <h4><span>2. 公平排序、決勝方式與截止設定</span></h4>
+    <div style="font-size:12.5px;color:#334155;margin-bottom:6px">第 1 輪：上月無違規懲罰優先 → 當月已排加班時數最少優先；同分時進入小遊戲決勝。</div>
+    <div class="row" style="gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <label><input type="checkbox" id="poolOptRescue" checked> 🔥 救火代班加權 (-6h積分)</label>
+      <label><input type="checkbox" id="poolOptConsol" checked> 🛡️ 上次落選保底 (-6h積分)</label>
+    </div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:6px">
+      <label for="poolModeSel">同分決勝：</label>
+      <select id="poolModeSel">
+        <option value="dice">🎲 公開擲骰子比點數（同點自動加賽）</option>
+        <option value="rps">✊ 預選剪刀石頭布亮牌（平手自動補擲骰子）</option>
+      </select>
+    </div>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <label for="poolDeadlineInput">截止自動開獎（選填）：</label>
+      <input type="datetime-local" id="poolDeadlineInput">
+      <button type="button" id="poolSaveDeadlineBtn">設定截止時間</button>
+    </div>
+  </div>
+  <div id="poolListSection" class="pool-sec">
+    <h4 id="poolListHead">3. 目前登記名單</h4>
+    <div id="poolListBody"></div>
+  </div>
+  <div class="dlg-actions">
+    <button type="button" id="poolDrawBtn" class="primary">🎲 立即開獎／結算</button>
+    <button type="button" id="poolCloseBtn">關閉</button>
+  </div>
+</dialog>
+
+<dialog id="leadNotesDlg">
+  <h3>📝 領班註記與下月懲罰管理</h3>
+  <div class="hint" id="leadNotesSub" style="margin-bottom:8px"></div>
+  <div class="pool-sec">
+    <h4 id="leadFormTitle">新增領班註記</h4>
+    <input type="hidden" id="leadEditId" value="">
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:6px">
+      <label for="leadPersonSel">人員：</label>
+      <select id="leadPersonSel" style="min-width:130px"></select>
+      <input type="text" id="leadPersonInput" placeholder="或輸入姓名" maxlength="30" style="width:120px">
+      <label for="leadDateInput">日期：</label>
+      <input type="date" id="leadDateInput">
+    </div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:6px">
+      <label for="leadTypeSel">類別：</label>
+      <select id="leadTypeSel">
+        <option value="加班臨時請假／爽約（下月懲罰）">加班臨時請假／爽約（下月懲罰）</option>
+        <option value="已喬好班臨時請假（下月懲罰）">已喬好班臨時請假（下月懲罰）</option>
+        <option value="遲到">遲到</option>
+        <option value="其他備註">其他備註</option>
+      </select>
+      <input type="text" id="leadDetailInput" placeholder="詳細說明（如遲到15分、原因）" maxlength="120" style="flex:1;min-width:160px">
+    </div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:6px">
+      <label><input type="checkbox" id="leadPenaltyChk" checked> ⚠️ 觸發下個月（<span id="leadNextMonthLbl"></span>）加班公平池懲罰（順位降級）</label>
+    </div>
+    <div class="row" style="gap:8px">
+      <button type="button" class="primary" id="leadSaveBtn">💾 儲存註記</button>
+      <button type="button" id="leadCancelEditBtn" hidden>取消編輯</button>
+    </div>
+    <div class="req blockmsg" id="leadMsg"></div>
+  </div>
+  <div class="pool-sec">
+    <h4 id="leadPrevPenHead">上月帶入本月生效之懲罰</h4>
+    <div id="leadPrevPenList"></div>
+  </div>
+  <div class="pool-sec">
+    <h4 id="leadCurrListHead">本月領班註記紀錄</h4>
+    <div id="leadCurrList"></div>
+  </div>
+  <div class="dlg-actions"><button type="button" class="primary" id="leadCloseBtn">關閉</button></div>
 </dialog>
 <script>
 'use strict';
@@ -896,8 +1111,9 @@ function expectedList(dn, g, d) {
 }
 function presentCount(dn, g, d) { return expectedList(dn, g, d).filter(x => !x.onLeave).length; }
 function actualCount(dn, g, d) {
-  if (!rosterHasAny()) return GROUP_BASELINE[g] - leavesOf(dn, g, d).length + leavesOf(dn, g, d).length + overtimeOf(dn, g, d).length;
-  return presentCount(dn, g, d) + leavesOf(dn, g, d).length + overtimeOf(dn, g, d).length;
+  const covered = leavesOf(dn, g, d).filter(hasCover).length;
+  if (!rosterHasAny()) return GROUP_BASELINE[g] - leavesOf(dn, g, d).length + covered + overtimeOf(dn, g, d).length;
+  return presentCount(dn, g, d) + covered + overtimeOf(dn, g, d).length;
 }
 
 /* ===================== 請假／代班（成對） ===================== */
@@ -915,6 +1131,10 @@ function openLeaveDialog(dn, g, d, name) {
   $('lvName').textContent = name;
   $('lvOpp').textContent = SHIFT_LABEL[leaveCtx.opp];
   $('subInput').value = '';
+  $('lvNoSubToggle').checked = false;
+  $('lvNoteInput').value = '';
+  $('lvTypeSelect').value = '突發病假';
+  renderLeaveSafetyValve();
   renderSubSuggest();
   updateLeaveSave();
   const dlg = $('leaveDlg');
@@ -924,7 +1144,7 @@ function subCandidates() {
   if (!leaveCtx) return [];
   const { dn, g, d, name, opp } = leaveCtx;
   const leaves = leavesOf(dn, g, d);
-  return rosterOf(g, opp).filter(nm => !sameName(nm, name) && !leaves.some(p => sameName(p.sub, nm)));
+  return rosterOf(g, opp).filter(nm => !sameName(nm, name) && !leaves.some(p => { const cp = coverPersonName(p); return cp && sameName(cp, nm); }));
 }
 function renderSubSuggest() {
   const box = $('lvSuggest'); box.textContent = '';
@@ -935,23 +1155,31 @@ function renderSubSuggest() {
 }
 function validateSub() {
   if (!leaveCtx) return { ok: false, msg: '' };
+  if ($('lvNoSubToggle') && $('lvNoSubToggle').checked) {
+    const lvType = $('lvTypeSelect').value || '突發病假';
+    const note = cleanName($('lvNoteInput').value).replace(/[\[\]·|]/g, '').slice(0, 14);
+    const marker = ('[待補:' + lvType + (note ? '·' + note : '') + ']').slice(0, 38);
+    return { ok: true, msg: '', sub: marker, pending: true, lvType, note };
+  }
   const sub = cleanName($('subInput').value);
-  if (!sub) return { ok: false, msg: '請選擇或輸入一位對班代班人員才能儲存' };
+  if (!sub) return { ok: false, msg: '請選擇或輸入一位對班代班人員才能儲存（若確實找不到代班，可勾選下方「暫無代班人」安全閥）' };
+  if (sub.startsWith('[')) return { ok: false, msg: '代班姓名不可使用保留字元 [' };
   if (sameName(sub, leaveCtx.name)) return { ok: false, msg: '代班人員不能是請假人本人' };
   const { dn, g, d, code } = leaveCtx;
   if (rosterOf(g, code).some(nm => sameName(nm, sub)) && !leavesOf(dn, g, d).some(p => sameName(p.leave, sub))) return { ok: false, msg: sub + ' 當天本身就是當班人員，請選擇對班（' + leaveCtx.opp + '）人員' };
-  if (leavesOf(dn, g, d).some(p => sameName(p.sub, sub))) return { ok: false, msg: sub + ' 當天已代班其他人' };
+  if (leavesOf(dn, g, d).some(p => { const cp = coverPersonName(p); return cp && sameName(cp, sub); })) return { ok: false, msg: sub + ' 當天已代班其他人' };
   if (leavesOf(dn, g, d).some(p => sameName(p.leave, sub))) return { ok: false, msg: sub + ' 當天已請假' };
-  // 對班人員若本身在其他組別／時段也請假，不能代班
   for (const dnx of DNS) for (const gx of GROUPS) if (leavesOf(dnx.key, gx, d).some(p => sameName(p.leave, sub))) return { ok: false, msg: sub + ' 當天已請假，不能代班' };
   const errs = complianceErrors(sub, monthKey, d, dn, 'cover');
   if (errs.length) return { ok: false, msg: errs.join('\n') };
-  return { ok: true, msg: '', sub };
+  return { ok: true, msg: '', sub, pending: false };
 }
 function updateLeaveSave() {
   const v = validateSub();
+  const isPending = $('lvNoSubToggle') && $('lvNoSubToggle').checked;
   $('lvSave').disabled = !v.ok;
-  if (!v.ok && v.sub === undefined && cleanName($('subInput').value) && leaveCtx) showBanner('⛔ 請假／代班被攔截：' + leaveCtx.name + '\n' + v.msg, 'bad');
+  $('lvSave').textContent = isPending ? '送出待補缺口（轉主管協調）' : '確認儲存請假';
+  if (!isPending && !v.ok && v.sub === undefined && cleanName($('subInput').value) && leaveCtx) showBanner('⛔ 請假／代班被攔截：' + leaveCtx.name + '\n' + v.msg, 'bad');
   $('lvMsg').textContent = v.msg;
 }
 function saveLeave() {
@@ -961,6 +1189,23 @@ function saveLeave() {
   const arr = data.shifts[dn][g].leaves[d] || (data.shifts[dn][g].leaves[d] = []);
   pushUndo();
   arr.push({ leave: name, sub: v.sub });
+  if (v.pending) {
+    const dtStr = monthKey + '-' + pad2(d);
+    logAudit('請假待補缺口', dtStr + ' ' + dnLabel(dn) + ' ' + leaveCtx.code + ' ' + g + '：' + name + ' 申請「' + v.lvType + '」' + (v.note ? '（' + v.note + '）' : '') + '，暫無代班人，轉主管／領班協調（待補認領區）', { shift: dnLabel(dn), group: g, date: dtStr });
+    if (isWithinTwoDays(monthKey, d)) {
+      const aKey = 'leave|' + monthKey + '|' + dn + '|' + g + '|' + d + '|' + name;
+      autoCreatePenalty({
+        month: monthKey, date: dtStr, name, group: g,
+        type: '已喬好班臨時請假（下月懲罰）',
+        detail: '前兩天內臨時改班／無代班造成人力損失（' + v.lvType + (v.note ? '：' + v.note : '') + '），系統自動記點下月生效；補齊代班將自動撤銷',
+        autoKey: aKey
+      });
+    }
+    saveMonth(); closeLeaveDialog();
+    toast(name + ' 已登記待補缺口，已列入「待補認領區」供對班認領或主管協調');
+    remindPeople([name], '⚠️ 已登記待補缺口：' + name + '（' + v.lvType + '），請通知主管／領班或對班認領');
+    return;
+  }
   logAudit('請假＋代班', monthKey + '-' + pad2(d) + ' ' + dnLabel(dn) + ' ' + leaveCtx.code + ' ' + g + '：' + name + ' 請假，指定對班代班 ' + v.sub, { shift: dnLabel(dn), group: g, date: monthKey + '-' + pad2(d) });
   saveMonth(); closeLeaveDialog();
   toast(name + ' 請假已儲存，代班：' + v.sub);
@@ -978,13 +1223,22 @@ function cancelPair(dn, g, d, leaveName) {
   const i = arr.findIndex(p => sameName(p.leave, leaveName));
   if (i < 0) return;
   const p = arr[i];
+  const info = parseLeaveSub(p.sub);
+  if (info.kind === 'cross' && !confirm('注意：此請假已由跨組支援人員（' + info.fromGroup + ' ' + info.person + '）接替。確定取消請假並釋放跨組支援嗎？')) return;
   pushUndo();
   arr.splice(i, 1);
   if (!arr.length) delete data.shifts[dn][g].leaves[d];
+  const dtStr = monthKey + '-' + pad2(d);
+  if (info.kind === 'pending') {
+    autoWaivePenaltyByKey(monthKey, 'leave|' + monthKey + '|' + dn + '|' + g + '|' + d + '|' + p.leave, p.leave + ' 已取消請假恢復當班，無實際人力損失，系統自動撤銷懲罰');
+  }
   saveMonth(); renderSched();
-  remindPeople([p.leave, p.sub], '↩️ 已取消 ' + p.leave + ' 的請假與 ' + p.sub + ' 的代班');
-  logAudit('取消請假＋代班', monthKey + '-' + pad2(d) + ' ' + dnLabel(dn) + ' ' + g + '：取消 ' + p.leave + ' 的請假與 ' + p.sub + ' 的代班，' + p.leave + ' 恢復為當班應出席', { shift: dnLabel(dn), group: g, date: monthKey + '-' + pad2(d) });
-  toast('已取消 ' + p.leave + ' 的請假與 ' + p.sub + ' 的代班');
+  const cp = coverPersonName(p);
+  const subLabel = formatLeaveSubLabel(p.sub);
+  if (cp) remindPeople([p.leave, cp], '↩️ 已取消 ' + p.leave + ' 的請假與 ' + subLabel);
+  else remindPeople([p.leave], '↩️ 已取消 ' + p.leave + ' 的請假（' + subLabel + '）');
+  logAudit('取消請假＋代班', dtStr + ' ' + dnLabel(dn) + ' ' + g + '：取消 ' + p.leave + ' 的請假（原狀態：' + subLabel + '），' + p.leave + ' 恢復為當班應出席', { shift: dnLabel(dn), group: g, date: dtStr });
+  toast('已取消 ' + p.leave + ' 的請假（' + subLabel + '）');
 }
 
 /* ===================== 加班 ===================== */
@@ -1046,9 +1300,20 @@ function removeOvertime(dn, g, d, nm) {
   const i = arr.findIndex(x => sameName(x, nm));
   if (i >= 0) arr.splice(i, 1);
   if (!arr.length) delete data.shifts[dn][g].overtime[d];
-  remindPeople([nm], '↩️ 已移除加班：' + nm);
-  logAudit('移除加班', monthKey + '-' + pad2(d) + ' ' + dnLabel(dn) + ' ' + g + '：移除加班人員 ' + nm, { shift: dnLabel(dn), group: g, date: monthKey + '-' + pad2(d) });
+  const dtStr = monthKey + '-' + pad2(d);
+  let autoPen = false;
+  if (isWithinTwoDays(monthKey, d)) {
+    autoPen = true;
+    autoCreatePenalty({
+      month: monthKey, date: dtStr, name: nm, group: g,
+      type: '加班臨時請假／爽約（下月懲罰）',
+      detail: '前兩天內臨時取消已排定加班造成人力損失，系統自動記點下月生效；若候補遞補將自動撤銷',
+      autoKey: 'ot|' + monthKey + '|' + dn + '|' + g + '|' + d + '|' + nm
+    });
+  }
+  logAudit('移除加班', dtStr + ' ' + dnLabel(dn) + ' ' + g + '：移除加班人員 ' + nm + (autoPen ? '（前兩天內取消，已自動觸發下月懲罰；候補遞補可自動撤銷）' : ''), { shift: dnLabel(dn), group: g, date: dtStr });
   saveMonth(); renderSched();
+  showOtRemovalBanner(dn, g, d, nm, autoPen);
 }
 
 /* ===================== 排班畫面 ===================== */
@@ -1096,8 +1361,10 @@ function renderExpectedCell(dn, g, d) {
 function renderLeaveCell(dn, g, d) {
   const td = el('td', { class: 'cell dropzone ' + colClass(d), title: '將當班人員拖曳到此處申請請假' });
   for (const p of leavesOf(dn, g, d)) {
-    td.appendChild(el('div', { class: 'chip' }, [
-      el('span', { class: 'nm', text: p.leave + ' (代:' + p.sub + ')' }),
+    const info = parseLeaveSub(p.sub);
+    const cls = info.kind === 'pending' ? 'chip pending' : (info.kind === 'approved' ? 'chip approved' : (info.kind === 'cross' ? 'chip cross' : 'chip'));
+    td.appendChild(el('div', { class: cls }, [
+      el('span', { class: 'nm', text: p.leave + ' (' + formatLeaveSubShort(p.sub) + ')' }),
       xButton('取消 ' + p.leave + ' 的請假', () => cancelPair(dn, g, d, p.leave))
     ]));
   }
@@ -1127,10 +1394,26 @@ function renderLeaveCell(dn, g, d) {
 function renderCoverCell(dn, g, d) {
   const td = el('td', { class: 'cell ' + colClass(d) });
   for (const p of leavesOf(dn, g, d)) {
-    td.appendChild(el('div', { class: 'chip' }, [
-      el('span', { class: 'nm', text: p.sub + ' (代:' + p.leave + ')' }),
-      xButton('取消 ' + p.sub + ' 代 ' + p.leave, () => cancelPair(dn, g, d, p.leave))
-    ]));
+    const info = parseLeaveSub(p.sub);
+    if (info.kind === 'pending') {
+      td.appendChild(el('button', { type: 'button', class: 'chip pending', style: 'cursor:pointer', title: '點此認領待補代班或跨組支援', onclick: () => openClaimGapDlg(dn, g, d, p.leave, 'claim') }, [
+        el('span', { class: 'nm', text: '⚠ 待補認領 (' + p.leave + ')' })
+      ]));
+    } else if (info.kind === 'approved') {
+      td.appendChild(el('div', { class: 'chip approved' }, [
+        el('span', { class: 'nm', text: '✓ 核准缺口 (-1)' })
+      ]));
+    } else if (info.kind === 'cross') {
+      td.appendChild(el('div', { class: 'chip cross' }, [
+        el('span', { class: 'nm', text: info.person + ' (跨組:' + info.fromGroup + ' 代:' + p.leave + ')' }),
+        xButton('取消跨組支援 ' + info.person, () => cancelPair(dn, g, d, p.leave))
+      ]));
+    } else {
+      td.appendChild(el('div', { class: 'chip' }, [
+        el('span', { class: 'nm', text: p.sub + ' (代:' + p.leave + ')' }),
+        xButton('取消 ' + p.sub + ' 代 ' + p.leave, () => cancelPair(dn, g, d, p.leave))
+      ]));
+    }
   }
   return td;
 }
@@ -1143,6 +1426,11 @@ function renderOvertimeCell(dn, g, d) {
   const full = cur.length >= cap;
   const add = el('button', { type: 'button', class: 'addbtn', text: '＋', title: full ? '已達當日加班人數上限' : '新增加班人員', onclick: () => openOtDialog(dn, g, d) });
   td.appendChild(add);
+  const pk = poolKeyOf(monthKey, dn, g, d);
+  const pl = getOtPool(pk);
+  const hasPool = pl && (pl.entries.length > 0 || pl.status === 'drawn');
+  const pBtn = el('button', { type: 'button', class: 'pool-btn-mini' + (hasPool ? ' has-pool' : ''), text: hasPool ? ('🎲' + pl.entries.length) : '🎲', title: '開啟當日加班公平登記池（非同步擲骰子／預選猜拳）', onclick: () => openOtPoolDialog(dn, g, d) });
+  td.appendChild(pBtn);
   td.appendChild(el('span', { class: 'otcount' + (full ? ' full' : ''), text: cur.length + '/' + cap + (full ? ' (滿)' : '') }));
   return td;
 }
@@ -1236,6 +1524,7 @@ function renderOvertimePanel() {
   t.appendChild(tb);
 }
 function renderSched() {
+  checkAutoDeadlinePools();
   const main = $('groups'); main.textContent = '';
   $('emptyGuide').hidden = rosterHasAny();
   for (const g of GROUPS) {
@@ -1250,6 +1539,8 @@ function renderSched() {
   updateUndoButtons();
   document.querySelectorAll('#dnSeg button').forEach(b => b.classList.toggle('on', b.dataset.dn === viewDN));
   document.querySelectorAll('#grpSeg button').forEach(b => b.classList.toggle('on', b.dataset.grp === viewGroup));
+  renderOpenCoverageBoard();
+  updateFeatureBadges();
   renderMobileSched();
 }
 
@@ -1403,8 +1694,8 @@ function exportCsv() {
         const lv = leavesOf(dn.key, g, d), ot = overtimeOf(dn.key, g, d);
         sE += present.length; sL += lv.length; sC += lv.length; sO += ot.length;
         rE.push(present.join('、'));
-        rL.push(lv.map(p => p.leave + ' (代:' + p.sub + ')').join('、'));
-        rC.push(lv.map(p => p.sub + ' (代:' + p.leave + ')').join('、'));
+        rL.push(lv.map(p => p.leave + ' (' + formatLeaveSubShort(p.sub) + ')').join('、'));
+        rC.push(lv.map(p => formatCoverCsv(p)).filter(Boolean).join('、'));
         rO.push(ot.join('、'));
         rA.push(actualCount(dn.key, g, d));
       }
@@ -1434,7 +1725,7 @@ function buildSummaryText() {
       const lvParts = [], otParts = [], low = [];
       for (let d = 1; d <= n; d++) {
         const lv = leavesOf(dn.key, g, d), ot = overtimeOf(dn.key, g, d);
-        if (lv.length) lvParts.push(d + '日:' + lv.map(x => x.leave + '(代:' + x.sub + ')').join('、'));
+        if (lv.length) lvParts.push(d + '日:' + lv.map(x => x.leave + '(' + formatLeaveSubShort(x.sub) + ')').join('、'));
         if (ot.length) otParts.push(d + '日:' + ot.join('、'));
         if (expectedList(dn.key, g, d).length && actualCount(dn.key, g, d) < GROUP_INFO[g].min) low.push(d + '日(' + actualCount(dn.key, g, d) + '人)');
       }
@@ -1499,9 +1790,12 @@ async function importFiles(files) {
           if (!cur.some(x => sameName(x.leave, p.leave) && sameName(x.sub, p.sub))) conflicts.push(label + ' ' + mk + ' ' + d + '日 ' + g + '：' + p.leave + ' 已有不同代班人，保留現有資料');
           dup++; continue;
         }
-        if (cur.some(x => sameName(x.sub, p.sub))) { conflicts.push(label + ' ' + mk + ' ' + d + '日 ' + g + '：' + p.sub + ' 已代班其他人'); dup++; continue; }
-        const errs = complianceErrors(p.sub, mk, +d, dn.key, 'cover');
-        if (errs.length) { blocked++; conflicts.push(label + ' ' + mk + ' ' + d + '日 ' + g + ' 代班 ' + p.sub + '：' + errs[0]); continue; }
+        const cp = coverPersonName(p);
+        if (cp) {
+          if (cur.some(x => { const xc = coverPersonName(x); return xc && sameName(xc, cp); })) { conflicts.push(label + ' ' + mk + ' ' + d + '日 ' + g + '：' + cp + ' 已代班其他人'); dup++; continue; }
+          const errs = complianceErrors(cp, mk, +d, dn.key, 'cover');
+          if (errs.length) { blocked++; conflicts.push(label + ' ' + mk + ' ' + d + '日 ' + g + ' 代班 ' + cp + '：' + errs[0]); continue; }
+        }
         ensureUndo();
         (target.shifts[dn.key][g].leaves[d] || (target.shifts[dn.key][g].leaves[d] = [])).push({ leave: p.leave, sub: p.sub }); merged++;
       }
@@ -1668,6 +1962,7 @@ function init() {
     $('btnMoreTools').setAttribute('aria-expanded', open ? 'true' : 'false');
     $('btnMoreTools').textContent = open ? '⚙️ 收合工具' : '⚙️ 匯出與更多工具';
   });
+  initNewFeatureUi();
   showPage('sched');
   startCloud();
   if (viewMode === 'mobile') { if (page === 'sched') renderMobileSched(); }
@@ -1709,7 +2004,7 @@ function shiftsOf(name, t, extra) {
     const leaves = md.shifts[dn.key][g].leaves[d] || [];
     const ots = md.shifts[dn.key][g].overtime[d] || [];
     if (cfg.roster[g][code].some(nm => sameName(nm, name)) && !leaves.some(p => sameName(p.leave, name))) res.push({ dn: dn.key, kind: 'duty', g, d, key });
-    if (leaves.some(p => sameName(p.sub, name))) res.push({ dn: dn.key, kind: 'cover', g, d, key });
+    if (leaves.some(p => { const cp = coverPersonName(p); return cp && sameName(cp, name); })) res.push({ dn: dn.key, kind: 'cover', g, d, key });
     if (ots.some(nm => sameName(nm, name))) res.push({ dn: dn.key, kind: 'ot', g, d, key });
   }
   if (extra && extra.t === t) res.push({ dn: extra.dn, kind: extra.kind, g: extra.g, d, key, extra: true });
@@ -1774,7 +2069,7 @@ function rosterPeople() {
   for (const g of GROUPS) for (const s of SHIFTS) for (const nm of cfg.roster[g][s]) add(g, nm, true);
   const md = data, n = daysInMonth(monthKey);
   for (const dn of DNS) for (const g of GROUPS) for (let d = 1; d <= n; d++) {
-    for (const p of (md.shifts[dn.key][g].leaves[d] || [])) { add(g, p.leave, false); add(g, p.sub, false); }
+    for (const p of (md.shifts[dn.key][g].leaves[d] || [])) { add(g, p.leave, false); const info = parseLeaveSub(p.sub); if (info.person) add(info.kind === 'cross' && GROUPS.includes(info.fromGroup) ? info.fromGroup : g, info.person, false); }
     for (const nm of (md.shifts[dn.key][g].overtime[d] || [])) add(g, nm, false);
   }
   list.sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || a.name.localeCompare(b.name, 'zh-Hant'));
@@ -1808,7 +2103,10 @@ function personStats() {
           scheduled++;
           if (leaves.some(x => sameName(x.leave, nm))) leaveDays++; else actualDuty++;
         } else if (leaves.some(x => sameName(x.leave, nm))) { scheduled++; leaveDays++; }
-        if (leaves.some(x => sameName(x.sub, nm))) cover++;
+        for (const gx of GROUPS) {
+          const glv = data.shifts[dn.key][gx].leaves[d] || [];
+          if (glv.some(x => { const cp = coverPersonName(x); return cp && sameName(cp, nm); })) cover++;
+        }
         if ((data.shifts[dn.key][g].overtime[d] || []).some(x => sameName(x, nm))) { ot++; if (!otDaySet.has(d)) otDaySet.set(d, []); otDaySet.get(d).push(dn.label); }
       }
     }
@@ -1869,10 +2167,10 @@ function filteredHoursRows() {
     && (fs === 'all' || (fs === 'none' ? !r.shiftCodes.length : r.shiftCodes.includes(fs)))
     && (!warn || hoursRowWarn(r)));
 }
-const HOURS_HEADS = ['組別', '班別', '姓名', '排定當班日數', '請假天數', '當班實出天數', '代班天數', '加班天數', '加班平日', '加班週末', '加班國定假日', '當班工時(含請假日)', '代班工時', '加班工時', '當月總工時', '勞基法§32 月加班工時', '廠內加班規則', '最長連上天數（禁連7天）', '近30天非當班工時 (上限110h)', '輪班間隔11h／同日多班'];
+const HOURS_HEADS = ['組別', '班別', '姓名', '排定當班日數', '請假天數', '當班實出天數', '代班天數', '加班天數', '加班平日', '加班週末', '加班國定假日', '當班工時(含請假日)', '代班工時', '加班工時', '當月總工時', '勞基法§32 月加班工時', '廠內加班規則', '最長連上天數（禁連7天）', '近30天非當班工時 (上限110h)', '輪班間隔11h／同日多班', '領班註記／懲罰'];
 function hoursRowValues(r) {
   return [r.group, r.shiftCodes.length ? r.shiftCodes.join('/') : '非名單', r.name + (r.inRoster ? '' : '（非名單）'), r.scheduled, r.leaveDays, r.actualDuty, r.cover, r.ot, r.otWeekdayDays, r.otWeekendDays, r.otHolidayDays,
-    r.regH, r.coverH, r.otH, r.totalH, r.law.text, r.plant ? r.plant.text : '', r.maxStreak, r.peak, r.issues.length ? r.issues.join('；') : '無'];
+    r.regH, r.coverH, r.otH, r.totalH, r.law.text, r.plant ? r.plant.text : '', r.maxStreak, r.peak, r.issues.length ? r.issues.join('；') : '無', leadNoteSummaryFor(r.name, monthKey)];
 }
 function renderHoursPanel() {
   const t = $('hoursTable'); if (!t) return;
@@ -1899,7 +2197,8 @@ function renderHoursPanel() {
       el('td', null, plant),
       el('td', null, el('span', { class: 'lg ' + (streakBad ? 'red' : 'green'), text: streakBad ? '🔴 違反「不能連七天上班」（連上 ' + r.maxStreak + ' 天）' : '🟢 ' + r.maxStreak + ' 天', title: r.bestRange ? isoOfUtc(r.bestRange[0]) + '～' + isoOfUtc(r.bestRange[1]) : '' })),
       el('td', null, el('span', { class: 'lg ' + peakLevel, text: r.peak + 'h / 110h', title: r.peakRange ? isoOfUtc(r.peakRange[0]) + '～' + isoOfUtc(r.peakRange[1]) : '' })),
-      el('td', null, r.issues.length ? el('span', { class: 'lg red', text: '🔴 ' + r.issues.join('；') }) : el('span', { class: 'lg green', text: '🟢 無' }))
+      el('td', null, r.issues.length ? el('span', { class: 'lg red', text: '🔴 ' + r.issues.join('；') }) : el('span', { class: 'lg green', text: '🟢 無' })),
+      renderHoursLeadCell(r.name)
     ]));
   }
   t.appendChild(tb);
@@ -2215,8 +2514,8 @@ function buildScheduleCanvas() {
       const list = expectedList(dn, g, d);
       return list.length ? list.map(x => ({ text: x.name + (x.onLeave ? ' (請假)' : ''), gone: x.onLeave })) : [{ text: '（無名單）', gone: true }];
     }
-    if (key === 'leave') return leavesOf(dn, g, d).map(p => ({ text: p.leave + ' (代:' + p.sub + ')' }));
-    if (key === 'cover') return leavesOf(dn, g, d).map(p => ({ text: p.sub + ' (代:' + p.leave + ')' }));
+    if (key === 'leave') return leavesOf(dn, g, d).map(p => ({ text: p.leave + ' (' + formatLeaveSubShort(p.sub) + ')' }));
+    if (key === 'cover') return leavesOf(dn, g, d).map(p => ({ text: formatCoverCsv(p) || '待補缺口' }));
     if (key === 'overtime') { const o = overtimeOf(dn, g, d); return o.map(nm => ({ text: nm })).concat([{ text: o.length + '/' + cfg.otCap[g] + (o.length >= cfg.otCap[g] ? ' 滿' : ''), small: true }]); }
     return [{ text: String(actualCount(dn, g, d)), big: true }];
   };
@@ -2470,13 +2769,28 @@ function renderMobileGroup(dn, g, d) {
   const lp = el('div', { class: 'm-pills' });
   const leaves = leavesOf(dn, g, d);
   if (!leaves.length) lp.appendChild(el('span', { class: 'm-empty', text: '（無）' }));
-  for (const p of leaves) lp.appendChild(el('span', { class: 'm-pill leave' }, [p.leave + ' (代:' + p.sub + ')', mX('取消 ' + p.leave + ' 的請假', () => cancelPair(dn, g, d, p.leave))]));
+  for (const p of leaves) {
+    const info = parseLeaveSub(p.sub);
+    const pcls = info.kind === 'pending' ? 'm-pill pending' : (info.kind === 'approved' ? 'm-pill approved' : (info.kind === 'cross' ? 'm-pill cross' : 'm-pill leave'));
+    lp.appendChild(el('span', { class: pcls }, [p.leave + ' (' + formatLeaveSubShort(p.sub) + ')', mX('取消 ' + p.leave + ' 的請假', () => cancelPair(dn, g, d, p.leave))]));
+  }
   lv.appendChild(lp); card.appendChild(lv);
   // cover
   const cv = el('div', { class: 'm-sec s-cover' }, el('h3', { text: '代班人員' }));
   const cp = el('div', { class: 'm-pills' });
   if (!leaves.length) cp.appendChild(el('span', { class: 'm-empty', text: '（無）' }));
-  for (const p of leaves) cp.appendChild(el('span', { class: 'm-pill cover' }, [p.sub + ' (代:' + p.leave + ')', mX('取消 ' + p.sub + ' 代 ' + p.leave, () => cancelPair(dn, g, d, p.leave))]));
+  for (const p of leaves) {
+    const info = parseLeaveSub(p.sub);
+    if (info.kind === 'pending') {
+      cp.appendChild(el('button', { type: 'button', class: 'm-pill pending', text: '⚠ 待補認領 (' + p.leave + ')', onclick: () => openClaimGapDlg(dn, g, d, p.leave, 'claim') }));
+    } else if (info.kind === 'approved') {
+      cp.appendChild(el('span', { class: 'm-pill approved', text: '✓ 核准缺口 (-1)' }));
+    } else if (info.kind === 'cross') {
+      cp.appendChild(el('span', { class: 'm-pill cross' }, [info.person + ' (跨組:' + info.fromGroup + ' 代:' + p.leave + ')', mX('取消跨組支援 ' + info.person, () => cancelPair(dn, g, d, p.leave))]));
+    } else {
+      cp.appendChild(el('span', { class: 'm-pill cover' }, [p.sub + ' (代:' + p.leave + ')', mX('取消 ' + p.sub + ' 代 ' + p.leave, () => cancelPair(dn, g, d, p.leave))]));
+    }
+  }
   cv.appendChild(cp); card.appendChild(cv);
   // overtime
   const ot = el('div', { class: 'm-sec s-ot' }, el('h3', { text: '加班人員' }));
@@ -2486,7 +2800,13 @@ function renderMobileGroup(dn, g, d) {
   for (const nm of ots) op.appendChild(el('span', { class: 'm-pill ot' }, [nm, mX('移除 ' + nm, () => removeOvertime(dn, g, d, nm))]));
   ot.appendChild(op);
   const full = ots.length >= cap;
-  ot.appendChild(el('button', { type: 'button', class: 'm-otadd', text: '+ 新增加班（目前 ' + ots.length + '/' + cap + (full ? ' 滿' : '') + '）', onclick: () => openOtDialog(dn, g, d) }));
+  const pk = poolKeyOf(monthKey, dn, g, d);
+  const pl = getOtPool(pk);
+  const pCount = pl ? pl.entries.length : 0;
+  ot.appendChild(el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-top:6px' }, [
+    el('button', { type: 'button', class: 'm-otadd', style: 'flex:1;margin-top:0', text: '+ 新增加班（' + ots.length + '/' + cap + (full ? ' 滿' : '') + '）', onclick: () => openOtDialog(dn, g, d) }),
+    el('button', { type: 'button', class: 'm-otadd', style: 'flex:1;margin-top:0;background:#eef2ff;color:#3730a3;border-color:#c7d2fe', text: '🎲 公平登記池' + (pCount ? ' (' + pCount + '人)' : ''), onclick: () => openOtPoolDialog(dn, g, d) })
+  ]));
   card.appendChild(ot);
   return card;
 }
@@ -2511,7 +2831,8 @@ function renderHoursCards() {
         r.plant ? el('span', { class: r.plant.ok ? 'ok' : 'warn', text: '廠內：' + r.plant.text }) : null,
         el('span', { class: 'lg ' + (r.maxStreak >= 7 ? 'red' : 'green'), text: (r.maxStreak >= 7 ? '🔴 違反不能連七天：' : '連上 ') + r.maxStreak + ' 天' }),
         el('span', { class: 'lg ' + peakLevel, text: '近30天非當班 ' + r.peak + 'h/110h' }),
-        r.issues.length ? el('span', { class: 'lg red', text: '🔴 ' + r.issues.join('；') }) : null
+        r.issues.length ? el('span', { class: 'lg red', text: '🔴 ' + r.issues.join('；') }) : null,
+        renderHoursLeadBadge(r.name)
       ])
     ]));
   }
@@ -2756,6 +3077,7 @@ function applyCloudSnapshot(res, preserveDirty) {
       auditLog.sort((a, b) => String(a.timestamp).localeCompare(String(b.timestamp)));
       if (auditLog.length > AUDIT_MAX) auditLog = auditLog.slice(-AUDIT_MAX);
       saveAudit();
+      rebuildCloudExtrasFromAudit();
     }
     try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
     cloud.version = Number(res.version);
@@ -3102,7 +3424,1134 @@ async function cloudOnMonthSwitch() {
   if (!cloudHasPending()) await cloudLoad({ silent: false });
 }
 
-window.__shift = { cloud, cloudFlush, cloudLoad, cloudPoll, abOf, dutyShift, checkRule, csvEscape, getData: () => data, getCfg: () => cfg, expectedList, actualCount, overtimeStats, personStats, complianceErrors, undo, redo };
+
+/* ===================== 功能 1/2/3：安全閥待補、自助加班公平登記池、領班註記與下月懲罰 ===================== */
+const OT_POOL_KEY = 'shiftScheduler.otPools.v1';
+const LEAD_NOTES_KEY = 'shiftScheduler.leadNotes.v1';
+let otPools = {};
+let leadNotes = {};
+let claimCtx = null;
+let poolCtx = { dn: 'day', g: 'Recipe', d: 1, rps: '' };
+let testTodayOverride = '';
+
+function taipeiTodayIso() {
+  if (testTodayOverride) return testTodayOverride;
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    const y = parts.find(p => p.type === 'year').value;
+    const m = parts.find(p => p.type === 'month').value;
+    const d = parts.find(p => p.type === 'day').value;
+    return y + '-' + m + '-' + d;
+  } catch (e) {
+    const now = new Date();
+    return now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+  }
+}
+function daysUntilShift(mk, d) {
+  const today = taipeiTodayIso();
+  const [ty, tm, td] = today.split('-').map(Number);
+  const todayUtc = Date.UTC(ty, tm - 1, td);
+  const shiftUtc = utcOf(mk, d);
+  return Math.round((shiftUtc - todayUtc) / DAY_MS);
+}
+function isWithinTwoDays(mk, d) {
+  const diff = daysUntilShift(mk, d);
+  return diff >= 0 && diff <= 2;
+}
+
+/* ---------- 1. 請假無代班「主管協調安全閥」 ---------- */
+function parseLeaveSub(sub) {
+  const s = String(sub || '').trim();
+  if (s.startsWith('[待補')) {
+    const inner = s.slice(3, s.endsWith(']') ? -1 : s.length).replace(/^:/, '');
+    const parts = inner.split('·');
+    return { kind: 'pending', leaveType: parts[0] || '法定假', note: parts.slice(1).join('·') || '', fromGroup: '', person: '', raw: s };
+  }
+  if (s.startsWith('[核准缺口')) {
+    const inner = s.slice(5, s.endsWith(']') ? -1 : s.length).replace(/^·/, '');
+    return { kind: 'approved', leaveType: '', note: inner || '主管核准', fromGroup: '', person: '', raw: s };
+  }
+  const cm = /^\[跨組:([^\]]+)\](.+)$/.exec(s);
+  if (cm) {
+    return { kind: 'cross', leaveType: '', note: '', fromGroup: cm[1].trim(), person: cm[2].trim(), raw: s };
+  }
+  return { kind: 'normal', leaveType: '', note: '', fromGroup: '', person: s, raw: s };
+}
+function hasCover(p) {
+  if (!p) return false;
+  const info = parseLeaveSub(p.sub);
+  return info.kind === 'normal' || info.kind === 'cross';
+}
+function coverPersonName(p) {
+  if (!p) return '';
+  return parseLeaveSub(p.sub).person || '';
+}
+function isPendingCover(p) {
+  return !!(p && parseLeaveSub(p.sub).kind === 'pending');
+}
+function formatLeaveSubShort(sub) {
+  const info = parseLeaveSub(sub);
+  if (info.kind === 'pending') return '⚠待補:' + info.leaveType + (info.note ? '·' + info.note : '');
+  if (info.kind === 'approved') return '✓核准缺口(-1)';
+  if (info.kind === 'cross') return '跨組' + info.fromGroup + ':' + info.person;
+  return '代:' + info.person;
+}
+function formatLeaveSubLabel(sub) {
+  const info = parseLeaveSub(sub);
+  if (info.kind === 'pending') return '待補缺口（' + info.leaveType + (info.note ? '：' + info.note : '') + '）';
+  if (info.kind === 'approved') return '主管核准缺口 (-1)';
+  if (info.kind === 'cross') return '跨組支援 ' + info.fromGroup + ' ' + info.person;
+  return info.person + ' 代班';
+}
+function formatCoverCsv(p) {
+  const info = parseLeaveSub(p.sub);
+  if (info.kind === 'pending') return '待補缺口 (' + p.leave + ')';
+  if (info.kind === 'approved') return '核准缺口-1 (' + p.leave + ')';
+  if (info.kind === 'cross') return info.person + ' [跨組:' + info.fromGroup + '] (代:' + p.leave + ')';
+  return info.person + ' (代:' + p.leave + ')';
+}
+function compliantCoverCandidates(dn, g, d, leaveName) {
+  const code = dutyShift(dn, monthKey, d);
+  const opp = OPPOSITE[code];
+  const leaves = leavesOf(dn, g, d);
+  return rosterOf(g, opp).filter(nm => {
+    if (sameName(nm, leaveName)) return false;
+    if (leaves.some(p => { const cp = coverPersonName(p); return cp && sameName(cp, nm); })) return false;
+    for (const dnx of DNS) for (const gx of GROUPS) if (leavesOf(dnx.key, gx, d).some(p => sameName(p.leave, nm))) return false;
+    return complianceErrors(nm, monthKey, d, dn, 'cover').length === 0;
+  });
+}
+function compliantCrossGroupCandidates(dn, g, d, leaveName) {
+  const out = [];
+  const seen = new Set();
+  for (const gx of GROUPS) {
+    if (gx === g) continue;
+    for (const nm of groupMembers(gx)) {
+      const k = nm.toLocaleLowerCase();
+      if (seen.has(k) || sameName(nm, leaveName)) continue;
+      seen.add(k);
+      let onLeave = false;
+      for (const dnx of DNS) for (const gy of GROUPS) if (leavesOf(dnx.key, gy, d).some(p => sameName(p.leave, nm))) onLeave = true;
+      if (onLeave) continue;
+      if (complianceErrors(nm, monthKey, d, dn, 'cover').length === 0) out.push({ group: gx, name: nm });
+    }
+  }
+  return out;
+}
+function renderLeaveSafetyValve() {
+  if (!leaveCtx) return;
+  const on = $('lvNoSubToggle').checked;
+  $('lvSubSection').hidden = on;
+  $('lvSvFields').hidden = !on;
+  const warnBox = $('lvTwoDayWarn');
+  if (on && isWithinTwoDays(monthKey, leaveCtx.d)) {
+    const diff = daysUntilShift(monthKey, leaveCtx.d);
+    const nextMk = shiftMonthKey(monthKey, 1);
+    warnBox.hidden = false;
+    warnBox.textContent = '⚠️ 距離班別僅 ' + diff + ' 天（≤2天內）且暫無代班人，送出後將自動記點於下月（' + nextMk + '）加班公平池懲罰；若後續補齊代班將自動撤銷懲罰，領班亦可依特殊假別手動撤銷。';
+  } else {
+    warnBox.hidden = true;
+  }
+  const cands = compliantCoverCandidates(leaveCtx.dn, leaveCtx.g, leaveCtx.d, leaveCtx.name);
+  const box = $('lvCompliantList');
+  box.textContent = '';
+  box.appendChild(el('div', { style: 'font-weight:700;color:#0f766e;margin-bottom:4px', text: '🔍 系統自動篩選：目前完全合規可聯絡的對班人員（' + leaveCtx.opp + '）' }));
+  if (!cands.length) {
+    box.appendChild(el('div', { class: 'hint', text: '目前對班名單中無完全合規人選（建議轉由主管協調跨組支援或核准缺口 -1）。' }));
+  } else {
+    const wrap = el('div', { class: 'suggest', style: 'margin:0' });
+    for (const nm of cands) {
+      wrap.appendChild(el('button', { type: 'button', text: '✅ ' + nm, title: '點此直接指定 ' + nm + ' 為代班人', onclick: () => {
+        $('lvNoSubToggle').checked = false;
+        renderLeaveSafetyValve();
+        $('subInput').value = nm;
+        renderSubSuggest();
+        updateLeaveSave();
+      } }));
+    }
+    box.appendChild(wrap);
+  }
+}
+function openGapsForView() {
+  const n = daysInMonth(monthKey);
+  const out = [];
+  for (const g of GROUPS) {
+    if (viewGroup !== 'all' && viewGroup !== g) continue;
+    for (let d = 1; d <= n; d++) {
+      for (const p of leavesOf(viewDN, g, d)) {
+        const info = parseLeaveSub(p.sub);
+        if (info.kind === 'pending') out.push({ dn: viewDN, g, d, leave: p.leave, info });
+      }
+    }
+  }
+  return out;
+}
+function renderOpenCoverageBoard() {
+  const board = $('openCoverageBoard');
+  if (!board) return;
+  const gaps = openGapsForView();
+  board.textContent = '';
+  if (!gaps.length) { board.hidden = true; return; }
+  board.hidden = false;
+  board.appendChild(el('div', { class: 'gap-board-head' }, [
+    el('h3', { text: '🆘 待補認領區（' + dnLabel(viewDN) + '｜目前 ' + gaps.length + ' 筆待補缺口）' }),
+    el('span', { class: 'hint', text: '對班合規人員可直接認領代班；主管／領班可核准缺口 (-1) 或指派跨組支援' })
+  ]));
+  const grid = el('div', { class: 'gap-cards' });
+  for (const gap of gaps) {
+    const cands = compliantCoverCandidates(gap.dn, gap.g, gap.d, gap.leave);
+    const code = dutyShift(gap.dn, monthKey, gap.d);
+    const opp = OPPOSITE[code];
+    const card = el('div', { class: 'gap-card', 'data-gap': gap.g + '-' + gap.d + '-' + gap.leave }, [
+      el('div', { class: 'gap-card-top' }, [
+        el('strong', { text: monthKey + '-' + pad2(gap.d) + '（週' + WEEK[weekday(monthKey, gap.d)] + '）' + gap.g + ' ' + code + '｜' + gap.leave }),
+        el('span', { class: 'gap-tag', text: '⚠ 待補：' + gap.info.leaveType + (gap.info.note ? '·' + gap.info.note : '') })
+      ]),
+      el('div', { class: 'gap-cands' }, [
+        el('b', { text: '合規對班（' + opp + '）可聯絡：' }),
+        cands.length ? cands.join('、') : '目前無完全合規之同組對班人選'
+      ]),
+      el('div', { class: 'gap-actions' }, [
+        el('button', { type: 'button', class: 'primary', text: '🙋 我來代班（認領）', onclick: () => openClaimGapDlg(gap.dn, gap.g, gap.d, gap.leave, 'claim') }),
+        el('button', { type: 'button', text: '🤝 跨組支援', onclick: () => openClaimGapDlg(gap.dn, gap.g, gap.d, gap.leave, 'cross') }),
+        el('button', { type: 'button', text: '✅ 核准缺口 (-1)', onclick: () => approveShortage(gap.dn, gap.g, gap.d, gap.leave) })
+      ])
+    ]);
+    grid.appendChild(card);
+  }
+  board.appendChild(grid);
+}
+function openClaimGapDlg(dn, g, d, leaveName, mode) {
+  if (!requireOperator()) return;
+  const arr = leavesOf(dn, g, d);
+  const entry = arr.find(p => sameName(p.leave, leaveName));
+  if (!entry || !isPendingCover(entry)) {
+    toast('手腳慢了一步，此待補缺口已被認領或處理！');
+    renderSched();
+    return;
+  }
+  claimCtx = { dn, g, d, leaveName, mode };
+  const code = dutyShift(dn, monthKey, d);
+  const opp = OPPOSITE[code];
+  $('claimTitle').textContent = mode === 'cross' ? '🤝 指派跨組支援代班' : '🙋 我來代班（認領待補缺口）';
+  $('claimSub').textContent = monthKey + '-' + pad2(d) + ' ' + dnLabel(dn) + ' ' + code + ' ' + g + ' 組｜請假人：' + leaveName + '（' + parseLeaveSub(entry.sub).leaveType + '）';
+  $('claimInput').value = '';
+  $('claimMsg').textContent = '';
+  $('claimGroupRow').hidden = mode !== 'cross';
+  const box = $('claimCands');
+  box.textContent = '';
+  if (mode === 'cross') {
+    const crossList = compliantCrossGroupCandidates(dn, g, d, leaveName);
+    if (!crossList.length) box.appendChild(el('span', { class: 'hint', text: '目前他組名單中無完全合規人選，可直接輸入姓名並選擇原屬組別' }));
+    else {
+      box.appendChild(el('span', { class: 'hint', text: '合規跨組支援人選：' }));
+      for (const item of crossList) {
+        box.appendChild(el('button', { type: 'button', text: '[' + item.group + '] ' + item.name, onclick: () => { $('claimInput').value = item.name; $('claimFromGroup').value = item.group; $('claimMsg').textContent = ''; } }));
+      }
+    }
+    const otherG = GROUPS.find(x => x !== g) || 'Inform';
+    $('claimFromGroup').value = otherG;
+  } else {
+    const cands = compliantCoverCandidates(dn, g, d, leaveName);
+    if (!cands.length) box.appendChild(el('span', { class: 'hint', text: '目前對班名單無完全合規人選，可直接輸入姓名或改用跨組支援' }));
+    else {
+      box.appendChild(el('span', { class: 'hint', text: '合規對班（' + opp + '）一鍵認領：' }));
+      for (const nm of cands) {
+        box.appendChild(el('button', { type: 'button', text: '✅ ' + nm, onclick: () => { $('claimInput').value = nm; $('claimMsg').textContent = ''; } }));
+      }
+    }
+  }
+  const dlg = $('claimGapDlg');
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+}
+function closeClaimGapDlg() {
+  const dlg = $('claimGapDlg');
+  if (dlg.open && typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
+  claimCtx = null;
+}
+function submitClaimGap() {
+  if (!claimCtx) return;
+  const { dn, g, d, leaveName, mode } = claimCtx;
+  const nm = cleanName($('claimInput').value);
+  if (!nm || nm.startsWith('[')) { $('claimMsg').textContent = '請選擇或輸入有效的代班人員姓名'; return; }
+  if (sameName(nm, leaveName)) { $('claimMsg').textContent = '代班人員不能是請假人本人'; return; }
+  const arr = data.shifts[dn][g].leaves[d] || [];
+  const entry = arr.find(p => sameName(p.leave, leaveName));
+  if (!entry || !isPendingCover(entry)) {
+    $('claimMsg').textContent = '此待補缺口已被其他人認領或處理！';
+    return;
+  }
+  for (const dnx of DNS) for (const gx of GROUPS) if (leavesOf(dnx.key, gx, d).some(p => sameName(p.leave, nm))) { $('claimMsg').textContent = nm + ' 當天已請假，不能代班'; return; }
+  const errs = complianceErrors(nm, monthKey, d, dn, 'cover');
+  if (errs.length) { $('claimMsg').textContent = errs.join('\n'); return; }
+  pushUndo();
+  const dtStr = monthKey + '-' + pad2(d);
+  if (mode === 'cross') {
+    const fg = $('claimFromGroup').value || GROUPS.find(x => x !== g) || 'Inform';
+    entry.sub = ('[跨組:' + fg + ']' + nm).slice(0, 40);
+    logAudit('跨組支援代班', dtStr + ' ' + dnLabel(dn) + ' ' + g + '：由 ' + fg + ' 組 ' + nm + ' 跨組支援代班 ' + leaveName, { shift: dnLabel(dn), group: g, date: dtStr });
+    autoWaivePenaltyByKey(monthKey, 'leave|' + monthKey + '|' + dn + '|' + g + '|' + d + '|' + leaveName, '已由跨組支援（' + fg + ' ' + nm + '）補齊缺口，無實際人力損失，系統自動撤銷懲罰');
+    toast('已指派跨組支援：' + fg + ' ' + nm + ' 代 ' + leaveName);
+  } else {
+    entry.sub = nm;
+    logAudit('認領待補代班', dtStr + ' ' + dnLabel(dn) + ' ' + g + '：' + nm + ' 認領代班 ' + leaveName + '（已轉為標準成對請假＋代班）', { shift: dnLabel(dn), group: g, date: dtStr });
+    autoWaivePenaltyByKey(monthKey, 'leave|' + monthKey + '|' + dn + '|' + g + '|' + d + '|' + leaveName, '已由 ' + nm + ' 認領補齊代班，無實際人力損失，系統自動撤銷懲罰');
+    toast('✅ ' + nm + ' 已成功認領代班 ' + leaveName);
+  }
+  saveMonth(); closeClaimGapDlg(); renderSched();
+}
+function approveShortage(dn, g, d, leaveName) {
+  if (!requireOperator()) return;
+  const arr = data.shifts[dn][g].leaves[d] || [];
+  const entry = arr.find(p => sameName(p.leave, leaveName));
+  if (!entry || !isPendingCover(entry)) { toast('此缺口已處理'); renderSched(); return; }
+  if (!confirm('確定核准 ' + monthKey + '-' + pad2(d) + ' ' + dnLabel(dn) + ' ' + g + ' 組「當日允許缺口 (-1)」（請假人：' + leaveName + '）嗎？')) return;
+  pushUndo();
+  entry.sub = '[核准缺口]';
+  const dtStr = monthKey + '-' + pad2(d);
+  logAudit('主管核准缺口', dtStr + ' ' + dnLabel(dn) + ' ' + g + '：主管／操作者 ' + operator + ' 核准當日允許缺口 (-1)（請假人：' + leaveName + '）', { shift: dnLabel(dn), group: g, date: dtStr });
+  saveMonth(); renderSched();
+  toast('✅ 已核准當日允許缺口 (-1)');
+}
+
+/* ---------- 2. 技術員自助「加班公平登記池」＋非同步擲骰子／預選猜拳 ---------- */
+function poolKeyOf(mk, dn, g, d) { return mk + '|' + dn + '|' + g + '|' + d; }
+function loadOtPools() {
+  try { otPools = JSON.parse(localStorage.getItem(OT_POOL_KEY) || '{}') || {}; } catch (e) { otPools = {}; }
+}
+function saveOtPools() {
+  try { localStorage.setItem(OT_POOL_KEY, JSON.stringify(otPools)); } catch (e) {}
+}
+function getOtPool(pk) { return otPools[pk] || null; }
+function ensureOtPool(mk, dn, g, d) {
+  const pk = poolKeyOf(mk, dn, g, d);
+  if (!otPools[pk]) {
+    otPools[pk] = { key: pk, monthKey: mk, dn, g, d, status: 'open', deadline: '', mode: 'dice', useRescueWeight: true, useConsolationWeight: true, entries: [], result: null };
+  }
+  return otPools[pk];
+}
+function hashStr(s) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h >>> 0;
+}
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const RPS_LIST = ['scissors', 'rock', 'paper'];
+const RPS_LABEL = { scissors: '✌️ 剪刀', rock: '✊ 石頭', paper: '🖐️ 布' };
+function encodeRps(choice, entryId) {
+  const idx = RPS_LIST.indexOf(choice);
+  if (idx < 0) return '';
+  const shift = hashStr('rps|' + entryId) % 3;
+  const code = (idx + shift) % 3;
+  return ['K', 'M', 'Q'][code] + String((hashStr(entryId) % 89) + 10);
+}
+function decodeRps(rpsCode, entryId) {
+  if (!rpsCode) return '';
+  const cIdx = ['K', 'M', 'Q'].indexOf(rpsCode.charAt(0));
+  if (cIdx < 0) return '';
+  const shift = hashStr('rps|' + entryId) % 3;
+  return RPS_LIST[(cIdx - shift + 3) % 3];
+}
+function rpsWinnerMove(m1, m2) {
+  if (m1 === m2) return '';
+  if ((m1 === 'rock' && m2 === 'scissors') || (m1 === 'scissors' && m2 === 'paper') || (m1 === 'paper' && m2 === 'rock')) return m1;
+  return m2;
+}
+function priorConsolationCount(name, mk, excludePoolKey) {
+  let cnt = 0;
+  for (const k in otPools) {
+    if (k === excludePoolKey) continue;
+    const pl = otPools[k];
+    if (!pl || pl.monthKey !== mk || pl.status !== 'drawn' || !pl.result) continue;
+    if ((pl.result.waitlist || []).some(nm => sameName(nm, name))) cnt++;
+  }
+  return cnt;
+}
+function monthlyPersonMetrics(name, mk) {
+  const stats = personStats();
+  const r = stats.find(x => sameName(x.name, name));
+  return { otH: r ? r.otH : 0, coverCount: r ? r.cover : 0 };
+}
+function openOtPoolDialog(dn, g, d) {
+  if (!requireOperator()) return;
+  const n = daysInMonth(monthKey);
+  poolCtx.dn = dn || viewDN || 'day';
+  poolCtx.g = g || (viewGroup !== 'all' ? viewGroup : 'Recipe');
+  poolCtx.d = Math.min(Math.max(1, Number(d) || (viewMode === 'mobile' ? mobileDay : 1)), n);
+  poolCtx.rps = '';
+  const daySel = $('poolDaySel');
+  daySel.textContent = '';
+  for (let i = 1; i <= n; i++) daySel.appendChild(el('option', { value: String(i), text: monthKey + '-' + pad2(i) + '（週' + WEEK[weekday(monthKey, i)] + '）' }));
+  daySel.value = String(poolCtx.d);
+  $('poolDnSel').value = poolCtx.dn;
+  $('poolGrpSel').value = poolCtx.g;
+  document.querySelectorAll('#poolRpsGroup .rps-btn').forEach(b => b.classList.toggle('on', b.dataset.rps === ''));
+  $('poolRegMsg').textContent = '';
+  checkAutoDeadlinePools(poolKeyOf(monthKey, poolCtx.dn, poolCtx.g, poolCtx.d));
+  renderOtPoolDialog();
+  const dlg = $('otPoolDlg');
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+}
+function closeOtPoolDialog() {
+  const dlg = $('otPoolDlg');
+  if (dlg.open && typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
+  renderSched();
+}
+function renderOtPoolDialog() {
+  const { dn, g, d } = poolCtx;
+  const pk = poolKeyOf(monthKey, dn, g, d);
+  const pl = ensureOtPool(monthKey, dn, g, d);
+  const curOt = overtimeOf(dn, g, d);
+  const cap = cfg.otCap[g];
+  const remain = Math.max(0, cap - curOt.length);
+  $('poolTitle').textContent = '🎲 加班公平登記池｜' + monthKey + '-' + pad2(d) + ' ' + dnLabel(dn) + ' ' + g + ' 組';
+  $('poolCapBadge').textContent = '目前加班 ' + curOt.length + '/' + cap + '（剩餘名額 ' + remain + '）';
+  const locked = pl.status === 'drawn';
+  $('poolStatusBar').textContent = locked
+    ? '🔒 本日登記池已開獎鎖定（防重抽），正取已自動填入加班人員；若需協調可由正取者點「讓給候補」。'
+    : '🟢 開放非同步自助登記中（大家不需同時在線）' + (pl.deadline ? '｜⏰ 截止自動開獎：' + pl.deadline.replace('T', ' ') : '｜全員登記完後任一參與者皆可按「立即開獎」');
+
+  // Person dropdown
+  const psel = $('poolPersonSel');
+  psel.textContent = '';
+  const members = groupMembers(g);
+  psel.appendChild(el('option', { value: '', text: members.length ? '— 選擇本組成員 —' : '— 請輸入姓名 —' }));
+  for (const nm of members) psel.appendChild(el('option', { value: nm, text: nm }));
+  if (operator && members.some(x => sameName(x, operator))) psel.value = members.find(x => sameName(x, operator));
+
+  $('poolOptRescue').checked = pl.useRescueWeight !== false;
+  $('poolOptConsol').checked = pl.useConsolationWeight !== false;
+  $('poolModeSel').value = pl.mode || 'dice';
+  $('poolDeadlineInput').value = pl.deadline || '';
+
+  // Disable controls when locked
+  $('poolRegSection').style.opacity = locked ? '.6' : '1';
+  $('poolRegBtn').disabled = locked;
+  $('poolPersonSel').disabled = locked;
+  $('poolPersonInput').disabled = locked;
+  $('poolOptRescue').disabled = locked;
+  $('poolOptConsol').disabled = locked;
+  $('poolModeSel').disabled = locked;
+  $('poolDeadlineInput').disabled = locked;
+  $('poolSaveDeadlineBtn').disabled = locked;
+  $('poolDrawBtn').disabled = locked || pl.entries.length === 0;
+  $('poolDrawBtn').textContent = locked ? '🔒 已開獎鎖定' : '🎲 立即開獎／結算（' + pl.entries.length + '人）';
+
+  const body = $('poolListBody');
+  body.textContent = '';
+  if (!locked) {
+    $('poolListHead').textContent = '3. 目前登記名單（' + pl.entries.length + ' 人）';
+    if (!pl.entries.length) {
+      body.appendChild(el('div', { class: 'hint', text: '尚無人登記。技術員可隨時點選上方按鈕非同步報名。' }));
+      return;
+    }
+    for (const ent of pl.entries) {
+      const m = monthlyPersonMetrics(ent.name, monthKey);
+      const pens = activePenaltiesFor(ent.name, monthKey);
+      const priorLoss = priorConsolationCount(ent.name, monthKey, pk);
+      const tags = [
+        el('span', { class: 'pill-sm', text: '本月加班 ' + m.otH + 'h' }),
+        ent.hasRps ? el('span', { class: 'pill-sm lock', text: '🔒 已秘密出拳' }) : el('span', { class: 'pill-sm', text: '🎲 隨機／擲骰' })
+      ];
+      if (pens.length) tags.push(el('span', { class: 'pill-sm pen', text: '⚠️ 上月違規懲罰 (x' + pens.length + ')', title: pens.map(x => x.date + ' ' + x.type).join('；') }));
+      if (m.coverCount > 0) tags.push(el('span', { class: 'pill-sm bonus', text: '🔥 救火代班 x' + m.coverCount }));
+      if (priorLoss > 0) tags.push(el('span', { class: 'pill-sm bonus', text: '🛡️ 上次落選保底' }));
+      body.appendChild(el('div', { class: 'pool-entry' }, [
+        el('div', { style: 'display:flex;align-items:center;gap:6px;flex-wrap:wrap' }, [el('strong', { text: ent.name }), ...tags]),
+        el('button', { type: 'button', text: '退出登記', onclick: () => withdrawFromOtPool(pk, ent.name) })
+      ]));
+    }
+  } else {
+    const res = pl.result;
+    $('poolListHead').textContent = '3. 開獎結算結果（' + (res.mode === 'rps' ? '✊ 預選猜拳亮牌' : '🎲 公開擲骰子') + '｜' + (res.trigger === 'deadline' ? '⏰ 截止自動開獎' : '觸發：' + res.drawnBy) + '｜' + res.drawnAt + '）';
+    for (const row of (res.rows || [])) {
+      const isWin = (res.winners || []).some(w => sameName(w, row.name));
+      const wIdx = (res.waitlist || []).findIndex(w => sameName(w, row.name));
+      const inCurrentOt = curOt.some(x => sameName(x, row.name));
+      const cls = row.outcome === 'disq' ? 'pool-entry disq' : (isWin ? 'pool-entry winner' : 'pool-entry waitlist');
+      const badges = [
+        el('span', { class: 'pill-sm', text: '當月 ' + row.otH + 'h' })
+      ];
+      if (row.penaltyCount > 0) badges.push(el('span', { class: 'pill-sm pen', text: '⚠️ 上月懲罰 x' + row.penaltyCount }));
+      if (row.bonusText) badges.push(el('span', { class: 'pill-sm bonus', text: row.bonusText }));
+      if (row.rpsChoice) badges.push(el('span', { class: 'pill-sm lock', text: (RPS_LABEL[row.rpsChoice] || row.rpsChoice) + (row.rpsRandom ? '(隨機)' : '') }));
+      if (row.diceRolls && row.diceRolls.length) badges.push(el('span', { class: 'pill-sm', text: '🎲 ' + row.diceRolls.join(' → ') }));
+      if (isWin) badges.push(el('span', { class: 'pill-sm win', text: inCurrentOt ? '✅ 正取（已入班表）' : '正取（已讓渡／移除）' }));
+      else if (wIdx >= 0) badges.push(el('span', { class: 'pill-sm wait', text: '候補 ' + (wIdx + 1) }));
+      else if (row.outcome === 'disq') badges.push(el('span', { class: 'pill-sm pen', text: '⛔ 不合規排除：' + row.reason }));
+
+      const rightBtns = [];
+      if (isWin && inCurrentOt) {
+        rightBtns.push(el('button', { type: 'button', text: '🤝 讓給候補', onclick: () => yieldOtWinner(pk, row.name) }));
+      } else if (wIdx >= 0 && curOt.length < cap) {
+        rightBtns.push(el('button', { type: 'button', class: 'primary', text: '⬆️ 候補遞補', onclick: () => promoteWaitlist(pk, row.name) }));
+      }
+      body.appendChild(el('div', { class: cls }, [
+        el('div', { style: 'display:flex;align-items:center;gap:6px;flex-wrap:wrap' }, [el('strong', { text: row.name }), ...badges]),
+        rightBtns.length ? el('div', { style: 'display:flex;gap:6px' }, rightBtns) : null
+      ]));
+    }
+    if (res.yielded && res.yielded.length) {
+      const yBox = el('div', { class: 'hint', style: 'margin-top:6px' });
+      yBox.textContent = '🤝 讓渡／遞補紀錄：' + res.yielded.map(y => y.from + ' → ' + (y.to || '無候補') + ' (' + y.at + ')').join('；');
+      body.appendChild(yBox);
+    }
+  }
+}
+function registerInOtPool() {
+  if (!requireOperator()) return;
+  const { dn, g, d } = poolCtx;
+  const pk = poolKeyOf(monthKey, dn, g, d);
+  const pl = ensureOtPool(monthKey, dn, g, d);
+  if (pl.status === 'drawn') { $('poolRegMsg').textContent = '此登記池已開獎鎖定'; return; }
+  const nm = cleanName($('poolPersonInput').value) || cleanName($('poolPersonSel').value);
+  if (!nm) { $('poolRegMsg').textContent = '請選擇或輸入登記人員姓名'; return; }
+  if (pl.entries.some(x => sameName(x.name, nm))) { $('poolRegMsg').textContent = nm + ' 已在登記池中'; return; }
+  if (overtimeOf(dn, g, d).some(x => sameName(x, nm))) { $('poolRegMsg').textContent = nm + ' 已在當日加班名單中'; return; }
+  if (leavesOf(dn, g, d).some(p => sameName(p.leave, nm))) { $('poolRegMsg').textContent = nm + ' 當天請假，不能登記加班'; return; }
+  const errs = complianceErrors(nm, monthKey, d, dn, 'ot');
+  if (errs.length) { $('poolRegMsg').textContent = errs.join('\n'); return; }
+  const entryId = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const hasRps = !!poolCtx.rps;
+  const rpsCode = hasRps ? encodeRps(poolCtx.rps, entryId) : '';
+  const ent = { id: entryId, name: nm, hasRps, rpsCode, registeredAt: nowStamp() };
+  pl.entries.push(ent);
+  saveOtPools();
+  const dtStr = monthKey + '-' + pad2(d);
+  logAudit('加班池登記', dtStr + ' ' + dnLabel(dn) + ' ' + g + '：' + nm + ' 登記加班公平池（' + (hasRps ? '🔒已秘密出拳' : '🎲隨機／擲骰') + '）' + ' [POOL_REG:' + JSON.stringify({ pk, id: entryId, n: nm, r: rpsCode }) + ']', { shift: dnLabel(dn), group: g, date: dtStr });
+  $('poolPersonInput').value = '';
+  $('poolRegMsg').textContent = '';
+  toast('✅ ' + nm + ' 已登記加班公平池');
+  renderOtPoolDialog();
+  updateFeatureBadges();
+}
+function withdrawFromOtPool(pk, nm) {
+  if (!requireOperator()) return;
+  const pl = getOtPool(pk);
+  if (!pl || pl.status === 'drawn') return;
+  const idx = pl.entries.findIndex(x => sameName(x.name, nm));
+  if (idx < 0) return;
+  pl.entries.splice(idx, 1);
+  saveOtPools();
+  const dtStr = pl.monthKey + '-' + pad2(pl.d);
+  logAudit('加班池退出', dtStr + ' ' + dnLabel(pl.dn) + ' ' + pl.g + '：' + nm + ' 退出加班公平登記池 [POOL_WD:' + JSON.stringify({ pk, n: nm }) + ']', { shift: dnLabel(pl.dn), group: pl.g, date: dtStr });
+  toast('已退出登記：' + nm);
+  renderOtPoolDialog();
+  updateFeatureBadges();
+}
+function savePoolSettings() {
+  const { dn, g, d } = poolCtx;
+  const pk = poolKeyOf(monthKey, dn, g, d);
+  const pl = ensureOtPool(monthKey, dn, g, d);
+  if (pl.status === 'drawn') return;
+  pl.useRescueWeight = $('poolOptRescue').checked;
+  pl.useConsolationWeight = $('poolOptConsol').checked;
+  pl.mode = $('poolModeSel').value || 'dice';
+  pl.deadline = $('poolDeadlineInput').value || '';
+  saveOtPools();
+}
+function savePoolDeadlineAction() {
+  if (!requireOperator()) return;
+  savePoolSettings();
+  const { dn, g, d } = poolCtx;
+  const pk = poolKeyOf(monthKey, dn, g, d);
+  const pl = getOtPool(pk);
+  const dtStr = monthKey + '-' + pad2(d);
+  logAudit('加班池設定', dtStr + ' ' + dnLabel(dn) + ' ' + g + '：設定決勝=' + (pl.mode === 'rps' ? '預選猜拳' : '擲骰子') + (pl.deadline ? '、截止=' + pl.deadline.replace('T', ' ') : '') + ' [POOL_CFG:' + JSON.stringify({ pk, dl: pl.deadline, m: pl.mode, rw: pl.useRescueWeight ? 1 : 0, cw: pl.useConsolationWeight ? 1 : 0 }) + ']', { shift: dnLabel(dn), group: g, date: dtStr });
+  toast('已更新登記池設定');
+  checkAutoDeadlinePools(pk);
+  renderOtPoolDialog();
+}
+function resolveTiedGroup(group, mode, rng) {
+  if (group.length <= 1) return group;
+  const rollDiceTiebreak = (sub) => {
+    if (sub.length <= 1) return sub;
+    const buckets = new Map();
+    for (const item of sub) {
+      const roll = Math.floor(rng() * 6) + 1;
+      item.diceRolls.push(roll);
+      if (!buckets.has(roll)) buckets.set(roll, []);
+      buckets.get(roll).push(item);
+    }
+    const ordered = [];
+    for (const val of [...buckets.keys()].sort((a, b) => b - a)) {
+      const b = buckets.get(val);
+      if (b.length === 1) ordered.push(b[0]);
+      else ordered.push(...rollDiceTiebreak(b));
+    }
+    return ordered;
+  };
+  if (mode === 'rps') {
+    for (const item of group) {
+      if (!item.rpsChoice) {
+        item.rpsChoice = RPS_LIST[Math.floor(rng() * 3)];
+        item.rpsRandom = true;
+      }
+    }
+    const distinct = [...new Set(group.map(x => x.rpsChoice))];
+    if (distinct.length === 2) {
+      const winMove = rpsWinnerMove(distinct[0], distinct[1]);
+      const winners = group.filter(x => x.rpsChoice === winMove);
+      const losers = group.filter(x => x.rpsChoice !== winMove);
+      return [...rollDiceTiebreak(winners), ...rollDiceTiebreak(losers)];
+    }
+    // All same move or 3-way Rock-Paper-Scissors cycle -> automatic Dice fallback!
+    return rollDiceTiebreak(group);
+  }
+  return rollDiceTiebreak(group);
+}
+function executeOtPoolDraw(pk, trigger) {
+  const pl = getOtPool(pk);
+  if (!pl || pl.status === 'drawn' || !pl.entries.length) return false;
+  if (trigger === 'manual' && !requireOperator()) return false;
+  if (trigger === 'manual') savePoolSettings();
+  const { monthKey: mk, dn, g, d } = pl;
+  const curOt = overtimeOf(dn, g, d);
+  const cap = cfg.otCap[g];
+  const slots = Math.max(0, cap - curOt.length);
+
+  // Deterministic PRNG: for deadline auto-draw, seeded solely by pool identity + sorted participants + deadline
+  const sortedNames = pl.entries.map(e => e.name).sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+  const seedStr = pk + '|' + sortedNames.join(',') + '|' + (pl.deadline || 'manual') + '|' + pl.mode;
+  const rng = mulberry32(hashStr(seedStr));
+
+  const eligible = [];
+  const disqualified = [];
+  for (const ent of pl.entries) {
+    if (curOt.some(x => sameName(x, ent.name))) { disqualified.push({ name: ent.name, reason: '已在當日加班名單' }); continue; }
+    if (leavesOf(dn, g, d).some(p => sameName(p.leave, ent.name))) { disqualified.push({ name: ent.name, reason: '當天已請假' }); continue; }
+    const errs = complianceErrors(ent.name, mk, d, dn, 'ot');
+    if (errs.length) { disqualified.push({ name: ent.name, reason: errs[0] }); continue; }
+    const m = monthlyPersonMetrics(ent.name, mk);
+    const pens = activePenaltiesFor(ent.name, mk);
+    const priorLoss = priorConsolationCount(ent.name, mk, pk);
+    let score = m.otH;
+    const bonusParts = [];
+    if (pl.useRescueWeight && m.coverCount > 0) { score -= 6; bonusParts.push('🔥救火-6'); }
+    if (pl.useConsolationWeight && priorLoss > 0) { score -= 6; bonusParts.push('🛡️保底-6'); }
+    const decodedRps = ent.hasRps ? decodeRps(ent.rpsCode, ent.id) : '';
+    eligible.push({
+      name: ent.name, otH: m.otH, coverCount: m.coverCount, priorLoss,
+      penaltyCount: pens.length, score, bonusText: bonusParts.join(' '),
+      rpsChoice: decodedRps, rpsRandom: false, diceRolls: [], outcome: ''
+    });
+  }
+
+  // Group by (penaltyCount ASC, score ASC)
+  const tierMap = new Map();
+  for (const item of eligible) {
+    const tk = String(item.penaltyCount).padStart(3, '0') + '|' + String(item.score + 1000).padStart(5, '0');
+    if (!tierMap.has(tk)) tierMap.set(tk, []);
+    tierMap.get(tk).push(item);
+  }
+  const ranked = [];
+  for (const tk of [...tierMap.keys()].sort()) {
+    const grp = tierMap.get(tk);
+    ranked.push(...resolveTiedGroup(grp, pl.mode, rng));
+  }
+
+  const winners = [];
+  const waitlist = [];
+  pushUndo();
+  for (let i = 0; i < ranked.length; i++) {
+    const r = ranked[i];
+    if (winners.length < slots) {
+      r.outcome = 'win';
+      winners.push(r.name);
+      if (mk === monthKey) {
+        (data.shifts[dn][g].overtime[d] || (data.shifts[dn][g].overtime[d] = [])).push(r.name);
+      }
+    } else {
+      r.outcome = 'wait';
+      waitlist.push(r.name);
+    }
+  }
+  const allRows = [
+    ...ranked,
+    ...disqualified.map(dq => ({ name: dq.name, otH: monthlyPersonMetrics(dq.name, mk).otH, penaltyCount: 0, bonusText: '', rpsChoice: '', diceRolls: [], outcome: 'disq', reason: dq.reason }))
+  ];
+  pl.status = 'drawn';
+  pl.result = {
+    drawnAt: nowStamp(),
+    drawnBy: trigger === 'deadline' ? '⏰截止自動開獎' : (operator || '技術員'),
+    trigger, mode: pl.mode,
+    useRescueWeight: pl.useRescueWeight, useConsolationWeight: pl.useConsolationWeight,
+    winners, waitlist, disqualified, yielded: [], rows: allRows
+  };
+  saveOtPools();
+  if (mk === monthKey) saveMonth();
+  const dtStr = mk + '-' + pad2(d);
+  const summaryRows = ranked.map(r => r.name + '(' + r.otH + 'h' + (r.penaltyCount ? ',懲x' + r.penaltyCount : '') + (r.rpsChoice ? ',' + r.rpsChoice[0].toUpperCase() : '') + (r.diceRolls.length ? ',🎲' + r.diceRolls.join('/') : '') + ')').join(',');
+  const compactMeta = { pk, w: winners, wl: waitlist.slice(0, 12), m: pl.mode, tr: trigger };
+  const metaTag = ' [POOL_DRAW:' + JSON.stringify(compactMeta) + ']';
+  const maxPrefix = Math.max(60, 495 - metaTag.length);
+  const prefixText = (dtStr + ' ' + dnLabel(dn) + ' ' + g + '：' + (pl.mode === 'rps' ? '預選猜拳' : '擲骰子') + '結算｜正取：' + (winners.join('、') || '無') + '｜候補：' + (waitlist.map((x, i) => (i + 1) + '.' + x).join(' ') || '無') + '｜明細：' + summaryRows).slice(0, maxPrefix);
+  logAudit('加班池開獎', prefixText + metaTag, { shift: dnLabel(dn), group: g, date: dtStr });
+  toast('🎲 開獎完成！正取：' + (winners.join('、') || '無'));
+  return true;
+}
+function checkAutoDeadlinePools(targetPk) {
+  const nowMs = Date.now();
+  for (const pk in otPools) {
+    if (targetPk && pk !== targetPk) continue;
+    const pl = otPools[pk];
+    if (!pl || pl.status !== 'open' || !pl.deadline || !pl.entries.length) continue;
+    if (pl.monthKey !== monthKey) continue;
+    const dlMs = new Date(pl.deadline).getTime();
+    if (!isNaN(dlMs) && dlMs <= nowMs) executeOtPoolDraw(pk, 'deadline');
+  }
+}
+function yieldOtWinner(pk, winnerName) {
+  if (!requireOperator()) return;
+  const pl = getOtPool(pk);
+  if (!pl || pl.status !== 'drawn' || !pl.result) return;
+  const { dn, g, d, monthKey: mk } = pl;
+  if (mk !== monthKey) return;
+  const cur = overtimeOf(dn, g, d);
+  const idx = cur.findIndex(x => sameName(x, winnerName));
+  if (idx < 0) { toast(winnerName + ' 已不在加班名單中'); return; }
+  // Find first compliant waitlist candidate
+  let promoted = '';
+  for (const cand of (pl.result.waitlist || [])) {
+    if (cur.some(x => sameName(x, cand))) continue;
+    if (leavesOf(dn, g, d).some(p => sameName(p.leave, cand))) continue;
+    if (complianceErrors(cand, mk, d, dn, 'ot').length === 0) { promoted = cand; break; }
+  }
+  pushUndo();
+  cur.splice(idx, 1);
+  if (promoted) {
+    cur.push(promoted);
+    pl.result.waitlist = pl.result.waitlist.filter(x => !sameName(x, promoted));
+    if (!pl.result.winners.some(x => sameName(x, promoted))) pl.result.winners.push(promoted);
+  }
+  if (!cur.length) delete data.shifts[dn][g].overtime[d];
+  pl.result.yielded = pl.result.yielded || [];
+  pl.result.yielded.push({ from: winnerName, to: promoted, at: nowStamp(), by: operator });
+  saveOtPools();
+  const dtStr = mk + '-' + pad2(d);
+  // If no replacement found AND within 2 days -> manpower loss penalty; if replacement found -> NO penalty!
+  if (!promoted && isWithinTwoDays(mk, d)) {
+    autoCreatePenalty({
+      month: mk, date: dtStr, name: winnerName, group: g,
+      type: '加班臨時請假／爽約（下月懲罰）',
+      detail: '前兩天內讓出加班且無合規候補遞補，造成人力損失，系統自動記點下月生效',
+      autoKey: 'ot|' + mk + '|' + dn + '|' + g + '|' + d + '|' + winnerName
+    });
+  }
+  logAudit('加班池讓渡', dtStr + ' ' + dnLabel(dn) + ' ' + g + '：' + winnerName + ' 自願讓出加班名額' + (promoted ? '，自動遞補候補 ' + promoted + '（無人力損失）' : '（目前無合規候補可遞補）') + ' [POOL_YLD:' + JSON.stringify({ pk, f: winnerName, t: promoted }) + ']', { shift: dnLabel(dn), group: g, date: dtStr });
+  saveMonth();
+  renderOtPoolDialog();
+  renderSched();
+  toast(promoted ? ('🤝 ' + winnerName + ' 已讓給候補 ' + promoted + '！') : ('已移出 ' + winnerName + '，目前無合規候補'));
+}
+function promoteWaitlist(pk, candName) {
+  if (!requireOperator()) return;
+  const pl = getOtPool(pk);
+  if (!pl || pl.status !== 'drawn' || !pl.result) return;
+  const { dn, g, d, monthKey: mk } = pl;
+  if (mk !== monthKey) return;
+  const cur = overtimeOf(dn, g, d);
+  if (cur.length >= cfg.otCap[g]) { toast('當日加班名額已滿'); return; }
+  if (cur.some(x => sameName(x, candName))) { toast(candName + ' 已在加班名單'); return; }
+  const errs = complianceErrors(candName, mk, d, dn, 'ot');
+  if (errs.length) { toast('無法遞補：' + errs[0]); showBanner('⛔ 候補遞補被攔截：' + candName + '\n' + errs.join('\n'), 'bad'); return; }
+  pushUndo();
+  (data.shifts[dn][g].overtime[d] || (data.shifts[dn][g].overtime[d] = [])).push(candName);
+  pl.result.waitlist = (pl.result.waitlist || []).filter(x => !sameName(x, candName));
+  if (!pl.result.winners.some(x => sameName(x, candName))) pl.result.winners.push(candName);
+  pl.result.yielded = pl.result.yielded || [];
+  pl.result.yielded.push({ from: '空缺', to: candName, at: nowStamp(), by: operator });
+  saveOtPools();
+  // Auto-waive any auto-generated OT penalty for this slot since manpower is now filled!
+  autoWaivePenaltyByPrefix(mk, 'ot|' + mk + '|' + dn + '|' + g + '|' + d + '|', '已由候補 ' + candName + ' 遞補加班，無實際人力損失，系統自動撤銷懲罰');
+  const dtStr = mk + '-' + pad2(d);
+  logAudit('候補遞補加班', dtStr + ' ' + dnLabel(dn) + ' ' + g + '：候補 ' + candName + ' 遞補進入加班名單 [POOL_YLD:' + JSON.stringify({ pk, f: '空缺', t: candName }) + ']', { shift: dnLabel(dn), group: g, date: dtStr });
+  saveMonth();
+  if ($('otPoolDlg').open) renderOtPoolDialog();
+  renderSched();
+  toast('⬆️ 候補 ' + candName + ' 已遞補進入加班名單！');
+}
+function showOtRemovalBanner(dn, g, d, nm, autoPen) {
+  const b = $('complianceBanner');
+  const t = $('complianceBannerText');
+  if (!b || !t) return;
+  b.className = 'panel noprint compliance-banner ' + (autoPen ? 'bad' : 'warn');
+  t.textContent = '';
+  const dtStr = monthKey + '-' + pad2(d);
+  t.appendChild(el('div', { text: '↩️ 已移除 ' + dtStr + ' ' + dnLabel(dn) + ' ' + g + ' 加班人員：' + nm + (autoPen ? '（距離班別 ≤2 天，已自動記點下月懲罰；若立即遞補將自動撤銷）' : '') }));
+  const act = el('div', { class: 'banner-actions' });
+  const pk = poolKeyOf(monthKey, dn, g, d);
+  const pl = getOtPool(pk);
+  if (pl && pl.status === 'drawn' && pl.result && pl.result.waitlist && pl.result.waitlist.length) {
+    const nextCand = pl.result.waitlist[0];
+    act.appendChild(el('button', { type: 'button', class: 'primary', text: '⬆️ 一鍵候補遞補（' + nextCand + '）', onclick: () => { promoteWaitlist(pk, nextCand); b.hidden = true; } }));
+  }
+  if (!autoPen) {
+    act.appendChild(el('button', { type: 'button', text: '📝 標記為臨時請假／爽約（下月懲罰）', onclick: () => {
+      autoCreatePenalty({
+        month: monthKey, date: dtStr, name: nm, group: g,
+        type: '加班臨時請假／爽約（下月懲罰）',
+        detail: '領班手動標記：取消已排定加班，下月懲罰生效',
+        autoKey: ''
+      });
+      b.hidden = true;
+      renderSched();
+      toast('已記點 ' + nm + ' 下月懲罰');
+    } }));
+  }
+  if (act.children.length) t.appendChild(act);
+  b.hidden = false;
+}
+
+/* ---------- 3. 領班註記與下個月生效懲罰機制 ---------- */
+function loadLeadNotes() {
+  try { leadNotes = JSON.parse(localStorage.getItem(LEAD_NOTES_KEY) || '{}') || {}; } catch (e) { leadNotes = {}; }
+}
+function saveLeadNotes() {
+  try { localStorage.setItem(LEAD_NOTES_KEY, JSON.stringify(leadNotes)); } catch (e) {}
+}
+function notesOfMonth(mk) {
+  return (leadNotes[mk] || []).filter(n => !n.revoked);
+}
+function activePenaltiesFor(name, targetMk) {
+  const prevMk = shiftMonthKey(targetMk, -1);
+  return notesOfMonth(prevMk).filter(n => n.penalty && sameName(n.name, name));
+}
+function leadNoteSummaryFor(name, mk) {
+  const prevPens = activePenaltiesFor(name, mk);
+  const curr = notesOfMonth(mk).filter(n => sameName(n.name, name));
+  const parts = [];
+  if (prevPens.length) parts.push('⚠️上月懲罰x' + prevPens.length);
+  if (curr.length) parts.push('本月註記x' + curr.length);
+  return parts.length ? parts.join('｜') : '無';
+}
+function renderHoursLeadCell(name) {
+  const prevPens = activePenaltiesFor(name, monthKey);
+  const curr = notesOfMonth(monthKey).filter(n => sameName(n.name, name));
+  const td = el('td');
+  if (!prevPens.length && !curr.length) {
+    td.appendChild(el('button', { type: 'button', style: 'font-size:11.5px;padding:3px 7px', text: '＋註記', onclick: () => openLeadNotesDialog(name) }));
+    return td;
+  }
+  const wrap = el('div', { style: 'display:flex;gap:4px;flex-wrap:wrap;align-items:center' });
+  if (prevPens.length) wrap.appendChild(el('span', { class: 'pill-sm pen', text: '⚠️ 上月懲罰x' + prevPens.length, title: prevPens.map(x => x.date + ' ' + x.type).join('；') }));
+  if (curr.length) wrap.appendChild(el('span', { class: 'pill-sm bonus', text: '📝 本月x' + curr.length, title: curr.map(x => x.date + ' ' + x.type).join('；') }));
+  wrap.appendChild(el('button', { type: 'button', style: 'font-size:11px;padding:2px 6px', text: '管理', onclick: () => openLeadNotesDialog(name) }));
+  td.appendChild(wrap);
+  return td;
+}
+function renderHoursLeadBadge(name) {
+  const prevPens = activePenaltiesFor(name, monthKey);
+  const curr = notesOfMonth(monthKey).filter(n => sameName(n.name, name));
+  if (!prevPens.length && !curr.length) return null;
+  const txt = (prevPens.length ? '⚠️ 上月懲罰x' + prevPens.length : '') + (prevPens.length && curr.length ? ' · ' : '') + (curr.length ? '📝 本月註記x' + curr.length : '');
+  return el('button', { type: 'button', class: 'pill-sm ' + (prevPens.length ? 'pen' : 'bonus'), text: txt, onclick: () => openLeadNotesDialog(name) });
+}
+function autoCreatePenalty(opts) {
+  const mk = opts.month;
+  if (!leadNotes[mk]) leadNotes[mk] = [];
+  if (opts.autoKey && leadNotes[mk].some(x => !x.revoked && x.autoKey === opts.autoKey)) return null;
+  const id = 'ln' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const rec = {
+    id, month: mk, effectiveMonth: shiftMonthKey(mk, 1), date: opts.date, name: opts.name,
+    type: opts.type, detail: opts.detail || '', penalty: true, auto: !!opts.autoKey,
+    autoKey: opts.autoKey || '', by: operator || '系統', at: nowStamp(), revoked: false
+  };
+  leadNotes[mk].push(rec);
+  saveLeadNotes();
+  logAudit('領班註記新增', rec.date + ' ' + rec.name + '：' + rec.type + (rec.detail ? '（' + rec.detail.slice(0, 60) + '）' : '') + '｜下月(' + rec.effectiveMonth + ')生效 [LN_ADD:' + JSON.stringify({ id: rec.id, mk, dt: rec.date, n: rec.name, t: rec.type, d: rec.detail.slice(0, 80), p: 1, ak: rec.autoKey }) + ']', { month: mk, date: rec.date });
+  updateFeatureBadges();
+  return rec;
+}
+function autoWaivePenaltyByKey(mk, autoKey, reason) {
+  const list = leadNotes[mk] || [];
+  const targets = list.filter(x => !x.revoked && x.autoKey === autoKey);
+  if (!targets.length) return;
+  for (const rec of targets) {
+    rec.revoked = true;
+    rec.revokedReason = reason;
+    logAudit('懲罰自動撤銷', rec.date + ' ' + rec.name + '：' + reason + ' [LN_DEL:' + JSON.stringify({ id: rec.id, mk }) + ']', { month: mk, date: rec.date });
+  }
+  saveLeadNotes();
+  updateFeatureBadges();
+}
+function autoWaivePenaltyByPrefix(mk, prefix, reason) {
+  const list = leadNotes[mk] || [];
+  const targets = list.filter(x => !x.revoked && x.autoKey && x.autoKey.startsWith(prefix));
+  if (!targets.length) return;
+  for (const rec of targets) {
+    rec.revoked = true;
+    rec.revokedReason = reason;
+    logAudit('懲罰自動撤銷', rec.date + ' ' + rec.name + '：' + reason + ' [LN_DEL:' + JSON.stringify({ id: rec.id, mk }) + ']', { month: mk, date: rec.date });
+  }
+  saveLeadNotes();
+  updateFeatureBadges();
+}
+function openLeadNotesDialog(prefillName) {
+  if (!requireOperator()) return;
+  $('leadEditId').value = '';
+  $('leadFormTitle').textContent = '新增領班註記（' + monthKey + '）';
+  $('leadCancelEditBtn').hidden = true;
+  $('leadNextMonthLbl').textContent = shiftMonthKey(monthKey, 1);
+  $('leadNotesSub').textContent = '本月（' + monthKey + '）記點將於下個月（' + shiftMonthKey(monthKey, 1) + '）加班公平池生效；前兩天內臨時改班／無代班造成人力損失會自動記點，補齊人力後自動撤銷，領班亦可隨時修改或撤銷。';
+  const psel = $('leadPersonSel');
+  psel.textContent = '';
+  const people = rosterPeople();
+  psel.appendChild(el('option', { value: '', text: '— 選擇技術員 —' }));
+  for (const p of people) psel.appendChild(el('option', { value: p.name, text: '[' + p.group + '] ' + p.name }));
+  if (prefillName && people.some(p => sameName(p.name, prefillName))) psel.value = people.find(p => sameName(p.name, prefillName)).name;
+  $('leadPersonInput').value = prefillName && !psel.value ? prefillName : '';
+  $('leadDateInput').value = monthKey + '-01';
+  $('leadTypeSel').value = '加班臨時請假／爽約（下月懲罰）';
+  $('leadPenaltyChk').checked = true;
+  $('leadDetailInput').value = '';
+  $('leadMsg').textContent = '';
+  renderLeadNotesDialog();
+  const dlg = $('leadNotesDlg');
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+}
+function closeLeadNotesDialog() {
+  const dlg = $('leadNotesDlg');
+  if (dlg.open && typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
+  renderSched();
+}
+function renderLeadNotesDialog() {
+  const prevMk = shiftMonthKey(monthKey, -1);
+  const prevPens = notesOfMonth(prevMk).filter(n => n.penalty);
+  $('leadPrevPenHead').textContent = '上月（' + prevMk + '）帶入本月（' + monthKey + '）生效之懲罰（' + prevPens.length + ' 筆）';
+  const pBox = $('leadPrevPenList');
+  pBox.textContent = '';
+  if (!prevPens.length) pBox.appendChild(el('div', { class: 'hint', text: '上月無懲罰紀錄，本月所有人員皆為正常順位。' }));
+  else {
+    for (const n of prevPens) {
+      pBox.appendChild(el('div', { class: 'note-card is-pen' }, [
+        el('div', { class: 'note-card-top' }, [
+          el('strong', { text: n.date + '｜' + n.name + '｜' + n.type }),
+          el('span', { class: 'pill-sm pen', text: '本月懲罰生效中' })
+        ]),
+        n.detail ? el('div', { class: 'hint', text: n.detail }) : null,
+        el('div', { class: 'note-actions' }, [
+          el('button', { type: 'button', text: '↩️ 領班撤銷此懲罰', onclick: () => revokeLeadNote(prevMk, n.id) })
+        ])
+      ]));
+    }
+  }
+  const curr = notesOfMonth(monthKey);
+  $('leadCurrListHead').textContent = '本月（' + monthKey + '）領班註記紀錄（' + curr.length + ' 筆）';
+  const cBox = $('leadCurrList');
+  cBox.textContent = '';
+  if (!curr.length) cBox.appendChild(el('div', { class: 'hint', text: '本月尚無領班註記紀錄。' }));
+  else {
+    for (const n of curr) {
+      cBox.appendChild(el('div', { class: 'note-card' + (n.penalty ? ' is-pen' : '') }, [
+        el('div', { class: 'note-card-top' }, [
+          el('strong', { text: n.date + '｜' + n.name + '｜' + n.type }),
+          n.penalty ? el('span', { class: 'pill-sm pen', text: '⚠️ 下月(' + shiftMonthKey(monthKey, 1) + ')懲罰' }) : el('span', { class: 'pill-sm', text: '一般註記' })
+        ]),
+        n.detail ? el('div', { class: 'hint', text: n.detail + '（記錄：' + (n.by || '') + ' ' + (n.at || '') + '）' }) : null,
+        el('div', { class: 'note-actions' }, [
+          el('button', { type: 'button', text: '✏️ 編輯', onclick: () => startEditLeadNote(n) }),
+          el('button', { type: 'button', text: '🗑️ 撤銷／刪除', onclick: () => revokeLeadNote(monthKey, n.id) })
+        ])
+      ]));
+    }
+  }
+}
+function startEditLeadNote(n) {
+  $('leadEditId').value = n.id;
+  $('leadFormTitle').textContent = '✏️ 編輯領班註記（' + n.name + '）';
+  $('leadCancelEditBtn').hidden = false;
+  $('leadPersonSel').value = [...$('leadPersonSel').options].some(o => sameName(o.value, n.name)) ? n.name : '';
+  $('leadPersonInput').value = $('leadPersonSel').value ? '' : n.name;
+  $('leadDateInput').value = n.date || (monthKey + '-01');
+  $('leadTypeSel').value = n.type || '其他備註';
+  $('leadPenaltyChk').checked = !!n.penalty;
+  $('leadDetailInput').value = n.detail || '';
+}
+function saveLeadNoteForm() {
+  if (!requireOperator()) return;
+  const nm = cleanName($('leadPersonInput').value) || cleanName($('leadPersonSel').value);
+  if (!nm) { $('leadMsg').textContent = '請選擇或輸入人員姓名'; return; }
+  const dt = $('leadDateInput').value || (monthKey + '-01');
+  const mk = parseMonth(dt.slice(0, 7)) ? dt.slice(0, 7) : monthKey;
+  const type = $('leadTypeSel').value || '其他備註';
+  const detail = cleanName($('leadDetailInput').value).slice(0, 120);
+  const penalty = $('leadPenaltyChk').checked;
+  const editId = $('leadEditId').value;
+  if (!leadNotes[mk]) leadNotes[mk] = [];
+  if (editId) {
+    let target = null;
+    for (const k in leadNotes) {
+      const f = (leadNotes[k] || []).find(x => x.id === editId);
+      if (f) { target = f; break; }
+    }
+    if (target) {
+      target.name = nm; target.date = dt; target.type = type; target.detail = detail; target.penalty = penalty;
+      target.by = operator; target.at = nowStamp();
+      saveLeadNotes();
+      logAudit('領班註記修改', dt + ' ' + nm + '：修改為「' + type + '」' + (penalty ? '（下月懲罰）' : '（不懲罰）') + (detail ? '：' + detail.slice(0, 60) : '') + ' [LN_UPD:' + JSON.stringify({ id: target.id, mk: target.month, dt, n: nm, t: type, d: detail.slice(0, 80), p: penalty ? 1 : 0 }) + ']', { month: target.month, date: dt });
+      toast('✅ 已更新領班註記');
+    }
+  } else {
+    const id = 'ln' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const rec = { id, month: mk, effectiveMonth: shiftMonthKey(mk, 1), date: dt, name: nm, type, detail, penalty, auto: false, autoKey: '', by: operator, at: nowStamp(), revoked: false };
+    leadNotes[mk].push(rec);
+    saveLeadNotes();
+    logAudit('領班註記新增', dt + ' ' + nm + '：' + type + (penalty ? '（下月 ' + rec.effectiveMonth + ' 懲罰生效）' : '') + (detail ? '：' + detail.slice(0, 60) : '') + ' [LN_ADD:' + JSON.stringify({ id, mk, dt, n: nm, t: type, d: detail.slice(0, 80), p: penalty ? 1 : 0, ak: '' }) + ']', { month: mk, date: dt });
+    toast('✅ 已新增領班註記');
+  }
+  $('leadEditId').value = '';
+  $('leadFormTitle').textContent = '新增領班註記（' + monthKey + '）';
+  $('leadCancelEditBtn').hidden = true;
+  $('leadDetailInput').value = '';
+  $('leadMsg').textContent = '';
+  renderLeadNotesDialog();
+  updateFeatureBadges();
+}
+function revokeLeadNote(mk, id) {
+  if (!requireOperator()) return;
+  const list = leadNotes[mk] || [];
+  const rec = list.find(x => x.id === id);
+  if (!rec) return;
+  rec.revoked = true;
+  saveLeadNotes();
+  logAudit('領班註記撤銷', rec.date + ' ' + rec.name + '：撤銷註記「' + rec.type + '」 [LN_DEL:' + JSON.stringify({ id: rec.id, mk }) + ']', { month: mk, date: rec.date });
+  toast('已撤銷註記：' + rec.name);
+  renderLeadNotesDialog();
+  updateFeatureBadges();
+}
+
+/* ---------- 4. 雲端 Audit 狀態重建（零後端更動跨裝置同步 otPools & leadNotes） ---------- */
+function rebuildCloudExtrasFromAudit() {
+  for (const a of (auditLog || [])) {
+    if (!a || !a.detail) continue;
+    const m = /\[(POOL_REG|POOL_WD|POOL_CFG|POOL_DRAW|POOL_YLD|LN_ADD|LN_UPD|LN_DEL):(\{.+\})\]/.exec(a.detail);
+    if (!m) continue;
+    let obj;
+    try { obj = JSON.parse(m[2]); } catch (e) { continue; }
+    const tag = m[1];
+    if (tag.startsWith('POOL_')) {
+      const parts = String(obj.pk || '').split('|');
+      if (parts.length !== 4) continue;
+      const pl = ensureOtPool(parts[0], parts[1], parts[2], Number(parts[3]));
+      if (tag === 'POOL_REG' && pl.status === 'open') {
+        if (!pl.entries.some(e => e.id === obj.id || sameName(e.name, obj.n))) {
+          pl.entries.push({ id: obj.id, name: obj.n, hasRps: !!obj.r, rpsCode: obj.r || '', registeredAt: a.timestamp });
+        }
+      } else if (tag === 'POOL_WD' && pl.status === 'open') {
+        pl.entries = pl.entries.filter(e => !sameName(e.name, obj.n));
+      } else if (tag === 'POOL_CFG' && pl.status === 'open') {
+        if (obj.dl != null) pl.deadline = obj.dl;
+        if (obj.m) pl.mode = obj.m;
+        if (obj.rw != null) pl.useRescueWeight = !!obj.rw;
+        if (obj.cw != null) pl.useConsolationWeight = !!obj.cw;
+      } else if (tag === 'POOL_DRAW') {
+        pl.status = 'drawn';
+        if (!pl.result) {
+          pl.result = {
+            drawnAt: a.timestamp, drawnBy: a.operator, trigger: obj.tr || 'manual', mode: obj.m || pl.mode,
+            winners: obj.w || [], waitlist: obj.wl || [], disqualified: [], yielded: [],
+            rows: [...(obj.w || []).map(nm => ({ name: nm, otH: 0, penaltyCount: 0, bonusText: '', rpsChoice: '', diceRolls: [], outcome: 'win' })),
+                   ...(obj.wl || []).map(nm => ({ name: nm, otH: 0, penaltyCount: 0, bonusText: '', rpsChoice: '', diceRolls: [], outcome: 'wait' }))]
+          };
+        }
+      } else if (tag === 'POOL_YLD' && pl.result) {
+        if (obj.t) {
+          pl.result.waitlist = (pl.result.waitlist || []).filter(x => !sameName(x, obj.t));
+          if (!pl.result.winners.some(x => sameName(x, obj.t))) pl.result.winners.push(obj.t);
+        }
+      }
+    } else if (tag === 'LN_ADD') {
+      if (!leadNotes[obj.mk]) leadNotes[obj.mk] = [];
+      if (!leadNotes[obj.mk].some(x => x.id === obj.id)) {
+        leadNotes[obj.mk].push({ id: obj.id, month: obj.mk, effectiveMonth: shiftMonthKey(obj.mk, 1), date: obj.dt, name: obj.n, type: obj.t, detail: obj.d || '', penalty: !!obj.p, auto: !!obj.ak, autoKey: obj.ak || '', by: a.operator, at: a.timestamp, revoked: false });
+      }
+    } else if (tag === 'LN_UPD') {
+      const f = (leadNotes[obj.mk] || []).find(x => x.id === obj.id);
+      if (f) { f.date = obj.dt; f.name = obj.n; f.type = obj.t; f.detail = obj.d || ''; f.penalty = !!obj.p; }
+    } else if (tag === 'LN_DEL') {
+      const f = (leadNotes[obj.mk] || []).find(x => x.id === obj.id);
+      if (f) f.revoked = true;
+    }
+  }
+  saveOtPools();
+  saveLeadNotes();
+}
+function updateFeatureBadges() {
+  const ob = $('otPoolBadge');
+  if (ob) {
+    let openCnt = 0;
+    for (const pk in otPools) if (otPools[pk] && otPools[pk].monthKey === monthKey && otPools[pk].status === 'open' && otPools[pk].entries.length > 0) openCnt++;
+    ob.textContent = openCnt ? ' (' + openCnt + ')' : '';
+  }
+  const lb = $('leadNotesBadge');
+  if (lb) {
+    const prevPens = notesOfMonth(shiftMonthKey(monthKey, -1)).filter(n => n.penalty).length;
+    const currCnt = notesOfMonth(monthKey).length;
+    const tot = prevPens + currCnt;
+    lb.textContent = tot ? ' (' + tot + ')' : '';
+  }
+}
+function initNewFeatureUi() {
+  loadOtPools();
+  loadLeadNotes();
+  rebuildCloudExtrasFromAudit();
+  $('lvNoSubToggle').addEventListener('change', () => { renderLeaveSafetyValve(); updateLeaveSave(); });
+  $('lvTypeSelect').addEventListener('change', updateLeaveSave);
+  $('lvNoteInput').addEventListener('input', updateLeaveSave);
+  $('claimCancel').addEventListener('click', closeClaimGapDlg);
+  $('claimSave').addEventListener('click', submitClaimGap);
+  $('claimGapDlg').addEventListener('cancel', e => { e.preventDefault(); closeClaimGapDlg(); });
+  $('otOpenPoolBtn').addEventListener('click', () => {
+    const c = otCtx ? { ...otCtx } : { dn: viewDN, g: viewGroup !== 'all' ? viewGroup : 'Recipe', d: 1 };
+    closeOtDialog();
+    openOtPoolDialog(c.dn, c.g, c.d);
+  });
+  $('btnOtPool').addEventListener('click', () => openOtPoolDialog(viewDN, viewGroup !== 'all' ? viewGroup : 'Recipe', viewMode === 'mobile' ? mobileDay : 1));
+  $('poolDaySel').addEventListener('change', () => { poolCtx.d = Number($('poolDaySel').value); checkAutoDeadlinePools(poolKeyOf(monthKey, poolCtx.dn, poolCtx.g, poolCtx.d)); renderOtPoolDialog(); });
+  $('poolDnSel').addEventListener('change', () => { poolCtx.dn = $('poolDnSel').value; checkAutoDeadlinePools(poolKeyOf(monthKey, poolCtx.dn, poolCtx.g, poolCtx.d)); renderOtPoolDialog(); });
+  $('poolGrpSel').addEventListener('change', () => { poolCtx.g = $('poolGrpSel').value; checkAutoDeadlinePools(poolKeyOf(monthKey, poolCtx.dn, poolCtx.g, poolCtx.d)); renderOtPoolDialog(); });
+  document.querySelectorAll('#poolRpsGroup .rps-btn').forEach(b => b.addEventListener('click', () => {
+    poolCtx.rps = b.dataset.rps || '';
+    document.querySelectorAll('#poolRpsGroup .rps-btn').forEach(x => x.classList.toggle('on', x === b));
+  }));
+  $('poolRegBtn').addEventListener('click', registerInOtPool);
+  $('poolOptRescue').addEventListener('change', savePoolSettings);
+  $('poolOptConsol').addEventListener('change', savePoolSettings);
+  $('poolModeSel').addEventListener('change', savePoolSettings);
+  $('poolSaveDeadlineBtn').addEventListener('click', savePoolDeadlineAction);
+  $('poolDrawBtn').addEventListener('click', () => {
+    const pk = poolKeyOf(monthKey, poolCtx.dn, poolCtx.g, poolCtx.d);
+    if (executeOtPoolDraw(pk, 'manual')) renderOtPoolDialog();
+  });
+  $('poolCloseBtn').addEventListener('click', closeOtPoolDialog);
+  $('otPoolDlg').addEventListener('cancel', e => { e.preventDefault(); closeOtPoolDialog(); });
+  $('btnLeadNotes').addEventListener('click', () => openLeadNotesDialog(''));
+  $('btnHoursLeadNotes').addEventListener('click', () => openLeadNotesDialog(''));
+  $('leadTypeSel').addEventListener('change', () => {
+    const v = $('leadTypeSel').value;
+    $('leadPenaltyChk').checked = v.includes('下月懲罰');
+  });
+  $('leadSaveBtn').addEventListener('click', saveLeadNoteForm);
+  $('leadCancelEditBtn').addEventListener('click', () => {
+    $('leadEditId').value = '';
+    $('leadFormTitle').textContent = '新增領班註記（' + monthKey + '）';
+    $('leadCancelEditBtn').hidden = true;
+    $('leadDetailInput').value = '';
+  });
+  $('leadCloseBtn').addEventListener('click', closeLeadNotesDialog);
+  $('leadNotesDlg').addEventListener('cancel', e => { e.preventDefault(); closeLeadNotesDialog(); });
+}
+
+window.__shift = { cloud, cloudFlush, cloudLoad, cloudPoll, abOf, dutyShift, checkRule, csvEscape, getData: () => data, getCfg: () => cfg, expectedList, actualCount, overtimeStats, personStats, complianceErrors, undo, redo, parseLeaveSub, compliantCoverCandidates, getOtPools: () => otPools, getLeadNotes: () => leadNotes, activePenaltiesFor, setTodayOverride: (iso) => { testTodayOverride = iso || ''; }, taipeiTodayIso, daysUntilShift };
 </script>
 </body>
 </html>
