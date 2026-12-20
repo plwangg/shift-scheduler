@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>技術員四班二輪排班系統</title>
+<style>
+body { font-family: "Microsoft JhengHei", Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+.calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 20px; }
+.day { border: 1px solid #ccc; padding: 8px; text-align: center; background: white; min-height: 90px; position: relative; }
+.holiday { background: #ffe6e6; font-weight: bold; color: #c00; }
+.weekend { background: #e6f3ff; }
+.shift-A { border-left: 5px solid #28a745; }
+.shift-B { border-left: 5px solid #ffc107; }
+button, select, input { padding: 8px 12px; margin: 5px; font-size: 14px; }
+.info { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+</style>
+</head>
+<body>
+<div class="info">
+<h1>技術員四班二輪排班系統</h1>
+<p><strong>班別時間：</strong>日班 07:20–19:20 ｜ 夜班 19:20–07:20</p>
+<p><strong>人力：</strong>Recipe 3人/班 (共12) ｜ Inform 6人/班 (共24) ｜ Review 約20–23人/班 (總99，機/人比2.2–2.5)</p>
+<p><strong>加班規則：</strong>≤5天可全平日；6天至少1天週末；7天至少2天週末。上限遵守勞基法。</p>
+<p><strong>日夜輪替：</strong>每4個月一次（2026年11月剛輪過）</p>
+</div>
+<div>
+<label>選擇年月：</label>
+<input type="month" id="monthPicker" value="2027-01">
+<button onclick="generateCalendar()">生成班表</button>
+<button onclick="window.print()">列印</button>
+</div>
+<div id="calendar" class="calendar"></div>
+<script>
+const holidays = {
+  '2026-12-25': '行憲紀念日',
+  '2026-12-26': '行憲紀念日連假',
+  '2026-12-27': '行憲紀念日連假',
+  '2027-01-01': '開國紀念日',
+  '2027-01-02': '開國紀念日連假',
+  '2027-01-03': '開國紀念日連假',
+  '2027-02-04': '小年夜',
+  '2027-02-05': '除夕',
+  '2027-02-06': '春節',
+  '2027-02-07': '春節',
+  '2027-02-08': '春節',
+  '2027-02-09': '春節補假',
+  '2027-02-10': '春節補假',
+  '2027-02-27': '和平紀念日',
+  '2027-02-28': '和平紀念日',
+  '2027-03-01': '和平紀念日補假',
+  '2027-04-03': '兒童節連假',
+  '2027-04-04': '兒童節',
+  '2027-04-05': '清明節',
+  '2027-04-06': '清明兒童補假',
+  '2027-04-30': '勞動節補假',
+  '2027-05-01': '勞動節',
+  '2027-05-02': '勞動節連假',
+  '2027-06-09': '端午節',
+  '2027-09-15': '中秋節',
+  '2027-09-28': '教師節',
+  '2027-10-09': '國慶日連假',
+  '2027-10-10': '國慶日',
+  '2027-10-11': '國慶日補假',
+  '2027-10-23': '光復節連假',
+  '2027-10-24': '光復節連假',
+  '2027-10-25': '光復節',
+  '2027-12-24': '行憲紀念日補假',
+  '2027-12-25': '行憲紀念日',
+  '2027-12-26': '行憲紀念日連假',
+  '2027-12-31': '2028元旦補假'
+};
+
+function generateCalendar() {
+  const picker = document.getElementById('monthPicker').value;
+  const [year, month] = picker.split('-').map(Number);
+  const firstDay = new Date(year, month - 1, 1).getDay();
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const cal = document.getElementById('calendar');
+  cal.innerHTML = '';
+  ['日','一','二','三','四','五','六'].forEach(d => {
+    const h = document.createElement('div');
+    h.textContent = d;
+    h.style.fontWeight = 'bold';
+    h.style.background = '#eee';
+    cal.appendChild(h);
+  });
+  for (let i = 0; i < firstDay; i++) cal.appendChild(document.createElement('div'));
+  const base = new Date(2026, 11, 16);
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${year}-${String(month).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const date = new Date(year, month - 1, d);
+    const div = document.createElement('div');
+    div.className = 'day';
+    if (date.getDay() === 0 || date.getDay() === 6) div.classList.add('weekend');
+    if (holidays[dateStr]) {
+      div.classList.add('holiday');
+      div.innerHTML = `${d}<br><small>${holidays[dateStr]}</small>`;
+    } else {
+      div.innerHTML = `${d}`;
+    }
+    const diffDays = Math.floor((date - base) / (1000 * 60 * 60 * 24));
+    const cycle = Math.floor(diffDays / 2) % 2;
+    if (cycle === 0) {
+      div.classList.add('shift-A');
+      div.innerHTML += '<br><small>A班</small>';
+    } else {
+      div.classList.add('shift-B');
+      div.innerHTML += '<br><small>B班</small>';
+    }
+    cal.appendChild(div);
+  }
+}
+generateCalendar();
+</script>
+</body>
+</html>
