@@ -277,6 +277,96 @@ td.cell{min-width:96px}
 .compliance-banner #complianceBannerText{flex:1;white-space:pre-line;font-size:13px}
 .compliance-banner button{border:0;background:transparent;font-size:18px;line-height:1;color:#64748b}
 a.dl-btn{display:inline-block;padding:6px 14px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#4f46e5);color:#fff;text-decoration:none;font-weight:bold}
+
+/* ===================== Mobile / Desktop mode ===================== */
+.mode-switch{display:inline-flex;margin-left:8px;align-self:center;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px;background:rgba(255,255,255,.08);margin-bottom:8px}
+.mode-switch button{border:0;border-radius:999px;background:transparent;color:#dbeafe;padding:6px 12px;font-weight:bold;font-size:13px;min-height:34px}
+.mode-switch button.on{background:#fff;color:#1e3a8a}
+#mobileSched,#hoursCards,#auditCards,#bottomNav,#btnMoreTools{display:none}
+body.mode-mobile{padding-bottom:76px;overflow-x:hidden}
+body.mode-mobile #groups, body.mode-mobile #findBar, body.mode-mobile .legend{display:none !important}
+body.mode-mobile #mobileSched{display:block}
+body.mode-mobile #tabs{display:none}
+body.mode-mobile #bottomNav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #e2e8f0;box-shadow:0 -4px 16px rgba(15,23,42,.08);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+#bottomNav button{flex:1;border:0;background:transparent;border-radius:12px;padding:6px 2px;font-size:12px;color:#64748b;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:52px}
+#bottomNav button .ic{font-size:20px;line-height:24px}
+#bottomNav button.on{color:#1d4ed8;background:#eff6ff;font-weight:bold}
+body.mode-mobile header h1{font-size:19px;padding:12px 14px 2px}
+body.mode-mobile .tabs{padding:0 10px}
+body.mode-mobile .operator-box{font-size:12px}
+body.mode-mobile .panel, body.mode-mobile .group, body.mode-mobile .ot-panel, body.mode-mobile details.info{margin-left:8px;margin-right:8px}
+body.mode-mobile #btnMoreTools{display:inline-block}
+body.mode-mobile .tool-secondary{display:none}
+body.mode-mobile.tools-open .tool-secondary{display:inline-block}
+body.mode-mobile .row button, body.mode-mobile .seg button{min-height:42px}
+body.mode-mobile .seg{max-width:100%;flex-wrap:wrap}
+body.mode-mobile #pageRoster .roster-grid{grid-template-columns:1fr}
+body.mode-mobile #pageRoster input, body.mode-mobile #pageRoster button{min-height:42px}
+body.mode-mobile #hoursTable, body.mode-mobile #auditTable{display:none}
+body.mode-mobile #hoursCards, body.mode-mobile #auditCards{display:flex;flex-direction:column;gap:8px}
+body.mode-mobile #otPanel{display:none}
+body.mode-mobile dialog{width:100vw;max-width:100vw;margin:auto 0 0 0;border-radius:18px 18px 0 0;max-height:88vh;overflow:auto}
+body.mode-mobile dialog .suggest button{min-height:40px;font-size:14px;padding:6px 14px}
+body.mode-mobile dialog input[type=text]{min-height:44px;font-size:16px}
+body.mode-mobile .dlg-actions button{min-height:44px;padding:8px 18px}
+/* day strip */
+.m-strip-wrap{display:flex;align-items:center;gap:6px;margin:8px}
+.m-nav{min-width:44px;min-height:48px;font-size:16px;border-radius:12px}
+.m-strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px;-webkit-overflow-scrolling:touch;flex:1}
+.m-day{flex:0 0 auto;scroll-snap-align:center;min-width:50px;min-height:62px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative;padding:4px 6px}
+.m-day .d{font-size:17px;font-weight:800;line-height:20px}
+.m-day .w{font-size:11px;color:#64748b}
+.m-day.wknd{background:#eff6ff}
+.m-day.holi{background:#fff1f2}
+.m-day.on{border-color:#2563eb;box-shadow:0 0 0 2px #2563eb inset}
+.m-day .dot{position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#dc2626}
+.m-day .hol{font-size:9px;color:#c00;max-width:48px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.m-datehead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 8px 8px}
+.m-datehead .ttl{font-size:17px;font-weight:800;flex:1}
+.m-datehead button{min-height:40px}
+.m-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;margin:10px 8px;box-shadow:0 4px 16px rgba(15,23,42,.06);overflow:hidden}
+.m-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+.m-card-head h2{margin:0;font-size:18px}
+.m-sec{padding:10px 12px;border-bottom:1px solid #f1f5f9}
+.m-sec:last-child{border-bottom:0}
+.m-sec h3{margin:0 0 6px;font-size:13px;color:#475569;display:flex;align-items:center;gap:6px}
+.m-sec h3::before{content:"";width:4px;height:14px;border-radius:2px;background:#2563eb}
+.m-sec.s-leave h3::before{background:#dc2626}
+.m-sec.s-cover h3::before{background:#059669}
+.m-sec.s-ot h3::before{background:#6d28d9}
+.m-pills{display:flex;flex-wrap:wrap;gap:8px}
+.m-pill{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid #c7d7fe;background:#eff4ff;color:#1e3a8a;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.m-pill.gone{background:#f8fafc;border-color:#e2e8f0;color:#94a3b8;text-decoration:line-through}
+.m-pill.leave{background:#fef2f2;border-color:#fecaca;color:#b91c1c;padding-right:4px}
+.m-pill.cover{background:#ecfdf5;border-color:#a7f3d0;color:#047857;padding-right:4px}
+.m-pill.ot{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9;padding-right:4px}
+.m-pill .x{min-width:40px;min-height:40px;border:0;background:transparent;color:inherit;font-size:18px;border-radius:10px}
+.m-otadd{width:100%;min-height:46px;margin-top:8px;border:1px dashed #a5b4fc;background:#f8faff;color:#4338ca;font-weight:bold;border-radius:12px;font-size:15px}
+.m-otadd:disabled{opacity:.5}
+.m-empty{color:#94a3b8;font-size:13px}
+.hcard,.acard{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.hcard .top,.acard .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.hcard .nm{font-weight:800;font-size:16px}
+.hcard .tot{font-weight:800;font-size:16px;color:#1d4ed8}
+.hcard .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px;margin:8px 0;font-size:13px}
+.hcard .grid div{background:#f8fafc;border-radius:8px;padding:4px 6px}
+.hcard .grid b{display:block;color:#64748b;font-weight:normal;font-size:11px}
+.hcard .badges,.acard .badges{display:flex;flex-wrap:wrap;gap:4px}
+.acard .meta{font-size:12px;color:#64748b}
+.acard .detail{margin-top:4px;font-size:14px;overflow-wrap:anywhere}
+.mode-row{display:flex;justify-content:flex-end;padding:8px 18px 0}
+.mode-switch{margin-bottom:0}
+body.mode-mobile{padding-bottom:110px}
+body.mode-mobile button, body.mode-mobile input, body.mode-mobile select, body.mode-mobile a{scroll-margin-bottom:110px;scroll-margin-top:12px}
+body.mode-mobile label{white-space:normal}
+body.mode-mobile .limits label{flex-wrap:wrap}
+body.mode-mobile .m-strip-wrap{max-width:100vw;overflow:hidden}
+body.mode-mobile .m-strip{min-width:0}
+body.mode-mobile input[type=date]{max-width:100%}
+html:has(body.mode-mobile){overflow-x:hidden}
+body.mode-mobile #toast{bottom:84px}
+body.mode-mobile .seg.dn{flex-direction:row;border-radius:14px}
+body.mode-mobile .seg.dn button{flex:1}
 </style>
 </head>
 <body>
@@ -289,6 +379,12 @@ a.dl-btn{display:inline-block;padding:6px 14px;border-radius:10px;background:lin
     <button type="button" data-page="audit">📋 異動紀錄頁<span id="auditBadge"></span></button>
     <span class="operator-box">👤 目前使用者：<b id="operatorName">（尚未登入）</b> <button type="button" id="btnSwitchUser">登入／切換使用者</button></span>
   </nav>
+  <div class="mode-row noprint">
+<span class="mode-switch" id="modeSwitch" role="group" aria-label="顯示模式">
+      <button type="button" data-mode="desktop">💻 電腦模式</button>
+      <button type="button" data-mode="mobile">📱 手機模式</button>
+    </span>
+  </div>
   <details class="info">
     <summary>排班說明（班別時間／人力／加班規則／日夜輪替／操作方式）</summary>
     <p><strong>班別時間：</strong>日班 07:20–19:20 ｜ 夜班 19:20–07:20</p>
@@ -360,16 +456,17 @@ a.dl-btn{display:inline-block;padding:6px 14px;border-radius:10px;background:lin
   <div class="row">
     <button type="button" class="primary" id="btnSaveNow">💾 儲存班表</button>
     <button type="button" class="primary" id="btnPng">🖼️ 匯出整月班表圖檔 (PNG)</button>
-    <button type="button" id="btnCsv">匯出 CSV</button>
-    <button type="button" id="btnCopy">一鍵複製彙整文字</button>
-    <button type="button" id="btnJson">匯出 JSON</button>
-    <button type="button" id="btnImport">合併匯入 JSON</button>
+    <button type="button" class="tool-secondary" id="btnCsv">匯出 CSV</button>
+    <button type="button" class="tool-secondary" id="btnCopy">一鍵複製彙整文字</button>
+    <button type="button" class="tool-secondary" id="btnJson">匯出 JSON</button>
+    <button type="button" class="tool-secondary" id="btnImport">合併匯入 JSON</button>
     <input type="file" id="fileImport" accept=".json,application/json" multiple hidden>
-    <button type="button" id="btnPrint">列印</button>
-    <button type="button" id="btnClear" title="清除本月日班與夜班所有請假／代班／加班">清除本月資料</button>
+    <button type="button" class="tool-secondary" id="btnPrint">列印</button>
+    <button type="button" class="tool-secondary" id="btnClear" title="清除本月日班與夜班所有請假／代班／加班">清除本月資料</button>
     <span class="toolbar-sep"></span>
     <button type="button" id="btnUndo" disabled title="復原上一步（Ctrl+Z）">↶ 復原</button>
-    <button type="button" id="btnRedo" disabled title="重做（Ctrl+Y）">↷ 重做</button>
+    <button type="button" class="tool-secondary" id="btnRedo" disabled title="重做（Ctrl+Y）">↷ 重做</button>
+    <button type="button" id="btnMoreTools" aria-expanded="false">⚙️ 匯出與更多工具</button>
     <span class="hint" id="saveState"></span>
   </div>
 </div>
@@ -406,6 +503,8 @@ a.dl-btn{display:inline-block;padding:6px 14px;border-radius:10px;background:lin
   <button type="button" id="btnSample2">載入範例測試名單</button>
 </div>
 
+<div id="mobileSched"></div>
+
 <main id="groups"></main>
 
 <section class="ot-panel" id="otPanel">
@@ -428,6 +527,7 @@ a.dl-btn{display:inline-block;padding:6px 14px;border-radius:10px;background:lin
     <label><input type="checkbox" id="hoursWarnOnly"> 僅看警示人員</label>
   </div>
   <div style="overflow:auto"><table id="hoursTable"></table></div>
+  <div id="hoursCards"></div>
   <p class="hint">連續上班天數以「實際出勤」計算（當班未請假＋代班＋加班，請假日視為休息並中斷連續），並跨月讀取前後月份已儲存的資料；名單排定的當班日即使請假，仍計入當班工時 10h。</p>
   <div class="row noprint" style="margin-top:8px">
     <button type="button" class="primary" id="btnHoursCsv">匯出工時 CSV</button>
@@ -454,6 +554,7 @@ a.dl-btn{display:inline-block;padding:6px 14px;border-radius:10px;background:lin
   </div>
   <div class="panel" style="overflow:auto">
     <table id="auditTable" class="audit-table"></table>
+    <div id="auditCards"></div>
   </div>
 </section>
 
@@ -471,6 +572,13 @@ a.dl-btn{display:inline-block;padding:6px 14px;border-radius:10px;background:lin
 </dialog>
 
 <footer class="noprint">資料僅儲存在您目前使用的瀏覽器（localStorage）。技術員各自填寫後，可用「匯出 JSON」或「匯出 CSV」交給主管；主管可用「合併匯入 JSON」彙整多人資料。</footer>
+<nav id="bottomNav" class="noprint" aria-label="手機底部導覽">
+  <button type="button" data-page="sched"><span class="ic">📅</span>排班</button>
+  <button type="button" data-page="roster"><span class="ic">👥</span>人員</button>
+  <button type="button" data-page="hours"><span class="ic">⏱️</span>工時</button>
+  <button type="button" data-page="audit"><span class="ic">📋</span>紀錄</button>
+</nav>
+
 <div id="toast"></div>
 
 <dialog id="pngDlg" style="max-width:96vw">
@@ -1105,6 +1213,7 @@ function renderSched() {
   updateUndoButtons();
   document.querySelectorAll('#dnSeg button').forEach(b => b.classList.toggle('on', b.dataset.dn === viewDN));
   document.querySelectorAll('#grpSeg button').forEach(b => b.classList.toggle('on', b.dataset.grp === viewGroup));
+  renderMobileSched();
 }
 
 /* ===================== 名單頁畫面 ===================== */
@@ -1212,6 +1321,7 @@ function showPage(p) {
   $('pageAudit').hidden = p !== 'audit';
   $('pageHours').hidden = p !== 'hours';
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.page === p));
+  document.querySelectorAll('#bottomNav button').forEach(b => b.classList.toggle('on', b.dataset.page === p));
   if (p === 'roster') renderRoster(); else if (p === 'audit') renderAudit(); else if (p === 'hours') { statsCache = null; renderHoursPanel(); } else renderSched();
   window.scrollTo(0, 0);
 }
@@ -1426,7 +1536,7 @@ function init() {
   document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => { if (page === 'roster') { readLimits(); saveConfig(); } showPage(b.dataset.page); }));
   mp.addEventListener('change', () => {
     if (!parseMonth(mp.value)) { mp.value = monthKey; return; }
-    monthKey = mp.value; data = loadMonth(monthKey); renderSched();
+    monthKey = mp.value; data = loadMonth(monthKey); mobileDay = 1; renderSched();
   });
   document.querySelectorAll('#dnSeg button').forEach(b => b.addEventListener('click', () => { viewDN = b.dataset.dn; renderSched(); }));
   document.querySelectorAll('#grpSeg button').forEach(b => b.addEventListener('click', () => { viewGroup = b.dataset.grp; renderSched(); }));
@@ -1511,7 +1621,16 @@ function init() {
   $('auditSearch').addEventListener('input', renderAudit);
   $('auditAction').addEventListener('change', renderAudit);
   $('btnAuditCsv').addEventListener('click', exportAuditCsv);
+  initMode();
+  document.querySelectorAll('#modeSwitch button').forEach(b => b.addEventListener('click', () => { if (b.dataset.mode !== viewMode) setMode(b.dataset.mode); }));
+  document.querySelectorAll('#bottomNav button').forEach(b => b.addEventListener('click', () => { if (page === 'roster') { readLimits(); saveConfig(); } showPage(b.dataset.page); }));
+  $('btnMoreTools').addEventListener('click', () => {
+    const open = document.body.classList.toggle('tools-open');
+    $('btnMoreTools').setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('btnMoreTools').textContent = open ? '⚙️ 收合工具' : '⚙️ 匯出與更多工具';
+  });
   showPage('sched');
+  if (viewMode === 'mobile') { if (page === 'sched') renderMobileSched(); }
   if (!operator) openLogin(true);
 }
 document.addEventListener('DOMContentLoaded', init);
@@ -1744,6 +1863,7 @@ function renderHoursPanel() {
     ]));
   }
   t.appendChild(tb);
+  renderHoursCards();
   $('hoursScope').textContent = monthKey + '｜顯示 ' + shown.length + ' / ' + all.length + ' 人｜當班工時＝排定當班日數×10h（請假日仍計）｜代班×10h｜加班×12h｜總工時＝當班＋代班＋加班';
 }
 function exportHoursCsv() {
@@ -2009,6 +2129,7 @@ function renderAudit() {
   ]));
   t.appendChild(tb);
   updateAuditBadge();
+  renderAuditCards();
 }
 function exportAuditCsv() {
   const rows = [['改動時間', '操作者', '動作類型', '年月', '班別', '組別', '日期', '詳細改動內容']];
@@ -2196,6 +2317,175 @@ function exportPng() {
     toast('已產生整月班表圖檔 ' + fname);
     return url;
   } catch (e) { toast('圖檔產生失敗：' + e.message); return null; }
+}
+
+
+/* ===================== 電腦模式 / 手機模式 ===================== */
+const MODE_KEY = 'shiftScheduler.viewMode';
+let viewMode = 'desktop';
+let mobileDay = 1;
+function initMode() {
+  let saved = null;
+  try { saved = localStorage.getItem(MODE_KEY); } catch (e) {}
+  viewMode = (saved === 'mobile' || saved === 'desktop') ? saved : (window.innerWidth < 768 ? 'mobile' : 'desktop');
+  applyMode();
+}
+function applyMode() {
+  document.body.classList.toggle('mode-mobile', viewMode === 'mobile');
+  document.body.classList.toggle('mode-desktop', viewMode !== 'mobile');
+  document.querySelectorAll('#modeSwitch button').forEach(b => b.classList.toggle('on', b.dataset.mode === viewMode));
+  document.querySelectorAll('#bottomNav button').forEach(b => b.classList.toggle('on', b.dataset.page === page));
+}
+function setMode(m) {
+  viewMode = m === 'mobile' ? 'mobile' : 'desktop';
+  try { localStorage.setItem(MODE_KEY, viewMode); } catch (e) {}
+  applyMode();
+  if (page === 'roster') renderRoster(); else if (page === 'audit') renderAudit(); else if (page === 'hours') renderHoursPanel(); else renderSched();
+  toast(viewMode === 'mobile' ? '已切換為 📱 手機模式' : '已切換為 💻 電腦模式');
+}
+function dayUnderstaffed(dn, d) {
+  return GROUPS.some(g => expectedList(dn, g, d).length && actualCount(dn, g, d) < GROUP_INFO[g].min);
+}
+function renderMobileSched() {
+  const box = $('mobileSched'); if (!box) return;
+  box.textContent = '';
+  if (viewMode !== 'mobile') return;
+  const n = daysInMonth(monthKey);
+  if (mobileDay > n) mobileDay = n;
+  if (mobileDay < 1) mobileDay = 1;
+  const dn = viewDN;
+  // strip
+  const strip = el('div', { class: 'm-strip', id: 'mStrip' });
+  for (let d = 1; d <= n; d++) {
+    const ab = abOf(monthKey, d);
+    const h = holidayOf(monthKey, d);
+    const b = el('button', { type: 'button', class: 'm-day' + (h ? ' holi' : (isWeekend(monthKey, d) ? ' wknd' : '')) + (d === mobileDay ? ' on' : ''), 'data-day': String(d), title: monthKey + '-' + pad2(d) + (h ? ' ' + h : '') }, [
+      el('span', { class: 'd', text: String(d) }),
+      el('span', { class: 'w', text: '週' + WEEK[weekday(monthKey, d)] }),
+      el('span', { class: 'badge ' + ab, text: dutyShift(dn, monthKey, d) }),
+      h ? el('span', { class: 'hol', text: shortHoliday(h) }) : null,
+      dayUnderstaffed(dn, d) ? el('span', { class: 'dot', title: '人力不足' }) : null
+    ]);
+    b.addEventListener('click', () => { mobileDay = d; renderMobileSched(); });
+    strip.appendChild(b);
+  }
+  box.appendChild(el('div', { class: 'm-strip-wrap' }, [
+    el('button', { type: 'button', class: 'm-nav', 'aria-label': '前一天', text: '◀', onclick: () => { if (mobileDay > 1) { mobileDay--; renderMobileSched(); } } }),
+    strip,
+    el('button', { type: 'button', class: 'm-nav', 'aria-label': '後一天', text: '▶', onclick: () => { if (mobileDay < n) { mobileDay++; renderMobileSched(); } } })
+  ]));
+  const d = mobileDay;
+  const h = holidayOf(monthKey, d);
+  const ab = abOf(monthKey, d);
+  let alertDay = 0;
+  for (let i = 1; i <= n; i++) if (dayUnderstaffed(dn, i)) { alertDay = i; break; }
+  const now = new Date();
+  const todayKey = now.getFullYear() + '-' + pad2(now.getMonth() + 1);
+  box.appendChild(el('div', { class: 'm-datehead' }, [
+    el('span', { class: 'ttl', id: 'mDateTitle' }, [
+      monthKey + '-' + pad2(d) + ' (' + WEEK[weekday(monthKey, d)] + ') · ' + ab + '班 ' + dutyShift(dn, monthKey, d),
+      h ? el('span', { class: 'badge', style: 'background:#dc2626;margin-left:6px', text: h }) : null
+    ]),
+    el('button', { type: 'button', id: 'mToday', text: todayKey === monthKey ? '今天' : '1日', onclick: () => { mobileDay = todayKey === monthKey ? now.getDate() : 1; renderMobileSched(); } }),
+    el('button', { type: 'button', id: 'mAlert', text: '⚠ 缺口日', disabled: alertDay ? null : 'disabled', onclick: () => {
+      let next = 0;
+      for (let i = mobileDay + 1; i <= n && !next; i++) if (dayUnderstaffed(dn, i)) next = i;
+      for (let i = 1; i <= mobileDay && !next; i++) if (dayUnderstaffed(dn, i)) next = i;
+      if (next) { mobileDay = next; renderMobileSched(); }
+    } })
+  ]));
+  for (const g of GROUPS) {
+    if (viewGroup !== 'all' && viewGroup !== g) continue;
+    box.appendChild(renderMobileGroup(dn, g, d));
+  }
+  const on = strip.querySelector('.m-day.on');
+  if (on && on.scrollIntoView) { try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
+}
+function mX(title, fn) {
+  return el('button', { type: 'button', class: 'x', title, 'aria-label': title, text: '×', onclick: fn });
+}
+function renderMobileGroup(dn, g, d) {
+  const card = el('section', { class: 'm-card', 'data-mgroup': g });
+  const a = actualCount(dn, g, d);
+  const target = GROUP_INFO[g].min;
+  const hasRoster = expectedList(dn, g, d).length > 0;
+  const low = hasRoster && a < target;
+  card.appendChild(el('div', { class: 'm-card-head' }, [
+    el('h2', { text: g + ' 組' }),
+    el('span', { class: 'lg ' + (low ? 'red' : 'green'), text: '實際出席 ' + a + ' / 目標 ' + target })
+  ]));
+  // expected
+  const exp = el('div', { class: 'm-sec s-exp' }, el('h3', { text: '當班應出席（點名字申請請假）' }));
+  const ep = el('div', { class: 'm-pills' });
+  const list = expectedList(dn, g, d);
+  if (!list.length) ep.appendChild(el('span', { class: 'm-empty', text: '（無名單）' }));
+  for (const x of list) {
+    if (x.onLeave) { ep.appendChild(el('span', { class: 'm-pill gone' }, [x.name, el('span', { class: 'tag-leave', text: '請假' })])); continue; }
+    ep.appendChild(el('button', { type: 'button', class: 'm-pill', 'data-name': x.name, text: x.name, onclick: () => openLeaveDialog(dn, g, d, x.name) }));
+  }
+  exp.appendChild(ep); card.appendChild(exp);
+  // leave
+  const lv = el('div', { class: 'm-sec s-leave' }, el('h3', { text: '請假人員' }));
+  const lp = el('div', { class: 'm-pills' });
+  const leaves = leavesOf(dn, g, d);
+  if (!leaves.length) lp.appendChild(el('span', { class: 'm-empty', text: '（無）' }));
+  for (const p of leaves) lp.appendChild(el('span', { class: 'm-pill leave' }, [p.leave + ' (代:' + p.sub + ')', mX('取消 ' + p.leave + ' 的請假', () => cancelPair(dn, g, d, p.leave))]));
+  lv.appendChild(lp); card.appendChild(lv);
+  // cover
+  const cv = el('div', { class: 'm-sec s-cover' }, el('h3', { text: '代班人員' }));
+  const cp = el('div', { class: 'm-pills' });
+  if (!leaves.length) cp.appendChild(el('span', { class: 'm-empty', text: '（無）' }));
+  for (const p of leaves) cp.appendChild(el('span', { class: 'm-pill cover' }, [p.sub + ' (代:' + p.leave + ')', mX('取消 ' + p.sub + ' 代 ' + p.leave, () => cancelPair(dn, g, d, p.leave))]));
+  cv.appendChild(cp); card.appendChild(cv);
+  // overtime
+  const ot = el('div', { class: 'm-sec s-ot' }, el('h3', { text: '加班人員' }));
+  const op = el('div', { class: 'm-pills' });
+  const ots = overtimeOf(dn, g, d), cap = cfg.otCap[g];
+  if (!ots.length) op.appendChild(el('span', { class: 'm-empty', text: '（無）' }));
+  for (const nm of ots) op.appendChild(el('span', { class: 'm-pill ot' }, [nm, mX('移除 ' + nm, () => removeOvertime(dn, g, d, nm))]));
+  ot.appendChild(op);
+  const full = ots.length >= cap;
+  ot.appendChild(el('button', { type: 'button', class: 'm-otadd', text: '+ 新增加班（目前 ' + ots.length + '/' + cap + (full ? ' 滿' : '') + '）', onclick: () => openOtDialog(dn, g, d) }));
+  card.appendChild(ot);
+  return card;
+}
+function renderHoursCards() {
+  const box = $('hoursCards'); if (!box) return;
+  box.textContent = '';
+  if (viewMode !== 'mobile') return;
+  const rows = filteredHoursRows();
+  if (!rows.length) { box.appendChild(el('div', { class: 'hint', text: '沒有符合的人員' })); return; }
+  for (const r of rows) {
+    const peakLevel = r.peak > ROLL_CAP ? 'red' : (r.peak >= ROLL_WARN ? 'yellow' : 'green');
+    const cell = (k, v) => el('div', null, [el('b', { text: k }), String(v)]);
+    box.appendChild(el('div', { class: 'hcard' }, [
+      el('div', { class: 'top' }, [el('span', { class: 'nm', text: r.group + ' · ' + (r.shiftCodes.join('/') || '非名單') + ' · ' + r.name }), el('span', { class: 'tot', text: '總 ' + r.totalH + 'h' })]),
+      el('div', { class: 'grid' }, [
+        cell('排定當班', r.scheduled + ' 天'), cell('請假', r.leaveDays + ' 天'), cell('當班實出', r.actualDuty + ' 天'),
+        cell('代班', r.cover + ' 天'), cell('加班', r.ot + ' 天'), cell('加班 平/週/國', r.otWeekdayDays + '/' + r.otWeekendDays + '/' + r.otHolidayDays),
+        cell('當班工時', r.regH + 'h'), cell('代班工時', r.coverH + 'h'), cell('加班工時', r.otH + 'h')
+      ]),
+      el('div', { class: 'badges' }, [
+        el('span', { class: 'lg ' + r.law.level, text: r.law.text }),
+        r.plant ? el('span', { class: r.plant.ok ? 'ok' : 'warn', text: '廠內：' + r.plant.text }) : null,
+        el('span', { class: 'lg ' + (r.maxStreak >= 7 ? 'red' : 'green'), text: (r.maxStreak >= 7 ? '🔴 違反不能連七天：' : '連上 ') + r.maxStreak + ' 天' }),
+        el('span', { class: 'lg ' + peakLevel, text: '近30天非當班 ' + r.peak + 'h/110h' }),
+        r.issues.length ? el('span', { class: 'lg red', text: '🔴 ' + r.issues.join('；') }) : null
+      ])
+    ]));
+  }
+}
+function renderAuditCards() {
+  const box = $('auditCards'); if (!box) return;
+  box.textContent = '';
+  if (viewMode !== 'mobile') return;
+  const rows = auditFiltered();
+  if (!rows.length) { box.appendChild(el('div', { class: 'hint', text: '尚無異動紀錄' })); return; }
+  for (const e of rows) box.appendChild(el('div', { class: 'acard' }, [
+    el('div', { class: 'top' }, [el('b', { text: e.action }), el('span', { class: 'meta', text: e.timestamp })]),
+    el('div', { class: 'meta', text: '👤 ' + e.operator }),
+    el('div', { class: 'detail', text: e.detail })
+  ]));
 }
 
 /* 測試用 */
