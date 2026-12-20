@@ -6,43 +6,45 @@
 <title>技術員四班二輪排班系統</title>
 <style>
 :root{
-  --bg:#f3f5f8; --card:#fff; --line:#d5d9e0; --text:#1f2933; --muted:#667085;
-  --wknd:#e8f2ff; --holi:#ffe8e8; --a:#1f9d55; --b:#d99a00;
-  --accent:#2563eb; --danger:#d92d20; --ok:#15803d;
+  --bg:#f5f7fa; --card:#ffffff; --line:#e2e8f0; --border:#e2e8f0; --text:#0f172a; --muted:#64748b;
+  --wknd:#eef5ff; --holi:#fff1f2; --a:#16a34a; --b:#d97706;
+  --accent:#2563eb; --danger:#dc2626; --ok:#15803d;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04),0 2px 6px rgba(15,23,42,.03);
 }
 *{box-sizing:border-box}
-body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",Arial,sans-serif;margin:0;background:var(--bg);color:var(--text);font-size:14px}
-header{padding:14px 18px 4px}
-h1{font-size:22px;margin:0 0 8px}
-.tabs{display:flex;gap:6px;border-bottom:2px solid var(--accent);margin-top:6px}
-.tabs button{border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:8px 16px;font-weight:bold;background:#e9edf3}
-.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-details.info{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:8px}
-details.info summary{cursor:pointer;font-weight:bold}
-details.info p{margin:6px 0}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 18px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;margin:0;background:var(--bg);color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased}
+header{padding:16px 20px 6px}
+h1{font-size:21px;font-weight:700;letter-spacing:-.01em;margin:0 0 8px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:8px;padding-bottom:0}
+.tabs button{border:1px solid transparent;border-bottom:2px solid transparent;border-radius:10px 10px 0 0;padding:8px 16px;font-weight:600;background:transparent;color:var(--muted);transition:background .15s ease,color .15s ease,border-color .15s ease}
+.tabs button:hover{background:#eef2f7;color:var(--text)}
+.tabs button.on{background:var(--card);color:var(--accent);border-color:var(--line);border-bottom-color:var(--accent);box-shadow:0 -1px 2px rgba(15,23,42,.03)}
+details.info{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px;box-shadow:var(--shadow-sm)}
+details.info summary{cursor:pointer;font-weight:600}
+details.info p{margin:6px 0;color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 18px;box-shadow:var(--shadow-sm)}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .row + .row{margin-top:8px}
-label{font-weight:bold;white-space:nowrap}
-input,select,button,textarea{font:inherit;padding:6px 9px;border:1px solid #b9c0cc;border-radius:6px;background:#fff;color:var(--text)}
-input:focus,select:focus,textarea:focus{outline:2px solid #93b4f8;border-color:var(--accent)}
+label{font-weight:600;white-space:nowrap}
+input,select,button,textarea{font:inherit;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--text);transition:background .15s ease,border-color .15s ease,box-shadow .15s ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
 button{cursor:pointer;background:#f8fafc}
-button:hover{background:#eef2f7}
+button:hover{background:#f1f5f9;border-color:#94a3b8}
 button:disabled{opacity:.45;cursor:not-allowed}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:bold}
-button.primary:hover{background:#1d4ed8}
-button.big{font-size:16px;padding:10px 20px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.primary:hover{background:#1d4ed8;border-color:#1d4ed8}
+button.big{font-size:15px;padding:10px 22px;border-radius:10px}
 button.danger{color:var(--danger)}
-.seg{display:inline-flex;border:1px solid #b9c0cc;border-radius:8px;overflow:hidden}
-.seg button{border:0;border-radius:0;border-right:1px solid #b9c0cc;padding:6px 12px}
+.seg{display:inline-flex;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#f8fafc}
+.seg button{border:0;border-radius:0;border-right:1px solid #cbd5e1;padding:6px 12px;background:transparent}
 .seg button:last-child{border-right:0}
-.seg button.on{background:var(--accent);color:#fff;font-weight:bold}
+.seg button.on{background:var(--accent);color:#fff;font-weight:600}
 .seg.dn button.on{background:#0f766e}
 .hint{color:var(--muted);font-size:12px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:0 18px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid #ccc}
-.group{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:12px 18px;overflow:hidden}
-.group-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;border-bottom:1px solid var(--line);background:#fafbfc}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1px solid #cbd5e1}
+.group{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 18px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.group-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;border-bottom:1px solid var(--line);background:#f8fafc}
 .group-head h2{margin:0;font-size:18px}
 .group-head .ref{color:var(--muted);font-size:12px}
 .tablewrap{overflow:auto;max-height:78vh;position:relative}
@@ -531,7 +533,7 @@ body.mode-mobile .p2-person-controls{width:100%}
     <button type="button" data-page="roster">👥 人員設定頁</button>
     <button type="button" data-page="hours">⏱️ 每人工時計算頁</button>
     <button type="button" data-page="audit">📋 異動紀錄頁<span id="auditBadge"></span></button>
-    <span class="operator-box">👤 目前使用者：<b id="operatorName">（尚未登入）</b> <span id="operatorRoleBadge" class="role-badge role-init">⚙️ 初始設定模式</span> <button type="button" id="btnMyPin" title="設定或修改個人 4 碼簡易 PIN（防他人冒名竄改）">🔑 個人 PIN</button> <button type="button" id="btnSwitchUser">登入／切換使用者</button></span>
+    <span class="operator-box">👤 目前使用者：<b id="operatorName">（尚未登入）</b> <span id="operatorRoleBadge" class="role-badge role-init">⚙️ 初始設定模式</span> <button type="button" id="btnMyPin" title="設定或修改個人 4 碼簡易 PIN（防他人冒名竄改）">🔑 個人 PIN</button> <button type="button" id="btnSwitchUser">登入／切換使用者</button> <button type="button" id="btnLogout" hidden title="登出並清除本機個人 PIN 信任（公用電腦離開前建議按此登出）">登出</button></span>
   </nav>
   <div class="mode-row noprint">
 <span class="cloud-box"><span class="cloud-badge st-init" id="cloudBadge" role="status" aria-live="polite">☁️ 連線雲端中...</span> <button type="button" id="btnCloudSync" title="立即與 Google 試算表同步最新班表">🔄 重新同步</button></span>
@@ -632,7 +634,7 @@ body.mode-mobile .p2-person-controls{width:100%}
 <div class="panel noprint">
   <div class="row">
     <label for="monthPicker">選擇年月：</label>
-    <input type="month" id="monthPicker" value="2027-01">
+    <input type="month" id="monthPicker">
     <label>班別切換：</label>
     <div class="seg dn" id="dnSeg">
       <button type="button" data-dn="day">☀️ 日班 07:20–19:20 (DA/DB)</button>
@@ -1315,7 +1317,7 @@ function actualCount(dn, g, d) {
 /* ===================== 請假／代班（成對） ===================== */
 function openLeaveDialog(dn, g, d, name) {
   if (!requireOperator()) return;
-  if (!requireDateEditable(monthKey, d)) return;
+  if (!requireDateEditable(monthKey, d, dn)) return;
   if (!canEditPerson(name, '申請請假')) return;
   if (isCoveringSomeoneOnDate(name, d)) {
     const msg = '⛔ 禁止連環轉讓代班：' + name + ' 當天已代班他人，不可再轉手請假，請先取消原配對後重新安排。';
@@ -1390,7 +1392,7 @@ function updateLeaveSave() {
   renderLeaveHealthPreview(v);
 }
 function saveLeave() {
-  if (leaveCtx && !requireDateEditable(monthKey, leaveCtx.d)) return;
+  if (leaveCtx && !requireDateEditable(monthKey, leaveCtx.d, leaveCtx.dn)) return;
   const v = validateSub();
   if (!v.ok) { updateLeaveSave(); return; }
   const { dn, g, d, name } = leaveCtx;
@@ -1426,12 +1428,18 @@ function closeLeaveDialog() {
 }
 function cancelPair(dn, g, d, leaveName) {
   if (!requireOperator()) return;
-  if (!requireDateEditable(monthKey, d)) return;
+  if (!requireDateEditable(monthKey, d, dn)) return;
   if (!canEditPerson(leaveName, '取消請假／代班')) return;
   const arr = data.shifts[dn][g].leaves[d];
   if (!arr) return;
   const i = arr.findIndex(p => sameName(p.leave, leaveName));
   if (i < 0) return;
+  const restoreErrs = complianceErrors(leaveName, monthKey, d, dn, 'duty');
+  if (restoreErrs.length) {
+    toast('⛔ 無法取消請假恢復當班：' + restoreErrs[0]);
+    showBanner('⛔ 取消請假恢復當班被攔截：' + leaveName + '\n' + restoreErrs.join('\n'), 'bad');
+    return;
+  }
   const p = arr[i];
   const info = parseLeaveSub(p.sub);
   if (info.kind === 'cross' && !confirm('注意：此請假已由跨組支援人員（' + info.fromGroup + ' ' + info.person + '）接替。確定取消請假並釋放跨組支援嗎？')) return;
@@ -1454,7 +1462,7 @@ function cancelPair(dn, g, d, leaveName) {
 /* ===================== 加班 ===================== */
 function openOtDialog(dn, g, d) {
   if (!requireOperator()) return;
-  if (!requireDateEditable(monthKey, d)) return;
+  if (!requireDateEditable(monthKey, d, dn)) return;
   otCtx = { dn, g, d };
   renderOtDialog();
   const dlg = $('otDlg');
@@ -1490,12 +1498,13 @@ function addOvertime(raw) {
   const nm = cleanName(raw);
   if (!nm) return false;
   const { dn, g, d } = otCtx;
-  if (!requireDateEditable(monthKey, d)) return false;
+  if (!requireDateEditable(monthKey, d, dn)) return false;
   if (!canEditPerson(nm, '新增加班')) { $('otMsg').textContent = '⛔ 一般組員僅能為自己新增加班'; return false; }
   const cur = overtimeOf(dn, g, d);
   if (cur.length >= cfg.otCap[g]) { $('otMsg').textContent = '已達當日加班人數上限（' + cfg.otCap[g] + ' 人）'; toast('已達當日加班人數上限'); showBanner('⛔ 已達當日加班人數上限（' + g + ' ' + cfg.otCap[g] + ' 人）', 'bad'); return false; }
   if (cur.some(x => sameName(x, nm))) { $('otMsg').textContent = nm + ' 已在當天加班名單中'; return false; }
-  if (leavesOf(dn, g, d).some(p => sameName(p.leave, nm))) { $('otMsg').textContent = nm + ' 當天請假，不能同時加班'; return false; }
+  const lvConf = leaveConflictOnDate(nm, monthKey, d);
+  if (lvConf) { $('otMsg').textContent = nm + ' 當天已有請假（' + dnLabel(lvConf.dn) + ' ' + lvConf.g + '），不能同時加班'; return false; }
   const errs = complianceErrors(nm, monthKey, d, dn, 'ot');
   if (errs.length) { $('otMsg').textContent = errs.join('\n'); toast('加班被攔截：' + errs[0]); showBanner('⛔ 加班被攔截：' + nm + '\n' + errs.join('\n'), 'bad'); return false; }
   pushUndo();
@@ -1507,7 +1516,7 @@ function addOvertime(raw) {
 }
 function removeOvertime(dn, g, d, nm) {
   if (!requireOperator()) return;
-  if (!requireDateEditable(monthKey, d)) return;
+  if (!requireDateEditable(monthKey, d, dn)) return;
   if (!canEditPerson(nm, '移除加班')) return;
   const arr = data.shifts[dn][g].overtime[d];
   if (!arr) return;
@@ -1539,7 +1548,7 @@ function renderHeaderRow(dn) {
   for (let d = 1; d <= n; d++) {
     const ab = abOf(monthKey, d);
     const h = holidayOf(monthKey, d);
-    const locked = isDateLocked(monthKey, d);
+    const locked = isDateLocked(monthKey, d, dn);
     tr.appendChild(el('th', { class: (colClass(d) + (locked ? ' past-locked' : '')).trim(), title: monthKey + '-' + pad2(d) + '（週' + WEEK[weekday(monthKey, d)] + '）' + ab + '班 ' + dutyShift(dn, monthKey, d) + (h ? '｜' + h : '') + (locked ? '｜🔒 歷史鎖帳' : '') }, [
       el('div', { class: 'dn' }, [String(d), locked ? el('span', { class: 'lock-badge', text: '🔒', title: '歷史鎖帳' }) : null]),
       el('div', { class: 'wd', text: '週' + WEEK[weekday(monthKey, d)] }),
@@ -1921,10 +1930,11 @@ function exportCsv() {
         if (d > n) { [rE, rL, rC, rO, rA].forEach(r => r.push('')); continue; }
         const present = expectedList(dn.key, g, d).filter(x => !x.onLeave).map(x => x.name);
         const lv = leavesOf(dn.key, g, d), ot = overtimeOf(dn.key, g, d);
-        sE += present.length; sL += lv.length; sC += lv.length; sO += ot.length;
+        const actualCovers = lv.map(p => formatCoverCsv(p)).filter(Boolean);
+        sE += present.length; sL += lv.length; sC += actualCovers.length; sO += ot.length;
         rE.push(present.join('、'));
         rL.push(lv.map(p => p.leave + ' (' + formatLeaveSubShort(p.sub) + ')').join('、'));
-        rC.push(lv.map(p => formatCoverCsv(p)).filter(Boolean).join('、'));
+        rC.push(actualCovers.join('、'));
         rO.push(ot.join('、'));
         rA.push(actualCount(dn.key, g, d));
       }
@@ -1998,7 +2008,7 @@ function allSavedMonths() {
   out[monthKey] = data;
   return out;
 }
-function sanitizeMonthFor(raw, key) { const save = monthKey; monthKey = key; try { return sanitizeMonth(raw, key); } finally { monthKey = save; } }
+function sanitizeMonthFor(raw, key) { return sanitizeMonth(raw, key); }
 function exportJson() {
   const payload = { app: 'shift-scheduler', version: 3, month: monthKey, exportedAt: new Date().toISOString(), config: cfg, data, months: allSavedMonths(), audit: auditLog };
   download('排班表_' + monthKey + '.json', JSON.stringify(payload, null, 2), 'application/json');
@@ -2006,6 +2016,7 @@ function exportJson() {
 }
 async function importFiles(files) {
   if (!requireOperator()) return;
+  if (!canLeadActions()) { toast('⛔ 僅「管理員」或「組長」可合併匯入資料'); return; }
   let merged = 0, dup = 0, skipped = 0, overCap = 0, rosterAdded = 0, blocked = 0, otherMonths = 0;
   const conflicts = [];
   let undoPushed = false;
@@ -2014,6 +2025,7 @@ async function importFiles(files) {
     for (const dn of DNS) for (const g of GROUPS) {
       const L = clean.shifts[dn.key][g].leaves;
       for (const d in L) for (const p of L[d]) {
+        if (isDateLocked(mk, +d, dn.key)) { blocked++; conflicts.push(label + ' ' + mk + ' ' + d + '日 ' + g + '：🔒 歷史鎖帳日期，略過匯入'); continue; }
         const cur = target.shifts[dn.key][g].leaves[d] || [];
         if (cur.some(x => sameName(x.leave, p.leave))) {
           if (!cur.some(x => sameName(x.leave, p.leave) && sameName(x.sub, p.sub))) conflicts.push(label + ' ' + mk + ' ' + d + '日 ' + g + '：' + p.leave + ' 已有不同代班人，保留現有資料');
@@ -2030,9 +2042,11 @@ async function importFiles(files) {
       }
       const O = clean.shifts[dn.key][g].overtime;
       for (const d in O) for (const nm of O[d]) {
+        if (isDateLocked(mk, +d, dn.key)) { blocked++; conflicts.push(label + ' ' + mk + ' ' + d + '日 ' + g + '：🔒 歷史鎖帳日期，略過匯入'); continue; }
         const cur = target.shifts[dn.key][g].overtime[d] || [];
         if (cur.some(x => sameName(x, nm))) { dup++; continue; }
         if (cur.length >= cfg.otCap[g]) { overCap++; conflicts.push(label + ' ' + mk + ' ' + d + '日 ' + g + ' 加班 ' + nm + '：超過每日加班人數上限'); continue; }
+        if (leaveConflictOnDate(nm, mk, +d)) { blocked++; conflicts.push(label + ' ' + mk + ' ' + d + '日 ' + g + ' 加班 ' + nm + '：當天已有請假'); continue; }
         const errs = complianceErrors(nm, mk, +d, dn.key, 'ot');
         if (errs.length) { blocked++; conflicts.push(label + ' ' + mk + ' ' + d + '日 ' + g + ' 加班 ' + nm + '：' + errs[0]); continue; }
         ensureUndo();
@@ -2054,9 +2068,11 @@ async function importFiles(files) {
         if (obj.config.anchor && ic.anchor !== cfg.anchor) conflicts.push('檔案「' + f.name + '」的 A/B 輪班基準日為 ' + ic.anchor + '，與目前 ' + cfg.anchor + ' 不同，已保留目前設定');
         let add = 0;
         for (const g of GROUPS) for (const sh of SHIFTS) for (const nm of ic.roster[g][sh]) if (!cfg.roster[g][sh].some(x => sameName(x, nm))) add++;
-        if (add) {
+        if (add && canAdminActions()) {
           ensureUndo();
           for (const g of GROUPS) for (const sh of SHIFTS) for (const nm of ic.roster[g][sh]) if (!cfg.roster[g][sh].some(x => sameName(x, nm))) { cfg.roster[g][sh].push(nm); rosterAdded++; }
+        } else if (add) {
+          conflicts.push('檔案「' + f.name + '」包含新名單，僅「管理員」可匯入名單，已略過名單變更');
         }
       }
       mergeMonthInto(data, sanitizeMonth(obj.data, mk), mk, f.name);
@@ -2092,7 +2108,8 @@ function init() {
   cfg = loadConfig();
   loadOperator(); loadAudit(); renderOperator(); updateAuditBadge();
   const mp = $('monthPicker');
-  monthKey = parseMonth(mp.value) ? mp.value : '2027-01';
+  monthKey = parseMonth(mp.value) ? mp.value : taipeiTodayIso().slice(0, 7);
+  mp.value = monthKey;
   data = loadMonth(monthKey);
   document.querySelectorAll('#tabs button[data-page]').forEach(b => b.addEventListener('click', () => { if (page === 'roster') { readLimits(); saveConfig(); } showPage(b.dataset.page); }));
   mp.addEventListener('change', () => {
@@ -2110,6 +2127,9 @@ function init() {
   $('btnPrint').addEventListener('click', () => window.print());
   $('btnClear').addEventListener('click', () => {
     if (!requireOperator()) return;
+    if (!canLeadActions()) { toast('⛔ 僅「管理員」或「組長」可清除整月資料'); return; }
+    const lockedDay = firstLockedDataDay(data, monthKey);
+    if (lockedDay) { requireDateEditable(monthKey, lockedDay.d, lockedDay.dn); return; }
     if (confirm('確定要清除 ' + monthKey + ' 日班與夜班的所有請假、代班與加班資料嗎？（可用「復原」還原；建議先匯出 JSON 備份）')) { pushUndo(); data = emptyMonth(); if (!cloud.allowClear.includes(monthKey)) cloud.allowClear.push(monthKey); saveMonth(); renderSched(); logAudit('清除本月資料', '清除 ' + monthKey + ' 日班與夜班的所有請假、代班與加班資料'); toast('已清除本月資料，可按「復原」還原'); }
   });
   $('btnGoRoster').addEventListener('click', () => showPage('roster'));
@@ -2275,17 +2295,27 @@ function complianceErrors(name, key, d, dn, kind) {
     const s = streakAround(name, t, extra);
     if (s.len >= 7) errs.push('違反「不能連七天上班」：加入後將自 ' + isoOfUtc(s.start) + ' 至 ' + isoOfUtc(s.end) + ' 連續上班 ' + s.len + ' 天！');
   }
-  const addH = kind === 'ot' ? H_OT : H_COVER;
-  let worst = null;
-  for (let s = t - 29 * DAY_MS; s <= t; s += DAY_MS) {
-    let before = 0;
-    for (let u = s; u <= s + 29 * DAY_MS; u += DAY_MS) before += nonRegHoursOn(name, u);
-    const total = before + addH;
-    if (!worst || total > worst.total) worst = { start: s, end: s + 29 * DAY_MS, before, total };
+  const addH = kind === 'ot' ? H_OT : (kind === 'cover' ? H_COVER : 0);
+  if (addH > 0) {
+    let worst = null;
+    for (let s = t - 29 * DAY_MS; s <= t; s += DAY_MS) {
+      let before = 0;
+      for (let u = s; u <= s + 29 * DAY_MS; u += DAY_MS) before += nonRegHoursOn(name, u);
+      const total = before + addH;
+      if (!worst || total > worst.total) worst = { start: s, end: s + 29 * DAY_MS, before, total };
+    }
+    if (worst && worst.total > ROLL_CAP) errs.push('超過「往前30天非當班出勤 110 小時上限」：' + isoOfUtc(worst.start) + '～' + isoOfUtc(worst.end) + ' 原已累計 ' + worst.before + 'h，加入本班 ' + addH + 'h 將達 ' + worst.total + 'h > 110h！');
   }
-  if (worst && worst.total > ROLL_CAP) errs.push('超過「往前30天非當班出勤 110 小時上限」：' + isoOfUtc(worst.start) + '～' + isoOfUtc(worst.end) + ' 原已累計 ' + worst.before + 'h，加入本班 ' + addH + 'h 將達 ' + worst.total + 'h > 110h！');
   invalidateCache();
   return errs;
+}
+function leaveConflictOnDate(nm, mk, d) {
+  const md = monthDataOf(mk);
+  for (const dnx of DNS) for (const gx of GROUPS) {
+    const arr = (md.shifts[dnx.key] && md.shifts[dnx.key][gx] && md.shifts[dnx.key][gx].leaves[d]) || [];
+    if (arr.some(p => sameName(p.leave, nm))) return { dn: dnx.key, g: gx };
+  }
+  return null;
 }
 
 /* ---------- 人員工時與合規統計 ---------- */
@@ -2524,9 +2554,46 @@ function applySnapshot(s) {
   renderSched(); if (page === 'roster') renderRoster();
   updateUndoButtons();
 }
+function canApplySnapshot(snapStr, label) {
+  let o;
+  try { o = JSON.parse(snapStr); } catch (e) { return false; }
+  if (!canAdminActions() && JSON.stringify(o.cfg) !== JSON.stringify(cfg)) {
+    toast('⛔ ' + label + '包含名單／系統設定變更，僅「管理員」可執行');
+    return false;
+  }
+  const mk = o.monthKey || monthKey;
+  const curM = mk === monthKey ? data : readLocalMonth(mk);
+  const nxtM = sanitizeMonth(o.data, mk);
+  const n = daysInMonth(mk);
+  for (const dn of DNS) for (const g of GROUPS) for (let d = 1; d <= n; d++) {
+    const aL = curM.shifts[dn.key][g].leaves[d] || [], bL = nxtM.shifts[dn.key][g].leaves[d] || [];
+    const aO = curM.shifts[dn.key][g].overtime[d] || [], bO = nxtM.shifts[dn.key][g].overtime[d] || [];
+    if (JSON.stringify(aL) === JSON.stringify(bL) && JSON.stringify(aO) === JSON.stringify(bO)) continue;
+    if (!requireDateEditable(mk, d, dn.key)) return false;
+    if (!canLeadActions()) {
+      const lKey = p => normKey(p.leave) + '|' + normKey(p.sub);
+      const aLSet = new Set(aL.map(lKey)), bLSet = new Set(bL.map(lKey));
+      const diffL = [...aL.filter(p => !bLSet.has(lKey(p))), ...bL.filter(p => !aLSet.has(lKey(p)))];
+      const aOSet = new Set(aO.map(normKey)), bOSet = new Set(bO.map(normKey));
+      const diffO = [...aO.filter(x => !bOSet.has(normKey(x))), ...bO.filter(x => !aOSet.has(normKey(x)))];
+      const affected = [...diffO];
+      for (const p of diffL) {
+        affected.push(p.leave);
+        const cp = coverPersonName(p);
+        if (cp) affected.push(cp);
+      }
+      if (affected.some(nm => !sameName(nm, operator))) {
+        toast('⛔ ' + label + '會影響他人班表，一般組員無法執行');
+        return false;
+      }
+    }
+  }
+  return true;
+}
 function undo() {
   if (!requireOperator()) return;
   if (!undoStack.length) { toast('沒有可復原的操作'); return; }
+  if (!canApplySnapshot(undoStack[undoStack.length - 1], '復原')) return;
   redoStack.push(snapshot());
   applySnapshot(undoStack.pop());
   logAudit('復原操作', '復原上一步變更');
@@ -2535,6 +2602,7 @@ function undo() {
 function redo() {
   if (!requireOperator()) return;
   if (!redoStack.length) { toast('沒有可重做的操作'); return; }
+  if (!canApplySnapshot(redoStack[redoStack.length - 1], '重做')) return;
   undoStack.push(snapshot());
   applySnapshot(redoStack.pop());
   logAudit('重做操作', '重做上一步復原的變更');
@@ -2645,7 +2713,10 @@ function renderOperator() {
   $('btnSwitchUser').textContent = operator ? '切換使用者' : '登入';
   const badge = $('operatorRoleBadge');
   if (badge) {
-    if (!isRoleSystemActive()) {
+    if (isCloudRolePending()) {
+      badge.className = 'role-badge role-member';
+      badge.textContent = '⏳ 同步權限中...';
+    } else if (!isRoleSystemActive()) {
       badge.className = 'role-badge role-init';
       badge.textContent = '⚙️ 初始設定模式';
     } else {
@@ -2659,6 +2730,8 @@ function renderOperator() {
     pinBtn.hidden = !operator;
     pinBtn.textContent = (operator && hasUserPin(operator)) ? '🔑 修改 PIN' : '🔑 設定個人 PIN';
   }
+  const logoutBtn = $('btnLogout');
+  if (logoutBtn) logoutBtn.hidden = !operator;
   applyRoleVisibility();
 }
 let loginForced = false;
@@ -2694,7 +2767,7 @@ function openLogin(forced) {
   const names = [];
   for (const m of (p2Meta.managers || [])) if (!names.some(x => sameName(x, m))) names.push(m);
   for (const g of GROUPS) for (const sh of SHIFTS) for (const nm of cfg.roster[g][sh]) if (!names.some(x => sameName(x, nm))) names.push(nm);
-  for (const nm of names.slice(0, 120)) {
+  for (const nm of names.slice(0, 500)) {
     const r = rawRoleOf(nm);
     const tag = r === '管理員' ? '👑' : (r === '組長' ? '🛡️' : '');
     const lock = hasUserPin(nm) ? '🔑' : '';
@@ -3054,7 +3127,7 @@ function renderMobileGroup(dn, g, d) {
   const hasRoster = expectedList(dn, g, d).length > 0;
   const low = hasRoster && a < target;
   const health = evaluateShiftHealth(dn, g, d);
-  const locked = isDateLocked(monthKey, d);
+  const locked = isDateLocked(monthKey, d, dn);
   card.appendChild(el('div', { class: 'm-card-head' }, [
     el('h2', { text: g + ' 組' + (locked ? ' 🔒' : '') }),
     el('span', { class: 'lg ' + ((low || health.allWarnings.length) ? 'red' : 'green'), text: '實際出席 ' + a + ' / 目標 ' + target })
@@ -3184,6 +3257,7 @@ const cloud = {
   allowClear: [],
   status: 'init',
   loaded: false,          // 是否成功從雲端載入過
+  initDone: false,        // 首次雲端載入嘗試是否已結束
   locked: false,          // 等待通行碼
   inFlight: false,
   loading: false,
@@ -3433,7 +3507,7 @@ async function cloudLoad(opts) {
     }
     setCloudStatus('offline', '⚠️ 雲端忙碌中（待重新同步）');
     return false;
-  } finally { cloud.loading = false; }
+  } finally { cloud.loading = false; if (!cloud.initDone) { cloud.initDone = true; renderOperator(); } }
 }
 
 /* ---------- 變更通知（由 saveMonth / saveConfig / logAudit 呼叫） ---------- */
@@ -3559,12 +3633,22 @@ async function cloudSaveOnce() {
   }
   if (res.ok === false && res.error === 'VERSION_CONFLICT') {
     const detail = Array.isArray(res.conflicts) ? res.conflicts.map(c => c.detail).filter(Boolean).slice(0, 8).join('\n') : '';
-    // 捨棄本次衝突的本機修改，改採雲端最新資料
+    // 捨棄本次衝突的本機月份修改，改採雲端最新資料（保留尚未寫入伺服器的 auditPending）
     cloud.dirtyMonths = cloud.dirtyMonths.filter(mk => !sentDirty.includes(mk));
     if (cloud.rev === sentRev) cloud.configDirty = false;
-    cloud.auditPending = cloud.auditPending.filter(a => !sentAudit.some(s => s.id === a.id));
     cloud.allowClear = [];
-    if (res.data) { res._fullMonths = true; applyCloudSnapshot(res, cloudHasPending()); }
+    if (res.data) {
+      res._fullMonths = res.allMonths === true;
+      const sentIds = new Set(sentAudit.map(a => a && a.id));
+      const srvIds = new Set(Array.isArray(res.data.auditLog) ? res.data.auditLog.map(a => a && a.id) : []);
+      const keepMetaRe = /\[(P2_[A-Z0-9_]+|LN_ADD|LN_UPD|LN_DEL|POOL_REG|POOL_WD|POOL_CFG):/;
+      cloud.auditPending = cloud.auditPending.filter(a => {
+        if (!a || srvIds.has(a.id)) return false;
+        if (!sentIds.has(a.id)) return true;
+        return keepMetaRe.test(String(a.detail || ''));
+      });
+      applyCloudSnapshot(res, cloudHasPending());
+    }
     cloud.version = Number(res.serverVersion != null ? res.serverVersion : res.version);
     persistCloudMeta();
     refreshCloudBadge();
@@ -3600,11 +3684,11 @@ async function cloudSaveOnce() {
     else cfg = merge3Config(sentCfg, respCfg, cloudConfigOf(cfg));
     cloud.baseConfig = cloudClone(cloudConfigOf(respCfg));
     try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
-    // 月份（回應帶回全部月份）
+    // 月份（僅於後端明確回傳 allMonths: true 時才將未回傳月份視同清空）
     const keys = new Set([...Object.keys(respMonths), ...cloud.knownMonths, ...cloud.dirtyMonths, monthKey]);
-    const respFull = Object.keys(respMonths).length > 0 || !cloud.knownMonths.some(mk => !isEmptyMonthData(cloud.baseMonths[mk]));
+    const respFull = res.allMonths === true;
     for (const mk of keys) {
-      const srv = respMonths[mk] || (respFull ? emptyMonth() : (cloud.baseMonths[mk] || emptyMonth()));
+      const srv = respMonths[mk] || (respFull ? emptyMonth() : (cloud.baseMonths[mk] || readLocalMonth(mk)));
       cloud.baseMonths[mk] = cloudClone(srv);
       if (cloud.dirtyMonths.includes(mk)) {
         const merged = merge3Month(mk, sentMonths[mk] || cloud.baseMonths[mk], srv, localMonth(mk));
@@ -3622,6 +3706,8 @@ async function cloudSaveOnce() {
       auditLog.sort((a, b) => String(a.timestamp).localeCompare(String(b.timestamp)));
       if (auditLog.length > AUDIT_MAX) auditLog = auditLog.slice(-AUDIT_MAX);
       saveAudit();
+      rebuildCloudExtrasFromAudit();
+      rebuildPhase2FromAudit();
     }
     cloud.version = Number(res.version);
     cloud.loaded = true;
@@ -3933,7 +4019,7 @@ function renderOpenCoverageBoard() {
 }
 function openClaimGapDlg(dn, g, d, leaveName, mode) {
   if (!requireOperator()) return;
-  if (!requireDateEditable(monthKey, d)) return;
+  if (!requireDateEditable(monthKey, d, dn)) return;
   if (mode === 'cross' && !canLeadActions()) { toast('⛔ 僅「管理員」或「組長」可指派跨組支援'); return; }
   const arr = leavesOf(dn, g, d);
   const entry = arr.find(p => sameName(p.leave, leaveName));
@@ -3987,7 +4073,7 @@ function submitClaimGap() {
   const nm = cleanName($('claimInput').value);
   if (!nm || nm.startsWith('[')) { $('claimMsg').textContent = '請選擇或輸入有效的代班人員姓名'; return; }
   if (sameName(nm, leaveName)) { $('claimMsg').textContent = '代班人員不能是請假人本人'; return; }
-  if (!requireDateEditable(monthKey, d)) return;
+  if (!requireDateEditable(monthKey, d, dn)) return;
   if (mode !== 'cross' && !canEditPerson(nm, '認領待補代班')) { $('claimMsg').textContent = '⛔ 一般組員僅能以本人名義認領代班'; return; }
   if (isCoveringSomeoneOnDate(nm, d)) { $('claimMsg').textContent = '⛔ 禁止連環轉讓代班：' + nm + ' 當天已代班他人'; return; }
   const arr = data.shifts[dn][g].leaves[d] || [];
@@ -4018,7 +4104,7 @@ function submitClaimGap() {
 function approveShortage(dn, g, d, leaveName) {
   if (!requireOperator()) return;
   if (!canLeadActions()) { toast('⛔ 僅「管理員」或「組長」可核准當日允許缺口'); return; }
-  if (!requireDateEditable(monthKey, d)) return;
+  if (!requireDateEditable(monthKey, d, dn)) return;
   const arr = data.shifts[dn][g].leaves[d] || [];
   const entry = arr.find(p => sameName(p.leave, leaveName));
   if (!entry || !isPendingCover(entry)) { toast('此缺口已處理'); renderSched(); return; }
@@ -4154,12 +4240,13 @@ function renderOtPoolDialog() {
   $('poolRegBtn').disabled = locked;
   $('poolPersonSel').disabled = locked;
   $('poolPersonInput').disabled = locked;
-  $('poolOptRescue').disabled = locked;
-  $('poolOptConsol').disabled = locked;
-  $('poolModeSel').disabled = locked;
-  $('poolDeadlineInput').disabled = locked;
-  $('poolSaveDeadlineBtn').disabled = locked;
-  $('poolDrawBtn').disabled = locked || pl.entries.length === 0;
+  const leadOk = canLeadActions();
+  $('poolOptRescue').disabled = locked || !leadOk;
+  $('poolOptConsol').disabled = locked || !leadOk;
+  $('poolModeSel').disabled = locked || !leadOk;
+  $('poolDeadlineInput').disabled = locked || !leadOk;
+  $('poolSaveDeadlineBtn').disabled = locked || !leadOk;
+  $('poolDrawBtn').disabled = locked || !leadOk || pl.entries.length === 0;
   $('poolDrawBtn').textContent = locked ? '🔒 已開獎鎖定' : '🎲 立即開獎／結算（' + pl.entries.length + '人）';
 
   const body = $('poolListBody');
@@ -4229,13 +4316,14 @@ function registerInOtPool() {
   const pk = poolKeyOf(monthKey, dn, g, d);
   const pl = ensureOtPool(monthKey, dn, g, d);
   if (pl.status === 'drawn') { $('poolRegMsg').textContent = '此登記池已開獎鎖定'; return; }
-  if (!requireDateEditable(monthKey, d)) { $('poolRegMsg').textContent = '🔒 該日期已歷史鎖帳'; return; }
+  if (!requireDateEditable(monthKey, d, dn)) { $('poolRegMsg').textContent = '🔒 該日期已歷史鎖帳'; return; }
   const nm = cleanName($('poolPersonInput').value) || cleanName($('poolPersonSel').value);
   if (!nm) { $('poolRegMsg').textContent = '請選擇或輸入登記人員姓名'; return; }
   if (!canEditPerson(nm, '登記加班公平池')) { $('poolRegMsg').textContent = '⛔ 一般組員僅能為自己登記加班公平池'; return; }
   if (pl.entries.some(x => sameName(x.name, nm))) { $('poolRegMsg').textContent = nm + ' 已在登記池中'; return; }
   if (overtimeOf(dn, g, d).some(x => sameName(x, nm))) { $('poolRegMsg').textContent = nm + ' 已在當日加班名單中'; return; }
-  if (leavesOf(dn, g, d).some(p => sameName(p.leave, nm))) { $('poolRegMsg').textContent = nm + ' 當天請假，不能登記加班'; return; }
+  const lvConf = leaveConflictOnDate(nm, monthKey, d);
+  if (lvConf) { $('poolRegMsg').textContent = nm + ' 當天已有請假（' + dnLabel(lvConf.dn) + ' ' + lvConf.g + '），不能登記加班'; return; }
   const errs = complianceErrors(nm, monthKey, d, dn, 'ot');
   if (errs.length) { $('poolRegMsg').textContent = errs.join('\n'); return; }
   const entryId = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -4256,7 +4344,7 @@ function withdrawFromOtPool(pk, nm) {
   if (!requireOperator()) return;
   const pl = getOtPool(pk);
   if (!pl || pl.status === 'drawn') return;
-  if (!requireDateEditable(pl.monthKey, pl.d)) return;
+  if (!requireDateEditable(pl.monthKey, pl.d, pl.dn)) return;
   if (!canEditPerson(nm, '退出加班公平池')) return;
   const idx = pl.entries.findIndex(x => sameName(x.name, nm));
   if (idx < 0) return;
@@ -4269,6 +4357,7 @@ function withdrawFromOtPool(pk, nm) {
   updateFeatureBadges();
 }
 function savePoolSettings() {
+  if (!canLeadActions()) return;
   const { dn, g, d } = poolCtx;
   const pk = poolKeyOf(monthKey, dn, g, d);
   const pl = ensureOtPool(monthKey, dn, g, d);
@@ -4281,6 +4370,7 @@ function savePoolSettings() {
 }
 function savePoolDeadlineAction() {
   if (!requireOperator()) return;
+  if (!canLeadActions()) { toast('⛔ 僅「管理員」或「組長」可修改登記池設定'); return; }
   savePoolSettings();
   const { dn, g, d } = poolCtx;
   const pk = poolKeyOf(monthKey, dn, g, d);
@@ -4330,12 +4420,16 @@ function resolveTiedGroup(group, mode, rng) {
   return rollDiceTiebreak(group);
 }
 function executeOtPoolDraw(pk, trigger) {
-  const _plChk = getOtPool(pk);
-  if (_plChk && trigger === 'manual' && !requireDateEditable(_plChk.monthKey, _plChk.d)) return false;
   const pl = getOtPool(pk);
   if (!pl || pl.status === 'drawn' || !pl.entries.length) return false;
-  if (trigger === 'manual' && !requireOperator()) return false;
-  if (trigger === 'manual') savePoolSettings();
+  if (trigger === 'manual') {
+    if (!requireOperator()) return false;
+    if (!canLeadActions()) { toast('⛔ 僅「管理員」或「組長」可手動開獎'); return false; }
+    if (!requireDateEditable(pl.monthKey, pl.d, pl.dn)) return false;
+    savePoolSettings();
+  } else if (isDateLocked(pl.monthKey, pl.d, pl.dn)) {
+    return false;
+  }
   const { monthKey: mk, dn, g, d } = pl;
   const curOt = overtimeOf(dn, g, d);
   const cap = cfg.otCap[g];
@@ -4350,7 +4444,7 @@ function executeOtPoolDraw(pk, trigger) {
   const disqualified = [];
   for (const ent of pl.entries) {
     if (curOt.some(x => sameName(x, ent.name))) { disqualified.push({ name: ent.name, reason: '已在當日加班名單' }); continue; }
-    if (leavesOf(dn, g, d).some(p => sameName(p.leave, ent.name))) { disqualified.push({ name: ent.name, reason: '當天已請假' }); continue; }
+    if (leaveConflictOnDate(ent.name, mk, d)) { disqualified.push({ name: ent.name, reason: '當天已有請假' }); continue; }
     const errs = complianceErrors(ent.name, mk, d, dn, 'ot');
     if (errs.length) { disqualified.push({ name: ent.name, reason: errs[0] }); continue; }
     const m = monthlyPersonMetrics(ent.name, mk);
@@ -4413,11 +4507,14 @@ function executeOtPoolDraw(pk, trigger) {
   if (mk === monthKey) saveMonth();
   const dtStr = mk + '-' + pad2(d);
   const summaryRows = ranked.map(r => r.name + '(' + r.otH + 'h' + (r.penaltyCount ? ',懲x' + r.penaltyCount : '') + (r.rpsChoice ? ',' + r.rpsChoice[0].toUpperCase() : '') + (r.diceRolls.length ? ',🎲' + r.diceRolls.join('/') : '') + ')').join(',');
-  const compactMeta = { pk, w: winners, wl: waitlist.slice(0, 12), m: pl.mode, tr: trigger };
-  const metaTag = ' [POOL_DRAW:' + JSON.stringify(compactMeta) + ']';
-  const maxPrefix = Math.max(60, 495 - metaTag.length);
-  const prefixText = (dtStr + ' ' + dnLabel(dn) + ' ' + g + '：' + (pl.mode === 'rps' ? '預選猜拳' : '擲骰子') + '結算｜正取：' + (winners.join('、') || '無') + '｜候補：' + (waitlist.map((x, i) => (i + 1) + '.' + x).join(' ') || '無') + '｜明細：' + summaryRows).slice(0, maxPrefix);
-  logAudit('加班池開獎', prefixText + metaTag, { shift: dnLabel(dn), group: g, date: dtStr });
+  let wlTrim = waitlist.slice(0, 12);
+  let metaTag = '[POOL_DRAW:' + JSON.stringify({ pk, w: winners, wl: wlTrim, m: pl.mode, tr: trigger }) + ']';
+  while (metaTag.length > 360 && wlTrim.length > 0) {
+    wlTrim = wlTrim.slice(0, -1);
+    metaTag = '[POOL_DRAW:' + JSON.stringify({ pk, w: winners, wl: wlTrim, m: pl.mode, tr: trigger }) + ']';
+  }
+  const summaryText = dtStr + ' ' + dnLabel(dn) + ' ' + g + '：' + (pl.mode === 'rps' ? '預選猜拳' : '擲骰子') + '結算｜正取：' + (winners.join('、') || '無') + '｜候補：' + (waitlist.map((x, i) => (i + 1) + '.' + x).join(' ') || '無') + '｜明細：' + summaryRows;
+  logAudit('加班池開獎', (metaTag + ' ' + summaryText).slice(0, 500), { shift: dnLabel(dn), group: g, date: dtStr });
   toast('🎲 開獎完成！正取：' + (winners.join('、') || '無'));
   return true;
 }
@@ -4436,7 +4533,7 @@ function yieldOtWinner(pk, winnerName) {
   if (!requireOperator()) return;
   const pl = getOtPool(pk);
   if (!pl || pl.status !== 'drawn' || !pl.result) return;
-  if (!requireDateEditable(pl.monthKey, pl.d)) return;
+  if (!requireDateEditable(pl.monthKey, pl.d, pl.dn)) return;
   if (!canEditPerson(winnerName, '讓出加班名額')) return;
   const { dn, g, d, monthKey: mk } = pl;
   if (mk !== monthKey) return;
@@ -4447,7 +4544,7 @@ function yieldOtWinner(pk, winnerName) {
   let promoted = '';
   for (const cand of (pl.result.waitlist || [])) {
     if (cur.some(x => sameName(x, cand))) continue;
-    if (leavesOf(dn, g, d).some(p => sameName(p.leave, cand))) continue;
+    if (leaveConflictOnDate(cand, mk, d)) continue;
     if (complianceErrors(cand, mk, d, dn, 'ot').length === 0) { promoted = cand; break; }
   }
   pushUndo();
@@ -4760,7 +4857,7 @@ function revokeLeadNote(mk, id) {
 function rebuildCloudExtrasFromAudit() {
   for (const a of (auditLog || [])) {
     if (!a || !a.detail) continue;
-    const m = /\[(POOL_REG|POOL_WD|POOL_CFG|POOL_DRAW|POOL_YLD|LN_ADD|LN_UPD|LN_DEL):(\{.+\})\]/.exec(a.detail);
+    const m = /\[(POOL_REG|POOL_WD|POOL_CFG|POOL_DRAW|POOL_YLD|LN_ADD|LN_UPD|LN_DEL):(\{.+?\})\]/.exec(a.detail);
     if (!m) continue;
     let obj;
     try { obj = JSON.parse(m[2]); } catch (e) { continue; }
@@ -4945,15 +5042,34 @@ function verifyUserPin(nm, pin4) {
   const k = normKey(nm);
   return !!(k && p2Meta.userPins[k] && p2Meta.userPins[k] === hashPin(nm, pin4));
 }
+const PIN_TRUST_TTL_MS = 12 * 60 * 60 * 1000;
 function isDeviceTrustedFor(nm) {
   const k = normKey(nm);
-  return !!(k && p2Meta.userPins[k] && pinTrust[k] === p2Meta.userPins[k]);
+  const rec = k && pinTrust[k];
+  if (!rec || !p2Meta.userPins[k]) return false;
+  const h = typeof rec === 'object' ? rec.h : '';
+  const ts = typeof rec === 'object' ? Number(rec.ts) : 0;
+  if (h !== p2Meta.userPins[k] || !ts || (Date.now() - ts) > PIN_TRUST_TTL_MS) {
+    delete pinTrust[k];
+    savePinTrust();
+    return false;
+  }
+  return true;
 }
 function trustDeviceFor(nm, h) {
   const k = normKey(nm);
   if (!k) return;
-  if (h) pinTrust[k] = h; else delete pinTrust[k];
+  if (h) pinTrust[k] = { h, ts: Date.now() }; else delete pinTrust[k];
   savePinTrust();
+}
+function logoutOperator() {
+  if (operator) trustDeviceFor(operator, '');
+  operator = '';
+  unlockedHistDates.clear();
+  undoStack.length = 0; redoStack.length = 0; updateUndoButtons();
+  try { localStorage.removeItem(OP_KEY); } catch (e) {}
+  renderOperator();
+  toast('已登出並清除本機 PIN 信任');
 }
 function setUserPin(nm, pin4, actor) {
   const k = normKey(nm);
@@ -5004,10 +5120,20 @@ function effectiveRole() {
   if (hasUserPin(operator) && !isDeviceTrustedFor(operator)) return '一般組員';
   return rawRoleOf(operator);
 }
+function isCloudRolePending() {
+  return !!(cloud && cloud.url && !cloud.loaded && !isRoleSystemActive());
+}
+function adminCount() {
+  const set = new Set((p2Meta.managers || []).map(normKey).filter(Boolean));
+  for (const k in p2Meta.roles) if (p2Meta.roles[k] === '管理員') set.add(k);
+  return set.size;
+}
 function canAdminActions() {
+  if (isCloudRolePending()) return false;
   return !isRoleSystemActive() || effectiveRole() === '管理員';
 }
 function canLeadActions() {
+  if (isCloudRolePending()) return false;
   if (!isRoleSystemActive()) return true;
   const r = effectiveRole();
   return r === '管理員' || r === '組長';
@@ -5033,6 +5159,8 @@ function applyRoleVisibility() {
   if ($('btnLeadNotes')) $('btnLeadNotes').hidden = !isLead;
   if ($('btnHoursLeadNotes')) $('btnHoursLeadNotes').hidden = !isLead;
   if ($('btnUnlockHistory')) $('btnUnlockHistory').hidden = !isLead;
+  if ($('btnClear')) $('btnClear').hidden = !isLead;
+  if ($('btnImport')) $('btnImport').hidden = !isLead;
   if (page === 'roster' && !isAdmin) showPage('sched');
 }
 
@@ -5064,19 +5192,17 @@ function isCoveringSomeoneOnDate(name, d) {
 }
 function evaluateShiftHealth(dn, g, d, overrideLeaves, targetMk) {
   const mkUse = targetMk || monthKey;
-  const leaves = overrideLeaves || leavesOf(dn, g, d);
+  const mObj = mkUse === monthKey ? data : readLocalMonth(mkUse);
+  const cell = (mObj.shifts && mObj.shifts[dn] && mObj.shifts[dn][g]) || { leaves: {}, overtime: {} };
+  const leaves = overrideLeaves || (cell.leaves && cell.leaves[d]) || [];
+  const ots = (cell.overtime && cell.overtime[d]) || [];
   const code = dutyShift(dn, mkUse, d);
   const exp = rosterOf(g, code);
   const present = [];
   const addUnique = (nm) => { if (nm && !present.some(x => sameName(x, nm))) present.push(nm); };
-  for (const nm of exp) {
-    if (!leaves.some(p => sameName(p.leave, nm))) addUnique(nm);
-  }
-  for (const p of leaves) {
-    const cp = coverPersonName(p);
-    if (cp) addUnique(cp);
-  }
-  for (const nm of overtimeOf(dn, g, d)) addUnique(nm);
+  for (const nm of exp) if (!leaves.some(p => sameName(p.leave, nm))) addUnique(nm);
+  for (const p of leaves) { const cp = coverPersonName(p); if (cp) addUnique(cp); }
+  for (const nm of ots) addUnique(nm);
 
   let seniorCount = 0, midCount = 0, newCount = 0;
   for (const nm of present) {
@@ -5095,12 +5221,10 @@ function evaluateShiftHealth(dn, g, d, overrideLeaves, targetMk) {
 
   const toolCoverage = { BBP: [], EL: [], Voya: [] };
   const missingTools = [];
-  if (g === 'Recipe' && exp.length > 0 && hasAnyRecipeToolsConfigured()) {
-    for (const nm of present) {
-      for (const t of recipeToolsOf(nm)) toolCoverage[t].push(nm);
-    }
-    for (const t of RECIPE_TOOLS) {
-      if (toolCoverage[t].length === 0) missingTools.push(t);
+  if (g === 'Recipe') {
+    for (const nm of present) for (const t of recipeToolsOf(nm)) toolCoverage[t].push(nm);
+    if (exp.length > 0 && hasAnyRecipeToolsConfigured()) {
+      for (const t of RECIPE_TOOLS) if (!toolCoverage[t].length) missingTools.push(t);
     }
   }
   const allWarnings = floorWarnings.slice();
@@ -5142,15 +5266,38 @@ function renderLeaveHealthPreview(v) {
 }
 
 /* ---------- 歷史班表鎖帳防竄改 ---------- */
+function taipeiHhmm() {
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    const hh = parts.find(p => p.type === 'hour').value || '00';
+    const mm = parts.find(p => p.type === 'minute').value || '00';
+    return (hh === '24' ? '00' : hh) + ':' + mm;
+  } catch (e) { const n = new Date(); return pad2(n.getHours()) + ':' + pad2(n.getMinutes()); }
+}
 function isPastDate(mk, d) {
   return (mk + '-' + pad2(d)) < taipeiTodayIso();
 }
-function isDateLocked(mk, d) {
+function isDateLocked(mk, d, dn) {
   const iso = mk + '-' + pad2(d);
-  return iso < taipeiTodayIso() && !unlockedHistDates.has(iso);
+  const today = taipeiTodayIso();
+  if (iso >= today || unlockedHistDates.has(iso)) return false;
+  if (dn === 'night' && taipeiHhmm() < '07:20') {
+    const ydt = new Date(today + 'T00:00:00Z');
+    ydt.setUTCDate(ydt.getUTCDate() - 1);
+    if (iso === ydt.toISOString().slice(0, 10)) return false;
+  }
+  return true;
 }
-function requireDateEditable(mk, d) {
-  if (!isDateLocked(mk, d)) return true;
+function firstLockedDataDay(mObj, mk) {
+  const n = daysInMonth(mk);
+  for (const dn of DNS) for (const g of GROUPS) for (let d = 1; d <= n; d++) {
+    const c = mObj.shifts[dn.key][g];
+    if (((c.leaves[d] && c.leaves[d].length) || (c.overtime[d] && c.overtime[d].length)) && isDateLocked(mk, d, dn.key)) return { d, dn: dn.key };
+  }
+  return null;
+}
+function requireDateEditable(mk, d, dn) {
+  if (!isDateLocked(mk, d, dn)) return true;
   const iso = mk + '-' + pad2(d);
   if (canLeadActions()) {
     const msg = '🔒 歷史班表已鎖帳（' + iso + '）：請按上方「🔓 解鎖歷史班表」並填寫原因後再行修訂。';
@@ -5239,6 +5386,11 @@ function renderPhase2RosterPanel() {
           hasUserPin(nm) ? el('button', { type: 'button', text: '🔄 重設 PIN', onclick: () => resetUserPin(nm) }) : null,
           el('button', { type: 'button', class: 'danger', text: '×', title: '移除管理員 ' + nm, onclick: () => {
             if (!requireOperator()) return;
+            if (!canAdminActions()) { toast('⛔ 僅「管理員」可修改管理員名單'); return; }
+            if (isRoleSystemActive() && adminCount() <= 1 && p2Meta.roles[normKey(nm)] !== '管理員') {
+              toast('⛔ 系統至少須保留 1 位「管理員」，無法移除最後一位管理員');
+              return;
+            }
             p2Meta.managers = p2Meta.managers.filter(x => !sameName(x, nm));
             saveP2Meta(); syncP2ManagersAudit(); renderPhase2RosterPanel(); renderOperator();
           } })
@@ -5257,6 +5409,7 @@ function renderPhase2RosterPanel() {
       const inpNn = el('input', { type: 'number', min: '0', max: '30', value: String(fl.nonNew), 'data-floor-g': g, 'data-floor-k': 'nonNew' });
       const onChg = () => {
         if (!requireOperator()) return;
+        if (!canAdminActions()) { toast('⛔ 僅「管理員」可修改戰力下限'); renderPhase2RosterPanel(); return; }
         p2Meta.floors[g] = { senior: Math.max(0, Number(inpSr.value) || 0), nonNew: Math.max(0, Number(inpNn.value) || 0) };
         saveP2Meta(); syncP2FloorsAudit();
       };
@@ -5293,7 +5446,13 @@ function renderPhase2RosterPanel() {
       }
       roleSel.addEventListener('change', () => {
         if (!requireOperator()) return;
+        if (!canAdminActions()) { toast('⛔ 僅「管理員」可調整角色權限'); roleSel.value = curRole; return; }
         const v = roleSel.value;
+        if (curRole === '管理員' && v !== '管理員' && isRoleSystemActive() && adminCount() <= 1) {
+          toast('⛔ 系統至少須保留 1 位「管理員」，無法降級最後一位管理員');
+          roleSel.value = '管理員';
+          return;
+        }
         if (v === '一般組員') delete p2Meta.roles[k]; else p2Meta.roles[k] = v;
         saveP2Meta(); syncP2PersonAudit(m.name); renderPhase2RosterPanel(); renderOperator();
       });
@@ -5306,6 +5465,7 @@ function renderPhase2RosterPanel() {
       }
       skillSel.addEventListener('change', () => {
         if (!requireOperator()) return;
+        if (!canAdminActions()) { toast('⛔ 僅「管理員」可調整戰力等級'); skillSel.value = curSkill; return; }
         const v = skillSel.value;
         if (v === '普通') delete p2Meta.skills[k]; else p2Meta.skills[k] = v;
         saveP2Meta(); syncP2PersonAudit(m.name); renderPhase2RosterPanel();
@@ -5468,17 +5628,17 @@ function renderFairnessLedger() {
   cards.textContent = '';
   for (const r of rows) {
     const skCls = r.skill === '資深' ? 'sk-sr' : (r.skill === '新人' ? 'sk-new' : 'sk-mid');
-    cards.appendChild(el('div', { class: 'h-card' }, [
-      el('div', { class: 'h-card-top' }, [
-        el('strong', { text: r.name + '（' + r.group + ' ' + r.shifts + '）' }),
+    cards.appendChild(el('div', { class: 'hcard' }, [
+      el('div', { class: 'top' }, [
+        el('span', { class: 'nm', text: r.name + '（' + r.group + ' ' + r.shifts + '）' }),
         el('span', { class: 'sk-badge ' + skCls, text: r.skill })
       ]),
-      el('div', { class: 'h-card-grid' }, [
-        el('span', { text: '週末出勤：' + r.weekend + ' 天' }),
-        el('span', { text: '國定假日：' + r.holiday + ' 天' }),
-        el('span', { text: '救火代班：' + r.rescue + ' 次' }),
-        el('span', { text: '加班：' + r.otH + 'h (' + r.otDays + '次)' }),
-        el('span', { text: '懲罰記點：上月 ' + r.prevPen + ' / 本月 ' + r.currPen })
+      el('div', { class: 'grid' }, [
+        el('div', null, [el('b', { text: '週末出勤' }), r.weekend + ' 天']),
+        el('div', null, [el('b', { text: '國定假日' }), r.holiday + ' 天']),
+        el('div', null, [el('b', { text: '救火代班' }), r.rescue + ' 次']),
+        el('div', null, [el('b', { text: '加班時數' }), r.otH + 'h (' + r.otDays + '次)']),
+        el('div', null, [el('b', { text: '懲罰記點' }), '上月 ' + r.prevPen + ' / 本月 ' + r.currPen])
       ])
     ]));
   }
@@ -5487,12 +5647,7 @@ function renderFairnessLedger() {
 /* ---------- 管理員／組長「📋 當班人員一覽表」 ---------- */
 function getMonthObjForIso(iso) {
   const mk = iso.slice(0, 7);
-  if (mk === monthKey) return data;
-  try {
-    const raw = JSON.parse(localStorage.getItem(DATA_PREFIX + mk) || 'null');
-    if (raw && raw.shifts) return raw;
-  } catch (e) {}
-  return emptyMonth();
+  return mk === monthKey ? data : readLocalMonth(mk);
 }
 function openOnDutyBoard(iso) {
   if (!requireOperator()) return;
@@ -5533,30 +5688,12 @@ function buildOnDutyShiftData(iso, dn) {
       else if (info.kind === 'cross') covers.push({ name: info.person, leave: p.leave, cross: info.fromGroup });
       else covers.push({ name: p.sub, leave: p.leave, cross: '' });
     }
-    const present = [];
-    const addP = nm => { if (nm && !present.some(x => sameName(x, nm))) present.push(nm); };
-    regularOn.forEach(addP);
-    covers.forEach(c => addP(c.name));
-    ots.forEach(addP);
-
-    let sr = 0, mid = 0, nw = 0;
-    present.forEach(nm => { const sk = skillOf(nm); if (sk === '資深') sr++; else if (sk === '新人') nw++; else mid++; });
-    const fl = (p2Meta.floors && p2Meta.floors[g]) || { senior: 0, nonNew: 0 };
+    const h = evaluateShiftHealth(dn, g, d, leaves, mk);
     const warns = [];
-    if (exp.length > 0 && present.length < GROUP_INFO[g].min) warns.push('人數低於基準 (' + present.length + '/' + GROUP_INFO[g].min + ')');
-    if (exp.length > 0 && fl.senior > 0 && sr < fl.senior) warns.push('資深不足 (' + sr + '/' + fl.senior + ')');
-    if (exp.length > 0 && fl.nonNew > 0 && (sr + mid) < fl.nonNew) warns.push('非新人不足 (' + (sr + mid) + '/' + fl.nonNew + ')');
-    const tools = { BBP: [], EL: [], Voya: [] };
-    const missingTools = [];
-    if (g === 'Recipe') {
-      for (const nm of present) for (const t of recipeToolsOf(nm)) tools[t].push(nm);
-      if (exp.length > 0 && hasAnyRecipeToolsConfigured()) {
-        for (const t of RECIPE_TOOLS) if (!tools[t].length) missingTools.push(t);
-        if (missingTools.length) warns.push('Recipe 機台缺口：缺 ' + missingTools.join('／'));
-      }
-    }
-    const grpNotes = dayNotes.filter(n => present.some(x => sameName(x, n.name)) || exp.some(x => sameName(x, n.name)));
-    groupsOut.push({ g, code, exp, regularOn, covers, ots, leaves, gaps, approvedShort, present, sr, mid, nw, warns, tools, missingTools, grpNotes });
+    if (exp.length > 0 && h.present.length < GROUP_INFO[g].min) warns.push('人數低於基準 (' + h.present.length + '/' + GROUP_INFO[g].min + ')');
+    for (const w of h.allWarnings) warns.push(w.replace(/^⚠️\s*/, ''));
+    const grpNotes = dayNotes.filter(n => h.present.some(x => sameName(x, n.name)) || exp.some(x => sameName(x, n.name)));
+    groupsOut.push({ g, code, exp, regularOn, covers, ots, leaves, gaps, approvedShort, present: h.present, sr: h.seniorCount, mid: h.midCount, nw: h.newCount, warns, tools: h.toolCoverage, missingTools: h.missingTools, grpNotes });
   }
   return { dn, code, groups: groupsOut };
 }
@@ -5711,10 +5848,12 @@ function initPhase2Ui() {
   $('loginInput').addEventListener('input', updateLoginPinUi);
   $('loginPinInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doLogin(); } });
   $('btnMyPin').addEventListener('click', openMyPinDialog);
+  if ($('btnLogout')) $('btnLogout').addEventListener('click', logoutOperator);
   $('myPinSave').addEventListener('click', saveMyPinDialog);
   $('myPinCancel').addEventListener('click', () => { const d = $('myPinDlg'); if (d.open && d.close) d.close(); else d.removeAttribute('open'); });
   $('btnP2AddMgr').addEventListener('click', () => {
     if (!requireOperator()) return;
+    if (!canAdminActions()) { toast('⛔ 僅「管理員」可新增管理員'); return; }
     const nm = cleanName($('p2MgrInput').value);
     if (!nm) return;
     if (!p2Meta.managers.some(x => sameName(x, nm))) {
@@ -5753,7 +5892,7 @@ function initPhase2Ui() {
   renderOperator();
 }
 
-window.__shift = { p2Meta, isRoleSystemActive, rawRoleOf, effectiveRole, canAdminActions, canLeadActions, canEditPerson, skillOf, recipeToolsOf, evaluateShiftHealth, isDateLocked, fairnessRows, buildOnDutyHandoverText, hasUserPin, verifyUserPin, resetUserPin,  cloud, cloudFlush, cloudLoad, cloudPoll, abOf, dutyShift, checkRule, csvEscape, getData: () => data, getCfg: () => cfg, expectedList, actualCount, overtimeStats, personStats, complianceErrors, undo, redo, parseLeaveSub, compliantCoverCandidates, getOtPools: () => otPools, getLeadNotes: () => leadNotes, activePenaltiesFor, setTodayOverride: (iso) => { testTodayOverride = iso || ''; }, taipeiTodayIso, daysUntilShift };
+
 </script>
 </body>
 </html>
