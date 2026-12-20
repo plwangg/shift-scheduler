@@ -126,6 +126,38 @@ footer{margin:16px 18px;color:var(--muted);font-size:12px}
   .sticky{min-width:86px;max-width:96px;font-size:12px;padding:4px 5px}
   thead th,td.cell{min-width:70px}
 }
+
+/* ===== v4 additions ===== */
+.chip.hit{outline:3px solid #f59e0b;background:#fef3c7 !important;border-color:#f59e0b}
+.chip.miss{opacity:.35}
+th.abn,td.abn{box-shadow:inset 0 -3px 0 #dc2626}
+.colhide{display:none !important}
+.tag-leave{font-size:9px;background:#dc2626;color:#fff;border-radius:3px;padding:0 3px;margin-left:2px;text-decoration:none;display:inline-block}
+.chip.gone .tag-leave{text-decoration:none}
+.lg{display:inline-block;border-radius:10px;padding:1px 8px;font-weight:bold;font-size:12px;white-space:nowrap}
+.lg.green{background:#dcfce7;color:#15803d}
+.lg.yellow{background:#fef3c7;color:#92400e}
+.lg.red{background:#fee2e2;color:#b91c1c}
+.rules-box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:13px}
+.rules-box b{color:#075985}
+#hoursTable td,#hoursTable th{white-space:nowrap}
+#hoursTable td.nm-col{text-align:left}
+.issue-list{margin:6px 0 0;padding-left:18px;font-size:12px}
+.issue-list li{margin:2px 0}
+.conflict-dot{color:#b91c1c;font-weight:bold}
+.toolbar-sep{border-left:1px solid var(--line);height:22px;margin:0 4px}
+#searchName{width:150px}
+dialog .blockmsg{white-space:pre-line}
+@media (pointer:coarse){ .chip.drag{cursor:pointer} .chip .grip{display:none} }
+.operator-box{margin-left:auto;align-self:center;font-size:13px;padding:4px 6px}
+.operator-box button{font-size:12px;padding:3px 8px}
+.tabs{flex-wrap:wrap}
+#auditBadge{font-size:11px;margin-left:3px}
+.audit-table{width:100%}
+.audit-table th,.audit-table td{padding:5px 8px;vertical-align:top;text-align:left}
+.audit-table thead th{position:static}
+.audit-table td.detail{white-space:normal;min-width:320px}
+.login-suggest{max-height:180px;overflow:auto}
 @media print{
   @page{size:landscape;margin:8mm}
   body{background:#fff;font-size:9px}
@@ -143,14 +175,119 @@ footer{margin:16px 18px;color:var(--muted);font-size:12px}
   #pageRoster{display:none !important}
   #pageSched{display:block !important}
 }
+
+/* ===================== Visual polish (SaaS dashboard) ===================== */
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --line:#e2e8f0; --text:#0f172a; --muted:#64748b;
+  --accent:#3b82f6; --accent2:#4f46e5; --danger:#dc2626; --ok:#15803d;
+  --wknd:#eff6ff; --holi:#fff1f2;
+  --shadow:0 4px 16px rgba(15,23,42,.06); --shadow-lg:0 10px 30px rgba(15,23,42,.12);
+}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+header{padding:0;background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);color:#fff;box-shadow:0 6px 20px rgba(15,23,42,.18)}
+header h1{padding:20px 22px 4px;margin:0;font-size:24px;letter-spacing:.5px;font-weight:800}
+header h1::before{content:"🗓️ ";}
+.tabs{margin-top:10px;padding:0 18px;border-bottom:0;gap:8px;align-items:flex-end}
+.tabs button{border:1px solid rgba(255,255,255,.18);border-bottom:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.08);color:#dbeafe;padding:10px 18px;transition:all .15s ease}
+.tabs button:hover{background:rgba(255,255,255,.18);color:#fff}
+.tabs button.on{background:var(--bg);color:#1e3a8a;border-color:var(--bg);box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+.operator-box{color:#e0e7ff;padding:6px 4px 10px}
+.operator-box b{color:#fff}
+.operator-box button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px}
+.operator-box button:hover{background:rgba(255,255,255,.25)}
+details.info{margin:14px 18px 4px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 14px}
+.panel,.group,.ot-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.panel{padding:12px 16px;margin:12px 18px}
+.group,.ot-panel{margin:14px 18px}
+.group{overflow:hidden}
+.group-head{background:linear-gradient(180deg,#fbfdff,#f6f8fc);border-bottom:1px solid var(--line);padding:12px 16px}
+.group-head h2{font-size:18px;letter-spacing:.3px}
+input,select,button,textarea{border:1px solid #cbd5e1;border-radius:10px;transition:all .15s ease}
+button{background:#fff}
+button:hover{background:#f1f5f9;border-color:#94a3b8}
+button.primary{background:linear-gradient(135deg,#3b82f6,#4f46e5);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(59,130,246,.28)}
+button.primary:hover{filter:brightness(1.06);background:linear-gradient(135deg,#3b82f6,#4f46e5)}
+button:disabled{opacity:.45}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+.seg{border-color:#cbd5e1;border-radius:999px;background:#f8fafc;padding:2px;gap:2px}
+.seg button{border:0 !important;border-radius:999px !important;padding:6px 14px}
+.seg button.on{background:var(--accent);box-shadow:0 2px 6px rgba(59,130,246,.35)}
+.seg.dn button.on{background:#0f766e}
+th,td{border-right:1px solid #edf0f5;border-bottom:1px solid #edf0f5;padding:4px}
+thead th{background:#f1f5f9;color:#334155}
+.sticky{box-shadow:6px 0 10px -6px rgba(15,23,42,.22);border-right:1px solid #e2e8f0}
+td.cell{min-width:84px}
+.chip{border-radius:999px;padding:2px 7px;margin:3px 0;font-size:12px;line-height:17px;transition:all .15s ease;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.cat-expected .chip{background:#eff4ff;border-color:#c7d7fe;color:#1e3a8a}
+.chip.drag{cursor:grab}
+.chip.drag:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(30,58,138,.18);background:#e0e9ff}
+.chip.drag:active{cursor:grabbing}
+.chip .grip{color:#94a3b8}
+.chip.gone{background:#f8fafc;border-color:#e2e8f0;color:#94a3b8}
+.tag-leave{border-radius:999px;background:#f43f5e}
+.cat-leave .chip{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+.cat-cover .chip{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+.cat-overtime .chip{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}
+.chip button{color:#94a3b8;border:0;border-radius:50%;width:16px;height:16px;padding:0;background:transparent}
+.chip button:hover{color:#fff;background:#ef4444}
+td.dropzone{transition:all .15s ease}
+td.dropzone.over{outline:2px dashed #3b82f6;outline-offset:-3px;background:#dbeafe !important;box-shadow:inset 0 0 0 4px rgba(59,130,246,.15), 0 0 14px rgba(59,130,246,.35);animation:pulseGlow 1s ease-in-out infinite}
+td.dropzone.bad{outline:2px dashed #94a3b8;outline-offset:-3px}
+@keyframes pulseGlow{0%,100%{box-shadow:inset 0 0 0 3px rgba(59,130,246,.12),0 0 8px rgba(59,130,246,.25)}50%{box-shadow:inset 0 0 0 5px rgba(59,130,246,.22),0 0 18px rgba(59,130,246,.45)}}
+.otcount{display:inline-block;font-size:10px;padding:0 6px;border-radius:999px;background:#f1f5f9;margin-top:3px}
+.otcount.full{background:#fee2e2;color:#b91c1c}
+.addbtn{border-radius:999px;border:1px dashed #a5b4fc;color:#4f46e5;background:#f8faff;padding:0 8px}
+.addbtn:hover{background:#eef2ff}
+tr.actual td,tr.actual th{background:#f8fafc}
+tr.actual td.low{background:#fee2e2;color:#b91c1c}
+.badge{border-radius:999px;padding:0 6px}
+.roster-box{border-radius:12px;background:#fbfdff;border-color:var(--line);box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.roster-box li{border-radius:999px;background:#eef2ff;color:#1e3a8a;padding:3px 10px}
+.suggest button{border-radius:999px}
+.suggest button.on{background:var(--accent);color:#fff}
+dialog{border:0;border-radius:16px;padding:20px 22px;box-shadow:var(--shadow-lg);animation:dlgIn .18s ease-out}
+dialog::backdrop{background:rgba(15,23,42,.38);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+dialog h3{font-size:17px}
+.req{background:transparent}
+#lvMsg:not(:empty),#otMsg:not(:empty),#loginMsg:not(:empty){display:block;background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #ef4444;border-radius:10px;padding:6px 10px;margin-top:8px;color:#b91c1c}
+.kv{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.rules-box{border-radius:12px}
+.lg,.ok,.warn{border-radius:999px}
+#toast{border-radius:999px;padding:10px 18px;box-shadow:var(--shadow-lg)}
+.empty{border-radius:16px;box-shadow:var(--shadow)}
+.ot-panel th,.ot-panel td,.audit-table th,.audit-table td{padding:7px 10px}
+.ot-panel thead th,.audit-table thead th{background:#f8fafc}
+@media print{
+  header{background:#fff !important;color:#000 !important;box-shadow:none}
+  details.info{margin:0;box-shadow:none}
+  .group,.ot-panel{box-shadow:none}
+  #pageAudit{display:none !important}
+}
+/* fixes */
+details.info{color:var(--text)}
+details.info summary{color:#1e3a8a}
+td.cell{min-width:96px}
+.chip{border-radius:10px;align-items:flex-start}
+.chip .nm{line-height:16px}
+.chip button{margin-top:1px}
+.compliance-banner{display:flex;align-items:flex-start;gap:10px;border-left:5px solid #3b82f6;background:#eff6ff}
+.compliance-banner.warn{border-left-color:#f59e0b;background:#fffbeb}
+.compliance-banner.bad{border-left-color:#dc2626;background:#fef2f2}
+.compliance-banner #complianceBannerText{flex:1;white-space:pre-line;font-size:13px}
+.compliance-banner button{border:0;background:transparent;font-size:18px;line-height:1;color:#64748b}
+a.dl-btn{display:inline-block;padding:6px 14px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#4f46e5);color:#fff;text-decoration:none;font-weight:bold}
 </style>
 </head>
 <body>
 <header>
   <h1>技術員四班二輪排班系統</h1>
   <nav class="tabs noprint" id="tabs">
-    <button type="button" data-page="sched">📅 排班系統</button>
-    <button type="button" data-page="roster">👥 名單與上限設定</button>
+    <button type="button" data-page="sched">📅 排班頁</button>
+    <button type="button" data-page="roster">👥 人員設定頁</button>
+    <button type="button" data-page="hours">⏱️ 每人工時計算頁</button>
+    <button type="button" data-page="audit">📋 異動紀錄頁<span id="auditBadge"></span></button>
+    <span class="operator-box">👤 目前使用者：<b id="operatorName">（尚未登入）</b> <button type="button" id="btnSwitchUser">登入／切換使用者</button></span>
   </nav>
   <details class="info">
     <summary>排班說明（班別時間／人力／加班規則／日夜輪替／操作方式）</summary>
@@ -158,14 +295,14 @@ footer{margin:16px 18px;color:var(--muted);font-size:12px}
     <p><strong>人力：</strong>Recipe 3人/班 (共12) ｜ Inform 6人/班 (共24) ｜ Review 約20–23人/班 (總99，機/人比2.2–2.5)</p>
     <p><strong>加班規則：</strong>≤5天可全平日；6天至少1天週末；7天至少2天週末。上限遵守勞基法。</p>
     <p><strong>日夜輪替：</strong>每4個月一次（2026年11月剛輪過）</p>
-    <p><strong>操作方式：</strong>先到「👥 名單與上限設定」建立各組 DA／DB／NA／NB 名單與加班上限，按「儲存並套入排班系統」後，「當班應出席」會依 A/B 輪班自動帶入名單。請假：把當班人員的名字拖曳到同一天的「請假人員」格（手機可直接點名字），並選擇一位對班代班人員才能儲存；取消請假會同時移除對應的代班。加班：點「加班人員」格的 ＋ 新增，每日人數受上限限制。</p>
+    <p><strong>操作方式：</strong>先到「👥 人員設定」建立各組 DA／DB／NA／NB 名單與加班上限，按「儲存並套入排班頁」後，「當班應出席」會依 A/B 輪班自動帶入名單。請假：把當班人員的名字拖曳到同一天的「請假人員」格（手機可直接點名字），並選擇一位對班代班人員才能儲存；取消請假會同時移除對應的代班。加班：點「加班人員」格的 ＋ 新增，每日人數受上限限制。</p>
   </details>
 </header>
-<!-- ===================== Page 1: 名單與上限設定 ===================== -->
+<!-- ===================== Page 1: 人員設定 ===================== -->
 <section id="pageRoster" hidden>
   <div class="panel">
     <div class="row">
-      <strong>👥 名單與上限設定</strong>
+      <strong>👥 人員設定</strong>
       <span class="hint">設定各組各班固定名單；儲存後會依日期的 A/B 輪班自動套入「當班應出席」（日班 A→DA、日班 B→DB、夜班 A→NA、夜班 B→NB）。</span>
     </div>
     <div class="row">
@@ -185,8 +322,20 @@ footer{margin:16px 18px;color:var(--muted);font-size:12px}
     </div>
     <p class="hint">每日加班人數上限以「每組、每日、日班或夜班各自」計算。每人每月加班天數上限用於下方加班統計面板的警示。</p>
   </div>
+  <div class="panel">
+    <strong>輪班基準設定</strong>
+    <div class="limits" style="margin-top:8px">
+      <label>A/B 輪班基準日（該日為 A 班第 1 天，之後每 2 天 A、2 天 B） <input type="date" id="anchorDate"></label>
+      <label><input type="checkbox" id="dnSwap"> 日夜班已輪替（日班改用 NA／NB 名單、夜班改用 DA／DB 名單）</label>
+    </div>
+    <div class="rules-box">
+      <b>工時計算設定（固定）</b>：當班工時 ＝ 10 小時／班（排定當班日即使請假仍計 10h）｜代班工時 ＝ 10 小時／次｜加班工時 ＝ 12 小時／次<br>
+      <b>勞基法／廠內硬性規定</b>：月加班上限 46h（經同意可至 54h）｜單日工時上限 12h（同一天只能一班）｜輪班間隔至少 11h｜<b>不能連續上班 7 天</b>｜<b>往前滾動 30 天「非當班出勤」（代班＋加班）不得超過 110 小時</b><br>
+      廠內加班規則：≤5天可全平日；6天至少1天週末；7天至少2天週末。
+    </div>
+  </div>
   <div class="panel" style="text-align:center">
-    <button type="button" class="primary big" id="btnSaveApply">儲存並套入排班系統</button>
+    <button type="button" class="primary big" id="btnSaveApply">儲存並套入排班頁</button>
   </div>
 </section>
 <!-- ===================== Page 2: 排班系統 ===================== -->
@@ -209,15 +358,37 @@ footer{margin:16px 18px;color:var(--muted);font-size:12px}
     </div>
   </div>
   <div class="row">
-    <button type="button" class="primary" id="btnCsv">匯出 CSV</button>
+    <button type="button" class="primary" id="btnSaveNow">💾 儲存班表</button>
+    <button type="button" class="primary" id="btnPng">🖼️ 匯出整月班表圖檔 (PNG)</button>
+    <button type="button" id="btnCsv">匯出 CSV</button>
     <button type="button" id="btnCopy">一鍵複製彙整文字</button>
     <button type="button" id="btnJson">匯出 JSON</button>
     <button type="button" id="btnImport">合併匯入 JSON</button>
     <input type="file" id="fileImport" accept=".json,application/json" multiple hidden>
     <button type="button" id="btnPrint">列印</button>
     <button type="button" id="btnClear" title="清除本月日班與夜班所有請假／代班／加班">清除本月資料</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" id="btnUndo" disabled title="復原上一步（Ctrl+Z）">↶ 復原</button>
+    <button type="button" id="btnRedo" disabled title="重做（Ctrl+Y）">↷ 重做</button>
     <span class="hint" id="saveState"></span>
   </div>
+</div>
+
+<div class="panel noprint" id="findBar">
+  <div class="row">
+    <label for="searchName">🔍 搜尋姓名高亮：</label>
+    <input type="text" id="searchName" placeholder="輸入姓名或代號" maxlength="30">
+    <button type="button" id="btnSearchNext">下一個</button>
+    <span class="hint" id="searchInfo"></span>
+    <span class="toolbar-sep"></span>
+    <label><input type="checkbox" id="onlyAbnormal"> 僅顯示異常／缺口日</label>
+    <span id="abnormalList" class="suggest" style="margin:0"></span>
+  </div>
+</div>
+
+<div class="panel noprint compliance-banner" id="complianceBanner" hidden>
+  <div id="complianceBannerText"></div>
+  <button type="button" id="bannerClose" aria-label="關閉提示">×</button>
 </div>
 
 <div class="legend noprint">
@@ -230,8 +401,8 @@ footer{margin:16px 18px;color:var(--muted);font-size:12px}
 
 <div class="empty" id="emptyGuide" hidden>
   <h2>尚未設定人員名單</h2>
-  <p>「當班應出席」需要先在「👥 名單與上限設定」頁建立各組 DA／DB／NA／NB 名單。</p>
-  <button type="button" class="primary" id="btnGoRoster">前往名單與上限設定</button>
+  <p>「當班應出席」需要先在「👥 人員設定」頁建立各組 DA／DB／NA／NB 名單。</p>
+  <button type="button" class="primary" id="btnGoRoster">前往人員設定</button>
   <button type="button" id="btnSample2">載入範例測試名單</button>
 </div>
 
@@ -243,8 +414,74 @@ footer{margin:16px 18px;color:var(--muted);font-size:12px}
 </section>
 </section>
 
+<!-- ===================== Page: 每人工時計算 ===================== -->
+<section id="pageHours" hidden>
+<section class="ot-panel" id="hoursPanel">
+  <h2>工時統計與勞基法／加班規則檢核面板 <span class="hint" id="hoursScope"></span></h2>
+  <div class="row noprint" style="margin-bottom:6px">
+    <label for="hoursGroup">組別</label>
+    <select id="hoursGroup"><option value="all">全部組別</option><option>Recipe</option><option>Inform</option><option>Review</option></select>
+    <label for="hoursShift">班別</label>
+    <select id="hoursShift"><option value="all">全部班別</option><option>DA</option><option>DB</option><option>NA</option><option>NB</option><option value="none">非名單</option></select>
+    <label for="hoursSearch">姓名</label>
+    <input type="text" id="hoursSearch" placeholder="篩選姓名" maxlength="30" style="width:140px">
+    <label><input type="checkbox" id="hoursWarnOnly"> 僅看警示人員</label>
+  </div>
+  <div style="overflow:auto"><table id="hoursTable"></table></div>
+  <p class="hint">連續上班天數以「實際出勤」計算（當班未請假＋代班＋加班，請假日視為休息並中斷連續），並跨月讀取前後月份已儲存的資料；名單排定的當班日即使請假，仍計入當班工時 10h。</p>
+  <div class="row noprint" style="margin-top:8px">
+    <button type="button" class="primary" id="btnHoursCsv">匯出工時 CSV</button>
+    <button type="button" id="btnHoursCopy">一鍵複製工時彙整</button>
+  </div>
+</section>
+
+</section>
+
+<!-- ===================== Page 3: 異動紀錄 ===================== -->
+<section id="pageAudit" hidden>
+  <div class="panel">
+    <div class="row">
+      <strong>📋 異動紀錄</strong>
+      <span class="hint" id="auditCount"></span>
+    </div>
+    <div class="row noprint">
+      <label for="auditSearch">搜尋</label>
+      <input type="text" id="auditSearch" placeholder="操作者／關鍵字" maxlength="40" style="width:180px">
+      <label for="auditAction">動作類型</label>
+      <select id="auditAction"><option value="">全部</option></select>
+      <button type="button" class="primary" id="btnAuditCsv">匯出異動紀錄 CSV</button>
+    </div>
+  </div>
+  <div class="panel" style="overflow:auto">
+    <table id="auditTable" class="audit-table"></table>
+  </div>
+</section>
+
+<dialog id="loginDlg">
+  <h3>使用者登入</h3>
+  <p class="hint">請輸入您的姓名。之後您的每一筆改動都會記錄「誰、改了什麼、什麼時間」。</p>
+  <input type="text" id="loginInput" placeholder="請輸入您的姓名" maxlength="30" style="width:100%">
+  <div class="hint" style="margin-top:6px">或直接點選名單中的名字：</div>
+  <div class="suggest login-suggest" id="loginSuggest"></div>
+  <div class="req" id="loginMsg"></div>
+  <div class="dlg-actions">
+    <button type="button" id="loginCancel">稍後再說（僅檢視）</button>
+    <button type="button" class="primary" id="loginOk">登入</button>
+  </div>
+</dialog>
+
 <footer class="noprint">資料僅儲存在您目前使用的瀏覽器（localStorage）。技術員各自填寫後，可用「匯出 JSON」或「匯出 CSV」交給主管；主管可用「合併匯入 JSON」彙整多人資料。</footer>
 <div id="toast"></div>
+
+<dialog id="pngDlg" style="max-width:96vw">
+  <h3>整月班表圖檔預覽</h3>
+  <p class="hint">手機可長按圖片儲存；或按「下載 PNG」。</p>
+  <div style="max-height:66vh;overflow:auto;border:1px solid var(--line);border-radius:10px"><img id="pngPreview" alt="整月班表圖檔預覽" style="display:block;max-width:100%"></div>
+  <div class="dlg-actions">
+    <button type="button" id="pngClose">關閉</button>
+    <a id="pngDownload" class="dl-btn" download>下載 PNG</a>
+  </div>
+</dialog>
 
 <dialog id="leaveDlg">
   <h3>請假申請（需指定對班代班人員）</h3>
@@ -257,10 +494,10 @@ footer{margin:16px 18px;color:var(--muted);font-size:12px}
   <div><strong>對班代班人員（<span id="lvOpp"></span>）</strong> <span class="req">＊必填</span></div>
   <div class="suggest" id="lvSuggest"></div>
   <input type="text" id="subInput" placeholder="或直接輸入代班人員姓名" maxlength="30">
-  <div class="req" id="lvMsg"></div>
+  <div class="req blockmsg" id="lvMsg"></div>
   <div class="dlg-actions">
     <button type="button" id="lvCancel">取消</button>
-    <button type="button" class="primary" id="lvSave" disabled>儲存請假</button>
+    <button type="button" class="primary" id="lvSave" disabled>確認儲存請假</button>
   </div>
 </dialog>
 
@@ -269,7 +506,7 @@ footer{margin:16px 18px;color:var(--muted);font-size:12px}
   <div class="hint" id="otSub"></div>
   <div class="suggest" id="otSuggest"></div>
   <input type="text" id="otDlgInput" placeholder="輸入姓名後按 Enter 新增" maxlength="30">
-  <div class="req" id="otMsg"></div>
+  <div class="req blockmsg" id="otMsg"></div>
   <div class="dlg-actions"><button type="button" class="primary" id="otDone">完成</button></div>
 </dialog>
 <script>
@@ -324,6 +561,7 @@ const GROUP_INFO = {
   Inform: { ref: '人力參考：6 人/班，共 24 人', min: 6, sample: 6 },
   Review: { ref: '人力參考：約 20–23 人/班，總 99 人，機/人比 2.2–2.5', min: 20, sample: 21 }
 };
+const GROUP_BASELINE = { Recipe: 3, Inform: 6, Review: 21 };
 const DNS = [
   { key: 'day', label: '日班', time: '07:20–19:20' },
   { key: 'night', label: '夜班', time: '19:20–07:20' }
@@ -373,14 +611,23 @@ function isWeekend(key, d) { const w = weekday(key, d); return w === 0 || w === 
 // A/B 輪替：2 天 A、2 天 B；以 UTC 計算，負數天差也安全
 function abOf(key, d) {
   const p = parseMonth(key);
-  const diffDays = Math.round((Date.UTC(p.y, p.mo - 1, d) - BASE_UTC) / DAY_MS);
+  const diffDays = Math.round((Date.UTC(p.y, p.mo - 1, d) - anchorUtc()) / DAY_MS);
   const cycle = ((Math.floor(diffDays / 2) % 2) + 2) % 2;
   return cycle === 0 ? 'A' : 'B';
 }
-function dutyShift(dn, key, d) { return (dn === 'day' ? 'D' : 'N') + abOf(key, d); }
+function anchorUtc() {
+  const a = (typeof cfg !== 'undefined' && cfg && cfg.anchor) || '2026-12-16';
+  const [y, m, dd] = a.split('-').map(Number);
+  return Date.UTC(y, m - 1, dd);
+}
+function dutyShift(dn, key, d) {
+  let isDay = dn === 'day';
+  if (typeof cfg !== 'undefined' && cfg && cfg.dnSwap) isDay = !isDay;
+  return (isDay ? 'D' : 'N') + abOf(key, d);
+}
 function holidayOf(key, d) { return holidays[key + '-' + pad2(d)] || ''; }
 function shortHoliday(name) { return name.replace('紀念日', '').replace('連假', '').replace('補假', '補'); }
-function cleanName(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, 30); }
+function cleanName(s) { return String(s == null ? '' : s).replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\s+/g, ' ').trim().slice(0, 30); }
 function splitNames(s) { return String(s || '').split(/[,，、;；\n\r\t]+/).map(cleanName).filter(Boolean); }
 function sameName(a, b) { return String(a).toLocaleLowerCase() === String(b).toLocaleLowerCase(); }
 
@@ -392,7 +639,7 @@ function toast(msg) {
 
 /* ===================== 名單與上限 ===================== */
 function emptyConfig() {
-  const c = { version: 3, roster: {}, otCap: { Recipe: 2, Inform: 4, Review: 8 }, personMonthCap: 7 };
+  const c = { version: 3, roster: {}, otCap: { Recipe: 2, Inform: 4, Review: 8 }, personMonthCap: 7, anchor: '2026-12-16', dnSwap: false };
   for (const g of GROUPS) { c.roster[g] = {}; for (const s of SHIFTS) c.roster[g][s] = []; }
   return c;
 }
@@ -410,6 +657,12 @@ function sanitizeConfig(raw) {
   }
   const pm = Number(raw.personMonthCap);
   if (Number.isFinite(pm) && pm >= 0) c.personMonthCap = Math.min(31, Math.round(pm));
+  if (typeof raw.anchor === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.anchor)) {
+    const [ay, am, ad] = raw.anchor.split('-').map(Number);
+    const t = new Date(Date.UTC(ay, am - 1, ad));
+    if (t.getUTCFullYear() === ay && t.getUTCMonth() === am - 1 && t.getUTCDate() === ad) c.anchor = raw.anchor;
+  }
+  c.dnSwap = raw.dnSwap === true;
   return c;
 }
 function loadConfig() {
@@ -430,7 +683,7 @@ function groupMembers(g) {
 function sampleConfig() {
   const c = emptyConfig();
   for (const g of GROUPS) for (const s of SHIFTS) {
-    for (let i = 1; i <= GROUP_INFO[g].sample; i++) c.roster[g][s].push(g + '-' + s + '-' + String(i).padStart(2, '0'));
+    for (let i = 1; i <= GROUP_INFO[g].sample; i++) c.roster[g][s].push(({ Recipe: 'R', Inform: 'I', Review: 'V' })[g] + '-' + s + i);
   }
   c.otCap = { ...cfg.otCap }; c.personMonthCap = cfg.personMonthCap;
   return c;
@@ -497,10 +750,14 @@ function expectedList(dn, g, d) {
   return list;
 }
 function presentCount(dn, g, d) { return expectedList(dn, g, d).filter(x => !x.onLeave).length; }
-function actualCount(dn, g, d) { return presentCount(dn, g, d) + leavesOf(dn, g, d).length + overtimeOf(dn, g, d).length; }
+function actualCount(dn, g, d) {
+  if (!rosterHasAny()) return GROUP_BASELINE[g] - leavesOf(dn, g, d).length + leavesOf(dn, g, d).length + overtimeOf(dn, g, d).length;
+  return presentCount(dn, g, d) + leavesOf(dn, g, d).length + overtimeOf(dn, g, d).length;
+}
 
 /* ===================== 請假／代班（成對） ===================== */
 function openLeaveDialog(dn, g, d, name) {
+  if (!requireOperator()) return;
   const code = dutyShift(dn, monthKey, d);
   const leaves = leavesOf(dn, g, d);
   if (leaves.some(p => sameName(p.leave, name))) { toast(name + ' 當天已請假'); return; }
@@ -540,11 +797,16 @@ function validateSub() {
   if (rosterOf(g, code).some(nm => sameName(nm, sub)) && !leavesOf(dn, g, d).some(p => sameName(p.leave, sub))) return { ok: false, msg: sub + ' 當天本身就是當班人員，請選擇對班（' + leaveCtx.opp + '）人員' };
   if (leavesOf(dn, g, d).some(p => sameName(p.sub, sub))) return { ok: false, msg: sub + ' 當天已代班其他人' };
   if (leavesOf(dn, g, d).some(p => sameName(p.leave, sub))) return { ok: false, msg: sub + ' 當天已請假' };
+  // 對班人員若本身在其他組別／時段也請假，不能代班
+  for (const dnx of DNS) for (const gx of GROUPS) if (leavesOf(dnx.key, gx, d).some(p => sameName(p.leave, sub))) return { ok: false, msg: sub + ' 當天已請假，不能代班' };
+  const errs = complianceErrors(sub, monthKey, d, dn, 'cover');
+  if (errs.length) return { ok: false, msg: errs.join('\n') };
   return { ok: true, msg: '', sub };
 }
 function updateLeaveSave() {
   const v = validateSub();
   $('lvSave').disabled = !v.ok;
+  if (!v.ok && v.sub === undefined && cleanName($('subInput').value) && leaveCtx) showBanner('⛔ 請假／代班被攔截：' + leaveCtx.name + '\n' + v.msg, 'bad');
   $('lvMsg').textContent = v.msg;
 }
 function saveLeave() {
@@ -552,9 +814,12 @@ function saveLeave() {
   if (!v.ok) { updateLeaveSave(); return; }
   const { dn, g, d, name } = leaveCtx;
   const arr = data.shifts[dn][g].leaves[d] || (data.shifts[dn][g].leaves[d] = []);
+  pushUndo();
   arr.push({ leave: name, sub: v.sub });
+  logAudit('請假＋代班', monthKey + '-' + pad2(d) + ' ' + dnLabel(dn) + ' ' + leaveCtx.code + ' ' + g + '：' + name + ' 請假，指定對班代班 ' + v.sub, { shift: dnLabel(dn), group: g, date: monthKey + '-' + pad2(d) });
   saveMonth(); closeLeaveDialog();
   toast(name + ' 請假已儲存，代班：' + v.sub);
+  remindPeople([name, v.sub], '✅ 已儲存請假＋代班：' + name + ' 請假，' + v.sub + ' 代班');
 }
 function closeLeaveDialog() {
   const dlg = $('leaveDlg');
@@ -562,19 +827,24 @@ function closeLeaveDialog() {
   leaveCtx = null; renderSched();
 }
 function cancelPair(dn, g, d, leaveName) {
+  if (!requireOperator()) return;
   const arr = data.shifts[dn][g].leaves[d];
   if (!arr) return;
   const i = arr.findIndex(p => sameName(p.leave, leaveName));
   if (i < 0) return;
   const p = arr[i];
+  pushUndo();
   arr.splice(i, 1);
   if (!arr.length) delete data.shifts[dn][g].leaves[d];
   saveMonth(); renderSched();
+  remindPeople([p.leave, p.sub], '↩️ 已取消 ' + p.leave + ' 的請假與 ' + p.sub + ' 的代班');
+  logAudit('取消請假＋代班', monthKey + '-' + pad2(d) + ' ' + dnLabel(dn) + ' ' + g + '：取消 ' + p.leave + ' 的請假與 ' + p.sub + ' 的代班，' + p.leave + ' 恢復為當班應出席', { shift: dnLabel(dn), group: g, date: monthKey + '-' + pad2(d) });
   toast('已取消 ' + p.leave + ' 的請假與 ' + p.sub + ' 的代班');
 }
 
 /* ===================== 加班 ===================== */
 function openOtDialog(dn, g, d) {
+  if (!requireOperator()) return;
   otCtx = { dn, g, d };
   renderOtDialog();
   const dlg = $('otDlg');
@@ -611,19 +881,28 @@ function addOvertime(raw) {
   if (!nm) return false;
   const { dn, g, d } = otCtx;
   const cur = overtimeOf(dn, g, d);
-  if (cur.length >= cfg.otCap[g]) { $('otMsg').textContent = '已達當日加班人數上限（' + cfg.otCap[g] + ' 人）'; toast('已達當日加班人數上限'); return false; }
+  if (cur.length >= cfg.otCap[g]) { $('otMsg').textContent = '已達當日加班人數上限（' + cfg.otCap[g] + ' 人）'; toast('已達當日加班人數上限'); showBanner('⛔ 已達當日加班人數上限（' + g + ' ' + cfg.otCap[g] + ' 人）', 'bad'); return false; }
   if (cur.some(x => sameName(x, nm))) { $('otMsg').textContent = nm + ' 已在當天加班名單中'; return false; }
   if (leavesOf(dn, g, d).some(p => sameName(p.leave, nm))) { $('otMsg').textContent = nm + ' 當天請假，不能同時加班'; return false; }
+  const errs = complianceErrors(nm, monthKey, d, dn, 'ot');
+  if (errs.length) { $('otMsg').textContent = errs.join('\n'); toast('加班被攔截：' + errs[0]); showBanner('⛔ 加班被攔截：' + nm + '\n' + errs.join('\n'), 'bad'); return false; }
+  pushUndo();
   (data.shifts[dn][g].overtime[d] || (data.shifts[dn][g].overtime[d] = [])).push(nm);
+  remindPeople([nm], '✅ 已新增加班：' + nm);
+  logAudit('新增加班', monthKey + '-' + pad2(d) + ' ' + dnLabel(dn) + ' ' + g + '：新增加班人員 ' + nm + '（當日加班 ' + overtimeOf(dn, g, d).length + '/' + cfg.otCap[g] + '）', { shift: dnLabel(dn), group: g, date: monthKey + '-' + pad2(d) });
   saveMonth(); renderOtDialog();
   return true;
 }
 function removeOvertime(dn, g, d, nm) {
+  if (!requireOperator()) return;
   const arr = data.shifts[dn][g].overtime[d];
   if (!arr) return;
+  pushUndo();
   const i = arr.findIndex(x => sameName(x, nm));
   if (i >= 0) arr.splice(i, 1);
   if (!arr.length) delete data.shifts[dn][g].overtime[d];
+  remindPeople([nm], '↩️ 已移除加班：' + nm);
+  logAudit('移除加班', monthKey + '-' + pad2(d) + ' ' + dnLabel(dn) + ' ' + g + '：移除加班人員 ' + nm, { shift: dnLabel(dn), group: g, date: monthKey + '-' + pad2(d) });
   saveMonth(); renderSched();
 }
 
@@ -653,7 +932,7 @@ function renderExpectedCell(dn, g, d) {
   if (!list.length) td.appendChild(el('span', { class: 'hint', text: '（無名單）' }));
   for (const x of list) {
     if (x.onLeave) {
-      td.appendChild(el('div', { class: 'chip gone', title: x.name + ' 當天請假' }, [el('span', { class: 'nm', text: x.name })]));
+      td.appendChild(el('div', { class: 'chip gone', title: x.name + ' 當天請假' }, [el('span', { class: 'nm', text: x.name }), el('span', { class: 'tag-leave', text: '請假' })]));
       continue;
     }
     const chip = el('div', { class: 'chip drag', draggable: 'true', title: '拖曳到同一天「請假人員」，或點擊申請請假', 'data-name': x.name }, [
@@ -819,6 +1098,11 @@ function renderSched() {
     main.appendChild(renderGroup(viewDN, g));
   }
   renderOvertimePanel();
+  statsCache = null;
+  renderHoursPanel();
+  searchHits();
+  applyAbnormalFilter();
+  updateUndoButtons();
   document.querySelectorAll('#dnSeg button').forEach(b => b.classList.toggle('on', b.dataset.dn === viewDN));
   document.querySelectorAll('#grpSeg button').forEach(b => b.classList.toggle('on', b.dataset.grp === viewGroup));
 }
@@ -833,11 +1117,20 @@ function renderRoster() {
     for (const s of SHIFTS) {
       const rb = el('div', { class: 'roster-box', 'data-roster': g + '-' + s });
       const list = cfg.roster[g][s];
-      rb.appendChild(el('h3', null, [SHIFT_LABEL[s] + ' ', el('span', { class: 'hint', text: '（' + list.length + ' 人）' })]));
+      rb.appendChild(el('h3', null, [SHIFT_LABEL[s] + ' ', el('span', { class: 'hint', text: '（' + list.length + ' 人）' }), ' ',
+        el('button', { type: 'button', class: 'danger', text: '清空此班', style: 'font-size:11px;padding:1px 6px;float:right', onclick: () => {
+          if (!cfg.roster[g][s].length) return;
+          if (!requireOperator()) return;
+          if (!confirm('確定清空 ' + g + ' ' + SHIFT_LABEL[s] + ' 的名單嗎？（可用「復原」還原）')) return;
+          pushUndo(); cfg.roster[g][s] = []; saveConfig(); renderRoster();
+          logAudit('修改名單', '清空 ' + g + ' ' + SHIFT_LABEL[s] + ' 名單', { group: g, shift: s, month: '' });
+        } })]));
       const ul = el('ul');
       if (!list.length) ul.appendChild(el('li', { class: 'hint', text: '（尚無人員）', style: 'background:transparent' }));
       for (const nm of list) ul.appendChild(el('li', null, [el('span', { text: nm }), xButton('移除 ' + nm, () => {
-        cfg.roster[g][s] = cfg.roster[g][s].filter(x => !sameName(x, nm)); saveConfig(); renderRoster();
+        if (!requireOperator()) return;
+        pushUndo(); cfg.roster[g][s] = cfg.roster[g][s].filter(x => !sameName(x, nm)); saveConfig(); renderRoster();
+        logAudit('修改名單', g + ' ' + SHIFT_LABEL[s] + '：移除 ' + nm, { group: g, shift: s, month: '' });
       })]));
       rb.appendChild(ul);
       const inp = el('input', { type: 'text', placeholder: '輸入姓名', maxlength: '30', 'aria-label': g + ' ' + s + ' 新增姓名' });
@@ -845,7 +1138,10 @@ function renderRoster() {
         const names = splitNames(inp.value);
         if (!names.length) return;
         let added = 0;
+        if (!requireOperator()) return;
+        pushUndo();
         for (const nm of names) if (!cfg.roster[g][s].some(x => sameName(x, nm))) { cfg.roster[g][s].push(nm); added++; }
+        if (added) logAudit('修改名單', g + ' ' + SHIFT_LABEL[s] + '：新增 ' + names.join('、'), { group: g, shift: s, month: '' });
         inp.value = ''; saveConfig(); renderRoster();
         const again = document.querySelector('[data-roster="' + g + '-' + s + '"] .add input');
         if (again) again.focus();
@@ -857,13 +1153,20 @@ function renderRoster() {
       rb.appendChild(el('details', null, [el('summary', { text: '批次貼上名單' }), ta, el('div', { class: 'row' }, [
         el('button', { type: 'button', text: '加入', onclick: () => {
           const names = splitNames(ta.value); let added = 0;
+          if (!names.length) return;
+          if (!requireOperator()) return;
+          pushUndo();
           for (const nm of names) if (!cfg.roster[g][s].some(x => sameName(x, nm))) { cfg.roster[g][s].push(nm); added++; }
           saveConfig(); renderRoster(); toast('已加入 ' + added + ' 人');
+          if (added) logAudit('修改名單', g + ' ' + SHIFT_LABEL[s] + '：批次加入 ' + added + ' 人（' + names.join('、') + '）', { group: g, shift: s, month: '' });
         } }),
         el('button', { type: 'button', class: 'danger', text: '以貼上內容取代', onclick: () => {
+          if (!requireOperator()) return;
           if (!confirm('要以貼上的名單取代 ' + g + ' ' + s + ' 目前的名單嗎？')) return;
+          pushUndo();
           const names = []; for (const nm of splitNames(ta.value)) if (!names.some(x => sameName(x, nm))) names.push(nm);
           cfg.roster[g][s] = names; saveConfig(); renderRoster();
+          logAudit('修改名單', g + ' ' + SHIFT_LABEL[s] + '：以貼上內容取代名單，共 ' + names.length + ' 人（' + names.join('、') + '）', { group: g, shift: s, month: '' });
         } })
       ])]));
       grid.appendChild(rb);
@@ -875,8 +1178,17 @@ function renderRoster() {
   $('capInform').value = cfg.otCap.Inform;
   $('capReview').value = cfg.otCap.Review;
   $('capPerson').value = cfg.personMonthCap;
+  $('anchorDate').value = cfg.anchor;
+  $('dnSwap').checked = !!cfg.dnSwap;
+}
+function readAnchor() {
+  const v = $('anchorDate').value;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) cfg.anchor = sanitizeConfig({ anchor: v }).anchor;
+  else $('anchorDate').value = cfg.anchor;
+  cfg.dnSwap = $('dnSwap').checked;
 }
 function readLimits() {
+  readAnchor();
   for (const g of GROUPS) {
     const v = Number($('cap' + g).value);
     if ($('cap' + g).value !== '' && Number.isFinite(v) && v >= 0) cfg.otCap[g] = Math.min(99, Math.round(v));
@@ -885,8 +1197,10 @@ function readLimits() {
   if ($('capPerson').value !== '' && Number.isFinite(pm) && pm >= 0) cfg.personMonthCap = Math.min(31, Math.round(pm));
 }
 function loadSample() {
+  if (!requireOperator()) return;
   if (rosterHasAny() && !confirm('載入範例名單會取代目前所有名單，確定嗎？')) return;
-  cfg = sampleConfig(); saveConfig(); renderRoster(); renderSched();
+  pushUndo(); cfg = sampleConfig(); saveConfig(); renderRoster(); renderSched();
+  logAudit('修改名單', '載入範例測試名單（取代所有名單）', { month: '' });
   toast('已載入範例測試名單');
 }
 
@@ -895,8 +1209,10 @@ function showPage(p) {
   page = p;
   $('pageSched').hidden = p !== 'sched';
   $('pageRoster').hidden = p !== 'roster';
+  $('pageAudit').hidden = p !== 'audit';
+  $('pageHours').hidden = p !== 'hours';
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.page === p));
-  if (p === 'roster') renderRoster(); else renderSched();
+  if (p === 'roster') renderRoster(); else if (p === 'audit') renderAudit(); else if (p === 'hours') { statsCache = null; renderHoursPanel(); } else renderSched();
   window.scrollTo(0, 0);
 }
 
@@ -952,6 +1268,9 @@ function exportCsv() {
   rows.push([]);
   rows.push(['加班規則自動統計', '組別', '姓名', '加班總天數', '平日加班', '週末加班', '其中國定假日', '加班日期', '規則檢查']);
   for (const s of overtimeStats()) rows.push(['', s.group, s.name, s.total, s.weekday, s.weekend, s.holiday, s.days.join('、'), s.rule.text]);
+  rows.push([]);
+  rows.push(['工時統計與勞基法／加班規則檢核', '組別', '姓名', '排定當班日數', '請假天數', '當班實出天數', '代班天數', '加班天數', '當班工時(含請假日)', '代班工時', '加班工時', '當月總工時', '勞基法§32月加班工時檢核', '廠內加班規則', '最長連上天數', '連七天檢核', '近30天非當班工時峰值(上限110h)', '同日多班／換班間隔']);
+  for (const r of personStats()) rows.push(['', r.group, r.name, r.scheduled, r.leaveDays, r.actualDuty, r.cover, r.ot, r.regH, r.coverH, r.otH, r.totalH, r.law.text, r.plant ? r.plant.text : '', r.maxStreak, r.maxStreak >= 7 ? '違反不能連七天上班' : '符合', r.peak, r.issues.length ? r.issues.join('；') : '無']);
   const csv = '\uFEFF' + rows.map(r => r.map(csvEscape).join(',')).join('\r\n') + '\r\n';
   download('排班表_' + monthKey + '.csv', csv, 'text/csv;charset=utf-8');
   toast('已匯出 CSV');
@@ -977,6 +1296,10 @@ function buildSummaryText() {
       lines.push('  實際出席不足日：' + (low.length ? low.join('、') : '無'));
     }
   }
+  lines.push('', '■ 工時統計與勞基法檢核（當班含請假日×10h、代班×10h、加班×12h）');
+  const hs = personStats();
+  if (!hs.length) lines.push('  （無人員）');
+  for (const r of hs) lines.push('  ' + r.group + ' ' + r.name + '：排定當班' + r.scheduled + '天（請假' + r.leaveDays + '）／代班' + r.cover + '天／加班' + r.ot + '天｜當班' + r.regH + 'h＋代班' + r.coverH + 'h＋加班' + r.otH + 'h＝總' + r.totalH + 'h｜' + r.law.text + (r.plant ? '｜廠內規則：' + r.plant.text : '') + '｜最長連上' + r.maxStreak + '天' + (r.maxStreak >= 7 ? ' 🔴違反不能連七天上班' : '') + '｜近30天非當班 ' + r.peak + 'h/110h' + (r.peak > 110 ? ' 🔴超限' : '') + (r.issues.length ? '｜🔴' + r.issues.join('；') : ''));
   const stats = overtimeStats();
   lines.push('', '■ 加班規則統計');
   if (!stats.length) lines.push('  （無加班人員）');
@@ -994,52 +1317,109 @@ async function copySummary() {
     if (ok) toast('已複製彙整文字'); else window.prompt('請手動複製以下文字：', text);
   }
 }
+function allSavedMonths() {
+  const out = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(MONTH_PREFIX)) {
+        const mk = k.slice(MONTH_PREFIX.length);
+        if (parseMonth(mk)) { try { out[mk] = sanitizeMonthFor(JSON.parse(localStorage.getItem(k)), mk); } catch (e) {} }
+      }
+    }
+  } catch (e) {}
+  out[monthKey] = data;
+  return out;
+}
+function sanitizeMonthFor(raw, key) { const save = monthKey; monthKey = key; try { return sanitizeMonth(raw, key); } finally { monthKey = save; } }
 function exportJson() {
-  const payload = { app: 'shift-scheduler', version: 3, month: monthKey, exportedAt: new Date().toISOString(), config: cfg, data };
+  const payload = { app: 'shift-scheduler', version: 3, month: monthKey, exportedAt: new Date().toISOString(), config: cfg, data, months: allSavedMonths(), audit: auditLog };
   download('排班表_' + monthKey + '.json', JSON.stringify(payload, null, 2), 'application/json');
-  toast('已匯出 JSON');
+  toast('已匯出 JSON（含名單、上限、輪班設定與所有已儲存月份）');
 }
 async function importFiles(files) {
-  let merged = 0, dup = 0, skipped = 0, overCap = 0, rosterAdded = 0;
+  if (!requireOperator()) return;
+  let merged = 0, dup = 0, skipped = 0, overCap = 0, rosterAdded = 0, blocked = 0, otherMonths = 0;
+  const conflicts = [];
+  let undoPushed = false;
+  const ensureUndo = () => { if (!undoPushed) { pushUndo(); undoPushed = true; } };
+  const mergeMonthInto = (target, clean, mk, label) => {
+    for (const dn of DNS) for (const g of GROUPS) {
+      const L = clean.shifts[dn.key][g].leaves;
+      for (const d in L) for (const p of L[d]) {
+        const cur = target.shifts[dn.key][g].leaves[d] || [];
+        if (cur.some(x => sameName(x.leave, p.leave))) {
+          if (!cur.some(x => sameName(x.leave, p.leave) && sameName(x.sub, p.sub))) conflicts.push(label + ' ' + mk + ' ' + d + '日 ' + g + '：' + p.leave + ' 已有不同代班人，保留現有資料');
+          dup++; continue;
+        }
+        if (cur.some(x => sameName(x.sub, p.sub))) { conflicts.push(label + ' ' + mk + ' ' + d + '日 ' + g + '：' + p.sub + ' 已代班其他人'); dup++; continue; }
+        const errs = complianceErrors(p.sub, mk, +d, dn.key, 'cover');
+        if (errs.length) { blocked++; conflicts.push(label + ' ' + mk + ' ' + d + '日 ' + g + ' 代班 ' + p.sub + '：' + errs[0]); continue; }
+        ensureUndo();
+        (target.shifts[dn.key][g].leaves[d] || (target.shifts[dn.key][g].leaves[d] = [])).push({ leave: p.leave, sub: p.sub }); merged++;
+      }
+      const O = clean.shifts[dn.key][g].overtime;
+      for (const d in O) for (const nm of O[d]) {
+        const cur = target.shifts[dn.key][g].overtime[d] || [];
+        if (cur.some(x => sameName(x, nm))) { dup++; continue; }
+        if (cur.length >= cfg.otCap[g]) { overCap++; conflicts.push(label + ' ' + mk + ' ' + d + '日 ' + g + ' 加班 ' + nm + '：超過每日加班人數上限'); continue; }
+        const errs = complianceErrors(nm, mk, +d, dn.key, 'ot');
+        if (errs.length) { blocked++; conflicts.push(label + ' ' + mk + ' ' + d + '日 ' + g + ' 加班 ' + nm + '：' + errs[0]); continue; }
+        ensureUndo();
+        (target.shifts[dn.key][g].overtime[d] || (target.shifts[dn.key][g].overtime[d] = [])).push(nm); merged++;
+      }
+    }
+  };
   for (const f of files) {
     try {
-      const obj = JSON.parse(await f.text());
+      const obj = JSON.parse((await f.text()).replace(/^\uFEFF/, ''));
       const mk = obj && obj.month;
-      if (!parseMonth(mk) || !obj.data) { skipped++; continue; }
+      if (!obj || typeof obj !== 'object' || !parseMonth(mk) || !obj.data || typeof obj.data !== 'object') { skipped++; conflicts.push('檔案「' + f.name + '」格式不符，已略過'); continue; }
       if (mk !== monthKey) {
         if (!confirm('檔案「' + f.name + '」是 ' + mk + ' 的資料，要切換到該月份並合併嗎？')) { skipped++; continue; }
         monthKey = mk; $('monthPicker').value = mk; data = loadMonth(mk);
       }
-      if (obj.config) {
+      if (obj.config && typeof obj.config === 'object') {
         const ic = sanitizeConfig(obj.config);
-        for (const g of GROUPS) for (const s of SHIFTS) for (const nm of ic.roster[g][s]) if (!cfg.roster[g][s].some(x => sameName(x, nm))) { cfg.roster[g][s].push(nm); rosterAdded++; }
-      }
-      const clean = sanitizeMonth(obj.data, mk);
-      for (const dn of DNS) for (const g of GROUPS) {
-        const L = clean.shifts[dn.key][g].leaves;
-        for (const d in L) for (const p of L[d]) {
-          const cur = data.shifts[dn.key][g].leaves[d] || (data.shifts[dn.key][g].leaves[d] = []);
-          if (cur.some(x => sameName(x.leave, p.leave))) { dup++; continue; }
-          if (cur.some(x => sameName(x.sub, p.sub))) { dup++; continue; }
-          (data.shifts[dn.key][g].leaves[d] || (data.shifts[dn.key][g].leaves[d] = [])).push({ leave: p.leave, sub: p.sub }); merged++;
-        }
-        const O = clean.shifts[dn.key][g].overtime;
-        for (const d in O) for (const nm of O[d]) {
-          const cur = data.shifts[dn.key][g].overtime[d] || (data.shifts[dn.key][g].overtime[d] = []);
-          if (cur.some(x => sameName(x, nm))) { dup++; continue; }
-          if (cur.length >= cfg.otCap[g]) { overCap++; continue; }
-          (data.shifts[dn.key][g].overtime[d] || (data.shifts[dn.key][g].overtime[d] = [])).push(nm); merged++;
+        if (obj.config.anchor && ic.anchor !== cfg.anchor) conflicts.push('檔案「' + f.name + '」的 A/B 輪班基準日為 ' + ic.anchor + '，與目前 ' + cfg.anchor + ' 不同，已保留目前設定');
+        let add = 0;
+        for (const g of GROUPS) for (const sh of SHIFTS) for (const nm of ic.roster[g][sh]) if (!cfg.roster[g][sh].some(x => sameName(x, nm))) add++;
+        if (add) {
+          ensureUndo();
+          for (const g of GROUPS) for (const sh of SHIFTS) for (const nm of ic.roster[g][sh]) if (!cfg.roster[g][sh].some(x => sameName(x, nm))) { cfg.roster[g][sh].push(nm); rosterAdded++; }
         }
       }
-    } catch (e) { skipped++; }
+      mergeMonthInto(data, sanitizeMonth(obj.data, mk), mk, f.name);
+      // 完整備份：其他月份
+      if (obj.months && typeof obj.months === 'object') {
+        for (const ok of Object.keys(obj.months)) {
+          if (!parseMonth(ok) || ok === mk) continue;
+          const before = merged;
+          const stored = loadMonth(ok);
+          const prevKey = monthKey, prevData = data;
+          monthKey = ok; data = stored; // 讓合規檢查讀到該月份
+          mergeMonthInto(stored, sanitizeMonth(obj.months[ok], ok), ok, f.name);
+          try { localStorage.setItem(MONTH_PREFIX + ok, JSON.stringify(stored)); } catch (e) {}
+          monthKey = prevKey; data = prevData;
+          if (merged > before) otherMonths++;
+        }
+      }
+    } catch (e) { skipped++; conflicts.push('檔案「' + f.name + '」無法解析，已略過'); }
   }
+  invalidateCache(); statsCache = null;
   saveConfig(); saveMonth(); renderSched(); renderRoster();
-  toast('合併完成：新增 ' + merged + ' 筆，重複/衝突略過 ' + dup + ' 筆' + (rosterAdded ? '，名單新增 ' + rosterAdded + ' 人' : '') + (overCap ? '，超過加班上限未匯入 ' + overCap + ' 筆' : '') + (skipped ? '，略過檔案 ' + skipped + ' 個' : ''));
+  let auditAdded = 0;
+  for (const f of files) { try { const o = JSON.parse((await f.text()).replace(/^\uFEFF/, '')); auditAdded += mergeAudit(o && o.audit); } catch (e) {} }
+  logAudit('匯入合併', '合併匯入 ' + files.length + ' 個 JSON 檔：新增 ' + merged + ' 筆，重複/衝突略過 ' + dup + ' 筆，名單新增 ' + rosterAdded + ' 人，併入異動紀錄 ' + auditAdded + ' 筆');
+  let msg = '合併完成：新增 ' + merged + ' 筆，重複/衝突略過 ' + dup + ' 筆' + (rosterAdded ? '，名單新增 ' + rosterAdded + ' 人' : '') + (overCap ? '，超過加班上限未匯入 ' + overCap + ' 筆' : '') + (blocked ? '，違反勞基法／工時上限未匯入 ' + blocked + ' 筆' : '') + (otherMonths ? '，其他月份更新 ' + otherMonths + ' 個' : '') + (skipped ? '，略過檔案 ' + skipped + ' 個' : '') + (auditAdded ? '，併入異動紀錄 ' + auditAdded + ' 筆' : '');
+  toast(msg);
+  if (conflicts.length) alert(msg + '\n\n衝突／略過明細：\n' + conflicts.slice(0, 30).join('\n') + (conflicts.length > 30 ? '\n…共 ' + conflicts.length + ' 筆' : ''));
 }
 
 /* ===================== 事件 ===================== */
 function init() {
   cfg = loadConfig();
+  loadOperator(); loadAudit(); renderOperator(); updateAuditBadge();
   const mp = $('monthPicker');
   monthKey = parseMonth(mp.value) ? mp.value : '2027-01';
   data = loadMonth(monthKey);
@@ -1057,21 +1437,31 @@ function init() {
   $('fileImport').addEventListener('change', e => { const fs = [...e.target.files]; if (fs.length) importFiles(fs); e.target.value = ''; });
   $('btnPrint').addEventListener('click', () => window.print());
   $('btnClear').addEventListener('click', () => {
-    if (confirm('確定要清除 ' + monthKey + ' 日班與夜班的所有請假、代班與加班資料嗎？（建議先匯出 JSON 備份）')) { data = emptyMonth(); saveMonth(); renderSched(); toast('已清除本月資料'); }
+    if (!requireOperator()) return;
+    if (confirm('確定要清除 ' + monthKey + ' 日班與夜班的所有請假、代班與加班資料嗎？（可用「復原」還原；建議先匯出 JSON 備份）')) { pushUndo(); data = emptyMonth(); saveMonth(); renderSched(); logAudit('清除本月資料', '清除 ' + monthKey + ' 日班與夜班的所有請假、代班與加班資料'); toast('已清除本月資料，可按「復原」還原'); }
   });
   $('btnGoRoster').addEventListener('click', () => showPage('roster'));
   $('btnSample').addEventListener('click', loadSample);
   $('btnSample2').addEventListener('click', () => { loadSample(); });
   $('btnClearRoster').addEventListener('click', () => {
-    if (!confirm('確定要清空所有組別的名單嗎？')) return;
+    if (!requireOperator()) return;
+    if (!confirm('確定要清空所有組別的名單嗎？（可用「復原」還原）')) return;
+    pushUndo();
     for (const g of GROUPS) for (const s of SHIFTS) cfg.roster[g][s] = [];
     saveConfig(); renderRoster(); toast('已清空名單');
+    logAudit('修改名單', '清空所有組別的名單', { month: '' });
   });
-  for (const id of ['capRecipe', 'capInform', 'capReview', 'capPerson']) $(id).addEventListener('change', () => { readLimits(); saveConfig(); renderRoster(); });
+  for (const id of ['capRecipe', 'capInform', 'capReview', 'capPerson', 'anchorDate', 'dnSwap']) $(id).addEventListener('change', () => {
+    if (!requireOperator()) { renderRoster(); return; }
+    const before = JSON.stringify({ c: cfg.otCap, p: cfg.personMonthCap, a: cfg.anchor, s: cfg.dnSwap });
+    pushUndo(); readLimits(); saveConfig(); renderRoster(); renderSched();
+    const after = JSON.stringify({ c: cfg.otCap, p: cfg.personMonthCap, a: cfg.anchor, s: cfg.dnSwap });
+    if (before !== after) logAudit('修改上限／輪班設定', '每日加班上限 Recipe ' + cfg.otCap.Recipe + '／Inform ' + cfg.otCap.Inform + '／Review ' + cfg.otCap.Review + '；每人每月加班上限 ' + cfg.personMonthCap + ' 天；A/B 基準日 ' + cfg.anchor + '；日夜輪替 ' + (cfg.dnSwap ? '是' : '否'), { month: '' });
+  });
   $('btnSaveApply').addEventListener('click', () => {
     readLimits(); saveConfig();
     showPage('sched');
-    toast(rosterHasAny() ? '已儲存並套入排班系統' : '已儲存，但尚未建立名單');
+    toast(rosterHasAny() ? '已儲存並套入排班頁' : '已儲存，但尚未建立名單');
   });
   // 請假對話框
   $('subInput').addEventListener('input', () => { renderSubSuggest(); updateLeaveSave(); });
@@ -1083,12 +1473,733 @@ function init() {
   $('otDlgInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (addOvertime($('otDlgInput').value)) $('otDlgInput').value = ''; } });
   $('otDone').addEventListener('click', closeOtDialog);
   $('otDlg').addEventListener('cancel', e => { e.preventDefault(); closeOtDialog(); });
+  $('btnUndo').addEventListener('click', undo);
+  $('btnSaveNow').addEventListener('click', () => {
+    if (!requireOperator()) return;
+    saveConfig(); saveMonth();
+    logAudit('儲存班表', '手動儲存 ' + monthKey + ' 班表（名單、上限與本月請假／代班／加班）');
+    toast('💾 班表已儲存 ' + nowStamp());
+  });
+  $('btnPng').addEventListener('click', exportPng);
+  $('pngClose').addEventListener('click', () => { const d = $('pngDlg'); if (d.open && d.close) d.close(); else d.removeAttribute('open'); });
+  $('pngDlg').addEventListener('click', e => { if (e.target === $('pngDlg')) $('pngClose').click(); });
+  $('bannerClose').addEventListener('click', () => { $('complianceBanner').hidden = true; });
+  $('btnHoursCsv').addEventListener('click', exportHoursCsv);
+  $('btnHoursCopy').addEventListener('click', copyHours);
+  $('hoursShift').addEventListener('change', renderHoursPanel);
+  $('hoursWarnOnly').addEventListener('change', renderHoursPanel);
+  $('btnRedo').addEventListener('click', redo);
+  document.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    const k = e.key.toLowerCase();
+    if (k === 'z' && !e.shiftKey) { e.preventDefault(); undo(); }
+    else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); redo(); }
+  });
+  $('searchName').addEventListener('input', () => { searchIdx = -1; searchHits(); });
+  $('searchName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); searchNext(); } });
+  $('btnSearchNext').addEventListener('click', searchNext);
+  $('onlyAbnormal').addEventListener('change', applyAbnormalFilter);
+  $('hoursGroup').addEventListener('change', renderHoursPanel);
+  $('hoursSearch').addEventListener('input', renderHoursPanel);
+  $('btnSwitchUser').addEventListener('click', () => openLogin(false));
+  $('loginOk').addEventListener('click', doLogin);
+  $('loginInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doLogin(); } });
+  $('loginCancel').addEventListener('click', closeLogin);
+  $('loginDlg').addEventListener('cancel', e => { e.preventDefault(); closeLogin(); });
+  $('auditSearch').addEventListener('input', renderAudit);
+  $('auditAction').addEventListener('change', renderAudit);
+  $('btnAuditCsv').addEventListener('click', exportAuditCsv);
   showPage('sched');
+  if (!operator) openLogin(true);
 }
 document.addEventListener('DOMContentLoaded', init);
 
+
+/* ===================== v4：工時、勞基法與合規硬性檢查 ===================== */
+const H_REG = 10, H_COVER = 10, H_OT = 12;
+const ROLL_CAP = 110, ROLL_WARN = 96;
+const OT_LAW_NORMAL = 46, OT_LAW_MAX = 54;
+const KIND_LABEL = { duty: '當班', cover: '代班', ot: '加班' };
+
+function utcOf(key, d) { const p = parseMonth(key); return Date.UTC(p.y, p.mo - 1, d); }
+function keyOfUtc(t) { const x = new Date(t); return x.getUTCFullYear() + '-' + pad2(x.getUTCMonth() + 1); }
+function dayOfUtc(t) { return new Date(t).getUTCDate(); }
+function isoOfUtc(t) { const x = new Date(t); return x.getUTCFullYear() + '-' + pad2(x.getUTCMonth() + 1) + '-' + pad2(x.getUTCDate()); }
+function shiftMonthKey(key, delta) { const p = parseMonth(key); const x = new Date(Date.UTC(p.y, p.mo - 1 + delta, 1)); return x.getUTCFullYear() + '-' + pad2(x.getUTCMonth() + 1); }
+
+let monthCache = new Map();
+function monthDataOf(key) {
+  if (key === monthKey && data) return data;
+  if (monthCache.has(key)) return monthCache.get(key);
+  const m = loadMonth(key);
+  monthCache.set(key, m);
+  return m;
+}
+function invalidateCache() { monthCache = new Map(); statsCache = null; }
+let statsCache = null;
+
+// 某人在某日期的所有出勤身分（跨日/夜班、跨組別）
+function shiftsOf(name, t, extra) {
+  const key = keyOfUtc(t), d = dayOfUtc(t);
+  const md = monthDataOf(key);
+  const res = [];
+  for (const dn of DNS) for (const g of GROUPS) {
+    const code = dutyShift(dn.key, key, d);
+    const leaves = md.shifts[dn.key][g].leaves[d] || [];
+    const ots = md.shifts[dn.key][g].overtime[d] || [];
+    if (cfg.roster[g][code].some(nm => sameName(nm, name)) && !leaves.some(p => sameName(p.leave, name))) res.push({ dn: dn.key, kind: 'duty', g, d, key });
+    if (leaves.some(p => sameName(p.sub, name))) res.push({ dn: dn.key, kind: 'cover', g, d, key });
+    if (ots.some(nm => sameName(nm, name))) res.push({ dn: dn.key, kind: 'ot', g, d, key });
+  }
+  if (extra && extra.t === t) res.push({ dn: extra.dn, kind: extra.kind, g: extra.g, d, key, extra: true });
+  return res;
+}
+function isWorkingDay(name, t, extra) { return shiftsOf(name, t, extra).length > 0; }
+function nonRegHoursOn(name, t) {
+  let h = 0;
+  for (const x of shiftsOf(name, t, null)) { if (x.kind === 'cover') h += H_COVER; else if (x.kind === 'ot') h += H_OT; }
+  return h;
+}
+function describeShifts(list) {
+  return list.map(x => (x.dn === 'day' ? '日班' : '夜班') + x.g + KIND_LABEL[x.kind]).join('、');
+}
+function streakAround(name, t, extra) {
+  let start = t, end = t, guard = 0;
+  while (guard++ < 400 && isWorkingDay(name, start - DAY_MS, extra)) start -= DAY_MS;
+  guard = 0;
+  while (guard++ < 400 && isWorkingDay(name, end + DAY_MS, extra)) end += DAY_MS;
+  return { start, end, len: Math.round((end - start) / DAY_MS) + 1 };
+}
+// 檢查在 (key,d,dn) 加入 cover/ot 是否違規；回傳錯誤訊息陣列
+function complianceErrors(name, key, d, dn, kind) {
+  invalidateCache();
+  const t = utcOf(key, d);
+  const extra = { t, dn, kind, g: null };
+  const errs = [];
+  const existing = shiftsOf(name, t, null);
+  if (existing.length) errs.push(name + ' 在 ' + isoOfUtc(t) + ' 已有出勤（' + describeShifts(existing) + '），同一天只能上一班（勞基法第32條：單日工時上限12小時）');
+  if (dn === 'night') {
+    const nx = shiftsOf(name, t + DAY_MS, null).filter(x => x.dn === 'day');
+    if (nx.length) errs.push('違反勞基法第34條（輪班間隔至少11小時）：' + isoOfUtc(t) + ' 夜班結束後接 ' + isoOfUtc(t + DAY_MS) + ' 日班（' + describeShifts(nx) + '），休息 0 小時');
+  } else {
+    const pv = shiftsOf(name, t - DAY_MS, null).filter(x => x.dn === 'night');
+    if (pv.length) errs.push('違反勞基法第34條（輪班間隔至少11小時）：' + isoOfUtc(t - DAY_MS) + ' 夜班（' + describeShifts(pv) + '）後接 ' + isoOfUtc(t) + ' 日班，休息 0 小時');
+  }
+  if (!existing.length) {
+    const s = streakAround(name, t, extra);
+    if (s.len >= 7) errs.push('違反「不能連七天上班」：加入後將自 ' + isoOfUtc(s.start) + ' 至 ' + isoOfUtc(s.end) + ' 連續上班 ' + s.len + ' 天！');
+  }
+  const addH = kind === 'ot' ? H_OT : H_COVER;
+  let worst = null;
+  for (let s = t - 29 * DAY_MS; s <= t; s += DAY_MS) {
+    let before = 0;
+    for (let u = s; u <= s + 29 * DAY_MS; u += DAY_MS) before += nonRegHoursOn(name, u);
+    const total = before + addH;
+    if (!worst || total > worst.total) worst = { start: s, end: s + 29 * DAY_MS, before, total };
+  }
+  if (worst && worst.total > ROLL_CAP) errs.push('超過「往前30天非當班出勤 110 小時上限」：' + isoOfUtc(worst.start) + '～' + isoOfUtc(worst.end) + ' 原已累計 ' + worst.before + 'h，加入本班 ' + addH + 'h 將達 ' + worst.total + 'h > 110h！');
+  invalidateCache();
+  return errs;
+}
+
+/* ---------- 人員工時與合規統計 ---------- */
+function rosterPeople() {
+  const list = [];
+  const add = (g, nm, inRoster) => {
+    let p = list.find(x => x.group === g && sameName(x.name, nm));
+    if (!p) { p = { group: g, name: nm, inRoster: !!inRoster }; list.push(p); }
+    else if (inRoster) p.inRoster = true;
+  };
+  for (const g of GROUPS) for (const s of SHIFTS) for (const nm of cfg.roster[g][s]) add(g, nm, true);
+  const md = data, n = daysInMonth(monthKey);
+  for (const dn of DNS) for (const g of GROUPS) for (let d = 1; d <= n; d++) {
+    for (const p of (md.shifts[dn.key][g].leaves[d] || [])) { add(g, p.leave, false); add(g, p.sub, false); }
+    for (const nm of (md.shifts[dn.key][g].overtime[d] || [])) add(g, nm, false);
+  }
+  list.sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || a.name.localeCompare(b.name, 'zh-Hant'));
+  return list;
+}
+function otRuleFor(days, weekend) {
+  const r = checkRule(days, weekend);
+  return r;
+}
+function lawOtLight(h) {
+  if (h <= OT_LAW_NORMAL) return { level: 'green', text: '🟢 ' + h + 'h ≤46h 符合' };
+  if (h <= OT_LAW_MAX) return { level: 'yellow', text: '🟡 ' + h + 'h 超過46h（須經工會／勞資會議同意，單月上限54h、每3個月≤138h）' };
+  return { level: 'red', text: '🔴 ' + h + 'h 超過勞基法單月加班54h上限！' };
+}
+function personStats() {
+  if (statsCache) return statsCache;
+  invalidateCache();
+  const n = daysInMonth(monthKey);
+  const mStart = utcOf(monthKey, 1), mEnd = utcOf(monthKey, n);
+  const people = rosterPeople();
+  const rows = [];
+  for (const p of people) {
+    const g = p.group, nm = p.name;
+    let scheduled = 0, leaveDays = 0, cover = 0, ot = 0, actualDuty = 0;
+    const otDaySet = new Map();
+    for (let d = 1; d <= n; d++) {
+      for (const dn of DNS) {
+        const code = dutyShift(dn.key, monthKey, d);
+        const leaves = data.shifts[dn.key][g].leaves[d] || [];
+        if (cfg.roster[g][code].some(x => sameName(x, nm))) {
+          scheduled++;
+          if (leaves.some(x => sameName(x.leave, nm))) leaveDays++; else actualDuty++;
+        } else if (leaves.some(x => sameName(x.leave, nm))) { scheduled++; leaveDays++; }
+        if (leaves.some(x => sameName(x.sub, nm))) cover++;
+        if ((data.shifts[dn.key][g].overtime[d] || []).some(x => sameName(x, nm))) { ot++; if (!otDaySet.has(d)) otDaySet.set(d, []); otDaySet.get(d).push(dn.label); }
+      }
+    }
+    const regH = scheduled * H_REG, coverH = cover * H_COVER, otH = ot * H_OT;
+    // 加班規則（廠內）：以加班日曆天計算
+    const otDays = [...otDaySet.keys()].sort((a, b) => a - b);
+    let weekend = 0, otHoliday = 0;
+    for (const d of otDays) if (isWeekend(monthKey, d)) weekend++;
+    for (const d of otDays) if (holidayOf(monthKey, d)) otHoliday++;
+    const shiftCodes = SHIFTS.filter(sh => cfg.roster[g][sh].some(x => sameName(x, nm)));
+    // 最長連上（實際出勤：當班未請假＋代班＋加班），跨月
+    let maxStreak = 0, cur = 0, streakEnd = null, bestRange = null, curStart = null;
+    for (let t = mStart - 31 * DAY_MS; t <= mEnd + 31 * DAY_MS; t += DAY_MS) {
+      if (isWorkingDay(nm, t, null)) {
+        if (cur === 0) curStart = t;
+        cur++;
+        if (cur > maxStreak) { maxStreak = cur; bestRange = [curStart, t]; }
+      } else cur = 0;
+    }
+    // 近30天非當班工時峰值
+    let peak = 0, peakRange = null;
+    for (let e = mStart; e <= mEnd + 29 * DAY_MS; e += DAY_MS) {
+      let sum = 0;
+      for (let u = e - 29 * DAY_MS; u <= e; u += DAY_MS) sum += nonRegHoursOn(nm, u);
+      if (sum > peak) { peak = sum; peakRange = [e - 29 * DAY_MS, e]; }
+    }
+    // 同日多班 / 換班間隔
+    const issues = [];
+    for (let t = mStart - DAY_MS; t <= mEnd; t += DAY_MS) {
+      const today = shiftsOf(nm, t, null);
+      if (t >= mStart && today.length > 1) issues.push(isoOfUtc(t) + ' 同日 ' + today.length + ' 班（' + describeShifts(today) + '）');
+      const nt = today.filter(x => x.dn === 'night');
+      const nd = shiftsOf(nm, t + DAY_MS, null).filter(x => x.dn === 'day');
+      if (nt.length && nd.length && t + DAY_MS >= mStart) issues.push(isoOfUtc(t) + ' 夜班→' + isoOfUtc(t + DAY_MS) + ' 日班間隔不足11h');
+    }
+    rows.push({
+      group: g, name: nm, inRoster: p.inRoster, scheduled, actualDuty, leaveDays, cover, ot,
+      regH, coverH, otH, totalH: regH + coverH + otH,
+      otDays, weekend, otWeekendDays: weekend, otWeekdayDays: otDays.length - weekend, otHolidayDays: otHoliday, shiftCodes, plant: otDays.length ? otRuleFor(otDays.length, weekend) : null,
+      law: lawOtLight(otH), maxStreak, bestRange, peak, peakRange, issues
+    });
+  }
+  statsCache = rows;
+  invalidateCacheKeepStats();
+  return rows;
+}
+function invalidateCacheKeepStats() { monthCache = new Map(); }
+
+function hoursRowWarn(r) {
+  return r.maxStreak >= 7 || r.peak > ROLL_CAP || r.peak >= ROLL_WARN || r.law.level !== 'green' || (r.plant && !r.plant.ok) || r.issues.length > 0;
+}
+function filteredHoursRows() {
+  const rows = personStats();
+  const fg = $('hoursGroup').value, fq = cleanName($('hoursSearch').value).toLocaleLowerCase();
+  const fs = $('hoursShift') ? $('hoursShift').value : 'all';
+  const warn = $('hoursWarnOnly') && $('hoursWarnOnly').checked;
+  return rows.filter(r => (fg === 'all' || r.group === fg) && (!fq || r.name.toLocaleLowerCase().includes(fq))
+    && (fs === 'all' || (fs === 'none' ? !r.shiftCodes.length : r.shiftCodes.includes(fs)))
+    && (!warn || hoursRowWarn(r)));
+}
+const HOURS_HEADS = ['組別', '班別', '姓名', '排定當班日數', '請假天數', '當班實出天數', '代班天數', '加班天數', '加班平日', '加班週末', '加班國定假日', '當班工時(含請假日)', '代班工時', '加班工時', '當月總工時', '勞基法§32 月加班工時', '廠內加班規則', '最長連上天數（禁連7天）', '近30天非當班工時 (上限110h)', '輪班間隔11h／同日多班'];
+function hoursRowValues(r) {
+  return [r.group, r.shiftCodes.length ? r.shiftCodes.join('/') : '非名單', r.name + (r.inRoster ? '' : '（非名單）'), r.scheduled, r.leaveDays, r.actualDuty, r.cover, r.ot, r.otWeekdayDays, r.otWeekendDays, r.otHolidayDays,
+    r.regH, r.coverH, r.otH, r.totalH, r.law.text, r.plant ? r.plant.text : '', r.maxStreak, r.peak, r.issues.length ? r.issues.join('；') : '無'];
+}
+function renderHoursPanel() {
+  const t = $('hoursTable'); if (!t) return;
+  const all = personStats();
+  const shown = filteredHoursRows();
+  t.textContent = '';
+  t.appendChild(el('thead', null, el('tr', null, HOURS_HEADS.map(h => el('th', { text: h })))));
+  const tb = el('tbody');
+  if (!shown.length) tb.appendChild(el('tr', null, el('td', { colspan: String(HOURS_HEADS.length), class: 'hint', text: all.length ? '沒有符合篩選的人員' : '尚未設定名單，也沒有請假／代班／加班資料' })));
+  for (const r of shown) {
+    const streakBad = r.maxStreak >= 7;
+    const peakLevel = r.peak > ROLL_CAP ? 'red' : (r.peak >= ROLL_WARN ? 'yellow' : 'green');
+    const plant = r.plant ? el('span', { class: r.plant.ok ? 'ok' : 'warn', text: (r.plant.ok ? '🟢 ' : '🔴 ') + r.plant.text }) : el('span', { class: 'hint', text: '—' });
+    tb.appendChild(el('tr', null, [
+      el('td', { text: r.group }),
+      el('td', { text: r.shiftCodes.length ? r.shiftCodes.join('/') : '—' }),
+      el('td', { class: 'nm-col', text: r.name + (r.inRoster ? '' : '（非名單）') }),
+      el('td', { text: String(r.scheduled) }), el('td', { text: String(r.leaveDays) }), el('td', { text: String(r.actualDuty) }),
+      el('td', { text: String(r.cover) }), el('td', { text: String(r.ot) }),
+      el('td', { text: String(r.otWeekdayDays) }), el('td', { text: String(r.otWeekendDays) }), el('td', { text: String(r.otHolidayDays) }),
+      el('td', { text: r.regH + 'h' }), el('td', { text: r.coverH + 'h' }), el('td', { text: r.otH + 'h' }),
+      el('td', { text: r.totalH + 'h', style: 'font-weight:bold' }),
+      el('td', null, el('span', { class: 'lg ' + r.law.level, text: r.law.text })),
+      el('td', null, plant),
+      el('td', null, el('span', { class: 'lg ' + (streakBad ? 'red' : 'green'), text: streakBad ? '🔴 違反「不能連七天上班」（連上 ' + r.maxStreak + ' 天）' : '🟢 ' + r.maxStreak + ' 天', title: r.bestRange ? isoOfUtc(r.bestRange[0]) + '～' + isoOfUtc(r.bestRange[1]) : '' })),
+      el('td', null, el('span', { class: 'lg ' + peakLevel, text: r.peak + 'h / 110h', title: r.peakRange ? isoOfUtc(r.peakRange[0]) + '～' + isoOfUtc(r.peakRange[1]) : '' })),
+      el('td', null, r.issues.length ? el('span', { class: 'lg red', text: '🔴 ' + r.issues.join('；') }) : el('span', { class: 'lg green', text: '🟢 無' }))
+    ]));
+  }
+  t.appendChild(tb);
+  $('hoursScope').textContent = monthKey + '｜顯示 ' + shown.length + ' / ' + all.length + ' 人｜當班工時＝排定當班日數×10h（請假日仍計）｜代班×10h｜加班×12h｜總工時＝當班＋代班＋加班';
+}
+function exportHoursCsv() {
+  const rows = [HOURS_HEADS.slice()];
+  for (const r of filteredHoursRows()) rows.push(hoursRowValues(r));
+  const csv = '\uFEFF' + rows.map(r => r.map(csvEscape).join(',')).join('\r\n') + '\r\n';
+  download('每人工時_' + monthKey + '.csv', csv, 'text/csv;charset=utf-8');
+  toast('已匯出工時 CSV');
+}
+function buildHoursText() {
+  const lines = ['【' + monthKey + ' 每人工時與勞基法檢核】'];
+  for (const r of filteredHoursRows()) {
+    lines.push(r.group + ' ' + (r.shiftCodes.join('/') || '非名單') + ' ' + r.name + '：排定當班' + r.scheduled + '天（請假' + r.leaveDays + '）／代班' + r.cover + '／加班' + r.ot
+      + '｜當班' + r.regH + 'h＋代班' + r.coverH + 'h＋加班' + r.otH + 'h＝總' + r.totalH + 'h｜' + r.law.text + (r.plant ? '｜廠內：' + r.plant.text : '')
+      + '｜最長連上' + r.maxStreak + '天' + (r.maxStreak >= 7 ? '🔴' : '') + '｜近30天非當班 ' + r.peak + 'h/110h' + (r.issues.length ? '｜🔴' + r.issues.join('；') : ''));
+  }
+  return lines.join('\n');
+}
+async function copyHours() {
+  const text = buildHoursText();
+  try { await navigator.clipboard.writeText(text); toast('已複製工時彙整'); }
+  catch (e) { window.prompt('請手動複製以下文字：', text); }
+}
+
+/* ---------- 排班頁即時工時／合規提醒 ---------- */
+function personLine(nm) {
+  statsCache = null;
+  const rs = personStats().filter(r => sameName(r.name, nm));
+  if (!rs.length) return nm;
+  return rs.map(r => r.name + '（' + r.group + '）：當月總工時 ' + r.totalH + 'h（當班' + r.regH + '＋代班' + r.coverH + '＋加班' + r.otH + '）｜近30天非當班 ' + r.peak + 'h/110h｜最長連上 ' + r.maxStreak + ' 天'
+    + (r.maxStreak >= 7 ? ' 🔴' : '') + (r.peak > ROLL_CAP ? ' 🔴' : '') + '｜' + r.law.text).join('\n');
+}
+let bannerTimer = null;
+function showBanner(text, level) {
+  const box = $('complianceBanner'); if (!box) return;
+  $('complianceBannerText').textContent = text;
+  box.classList.toggle('warn', level === 'warn');
+  box.classList.toggle('bad', level === 'bad');
+  box.hidden = false;
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(() => { box.hidden = true; }, 12000);
+}
+function remindPeople(names, prefix) {
+  statsCache = null;
+  const lines = [];
+  let level = '';
+  for (const nm of names) {
+    lines.push(personLine(nm));
+    const rs = personStats().filter(r => sameName(r.name, nm));
+    for (const r of rs) {
+      if (r.maxStreak >= 7 || r.peak > ROLL_CAP || r.law.level === 'red' || r.issues.length) level = 'bad';
+      else if (!level && (r.peak >= ROLL_WARN || r.law.level === 'yellow' || r.maxStreak >= 6 || (r.plant && !r.plant.ok))) level = 'warn';
+    }
+  }
+  showBanner(prefix + '\n' + lines.join('\n'), level);
+}
+
+/* ---------- 異常／缺口日 ---------- */
+function dayProblems(dn, d) {
+  const probs = [];
+  for (const g of GROUPS) {
+    if (viewGroup !== 'all' && viewGroup !== g) continue;
+    if (expectedList(dn, g, d).length && actualCount(dn, g, d) < GROUP_INFO[g].min) probs.push(g + ' 人力不足(' + actualCount(dn, g, d) + '人)');
+  }
+  return probs;
+}
+function dayHasComplianceIssue(d) {
+  const iso = monthKey + '-' + pad2(d);
+  return personStats().some(r => r.maxStreak >= 7 && r.bestRange && isoOfUtc(r.bestRange[0]) <= iso && iso <= isoOfUtc(r.bestRange[1]) || r.issues.some(s => s.includes(iso)));
+}
+
+/* ---------- 復原／重做 ---------- */
+const undoStack = [], redoStack = [];
+function snapshot() { invalidateCache(); return JSON.stringify({ cfg, data, monthKey }); }
+function pushUndo() {
+  undoStack.push(snapshot());
+  if (undoStack.length > 60) undoStack.shift();
+  redoStack.length = 0;
+  updateUndoButtons();
+}
+function applySnapshot(s) {
+  const o = JSON.parse(s);
+  cfg = sanitizeConfig(o.cfg);
+  monthKey = o.monthKey;
+  $('monthPicker').value = monthKey;
+  data = sanitizeMonth(o.data, monthKey);
+  saveConfig(); saveMonth(); invalidateCache(); statsCache = null;
+  renderSched(); if (page === 'roster') renderRoster();
+  updateUndoButtons();
+}
+function undo() {
+  if (!requireOperator()) return;
+  if (!undoStack.length) { toast('沒有可復原的操作'); return; }
+  redoStack.push(snapshot());
+  applySnapshot(undoStack.pop());
+  logAudit('復原操作', '復原上一步變更');
+  toast('已復原上一步');
+}
+function redo() {
+  if (!requireOperator()) return;
+  if (!redoStack.length) { toast('沒有可重做的操作'); return; }
+  undoStack.push(snapshot());
+  applySnapshot(redoStack.pop());
+  logAudit('重做操作', '重做上一步復原的變更');
+  toast('已重做');
+}
+function updateUndoButtons() {
+  const u = $('btnUndo'), r = $('btnRedo');
+  if (u) { u.disabled = !undoStack.length; u.textContent = '↶ 復原' + (undoStack.length ? ' (' + undoStack.length + ')' : ''); }
+  if (r) r.disabled = !redoStack.length;
+}
+
+/* ---------- 搜尋高亮 ---------- */
+let searchIdx = -1;
+function searchHits() {
+  const q = cleanName($('searchName').value).toLocaleLowerCase();
+  const chips = [...document.querySelectorAll('#groups .chip')];
+  if (!q) { chips.forEach(c => c.classList.remove('hit', 'miss')); $('searchInfo').textContent = ''; return []; }
+  const hits = [];
+  for (const c of chips) {
+    const ok = c.textContent.toLocaleLowerCase().includes(q);
+    c.classList.toggle('hit', ok); c.classList.toggle('miss', !ok);
+    if (ok) hits.push(c);
+  }
+  $('searchInfo').textContent = hits.length ? hits.length + ' 筆' : '找不到';
+  return hits;
+}
+function searchNext() {
+  const hits = searchHits();
+  if (!hits.length) return;
+  searchIdx = (searchIdx + 1) % hits.length;
+  const c = hits[searchIdx];
+  c.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
+  $('searchInfo').textContent = (searchIdx + 1) + '/' + hits.length;
+}
+
+/* ---------- 只顯示異常／缺口日 ---------- */
+function applyAbnormalFilter() {
+  const only = $('onlyAbnormal').checked;
+  const n = daysInMonth(monthKey);
+  const bad = new Set();
+  for (let d = 1; d <= n; d++) if (dayProblems(viewDN, d).length || dayHasComplianceIssue(d)) bad.add(d);
+  document.querySelectorAll('#groups table tr').forEach(tr => {
+    [...tr.children].forEach((c, i) => {
+      if (i === 0) return;
+      c.classList.toggle('abn', bad.has(i));
+      c.classList.toggle('colhide', only && !bad.has(i));
+    });
+  });
+  const box = $('abnormalList'); box.textContent = '';
+  if (!bad.size) { box.appendChild(el('span', { class: 'hint', text: '本月無人力缺口或合規異常日' })); return; }
+  box.appendChild(el('span', { class: 'hint', text: '異常／缺口日：' }));
+  for (const d of [...bad].sort((a, b) => a - b)) {
+    const probs = dayProblems(viewDN, d);
+    box.appendChild(el('button', { type: 'button', text: d + '日', title: probs.join('；') || '合規異常', onclick: () => jumpToDay(d) }));
+  }
+}
+function jumpToDay(d) {
+  document.querySelectorAll('#groups table').forEach(tb => {
+    const th = tb.querySelector('thead tr').children[d];
+    if (th) th.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  });
+}
+
+
+/* ===================== 使用者登入與異動紀錄 ===================== */
+const OPERATOR_KEY = 'shiftScheduler.v3.operator';
+const AUDIT_KEY = 'shiftScheduler.v3.audit';
+const AUDIT_MAX = 5000;
+let operator = '';
+let auditLog = [];
+function loadOperator() { try { operator = cleanName(localStorage.getItem(OPERATOR_KEY) || ''); } catch (e) { operator = ''; } }
+function loadAudit() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(AUDIT_KEY) || '[]');
+    auditLog = Array.isArray(raw) ? raw.map(sanitizeAudit).filter(Boolean) : [];
+  } catch (e) { auditLog = []; }
+}
+function sanitizeAudit(x) {
+  if (!x || typeof x !== 'object') return null;
+  const id = String(x.id || '').slice(0, 60);
+  if (!id) return null;
+  const str = (v, n) => String(v == null ? '' : v).slice(0, n || 300);
+  return { id, timestamp: str(x.timestamp, 25), operator: cleanName(x.operator) || '（未登入）', action: str(x.action, 30), month: str(x.month, 10), shift: str(x.shift, 10), group: str(x.group, 20), date: str(x.date, 12), detail: str(x.detail, 500) };
+}
+function saveAudit() { try { localStorage.setItem(AUDIT_KEY, JSON.stringify(auditLog)); } catch (e) { toast('⚠ 異動紀錄無法寫入本機儲存空間'); } }
+function nowStamp() {
+  const d = new Date(), p = (n) => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+}
+function logAudit(action, detail, meta) {
+  meta = meta || {};
+  const e = sanitizeAudit({
+    id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8),
+    timestamp: nowStamp(), operator: operator || '（未登入）', action,
+    month: meta.month != null ? meta.month : monthKey, shift: meta.shift || '', group: meta.group || '', date: meta.date || '', detail
+  });
+  auditLog.push(e);
+  if (auditLog.length > AUDIT_MAX) auditLog = auditLog.slice(-AUDIT_MAX);
+  saveAudit();
+  updateAuditBadge();
+  if (page === 'audit') renderAudit();
+}
+function dnLabel(dn) { return dn === 'day' ? '日班' : '夜班'; }
+function updateAuditBadge() { const b = $('auditBadge'); if (b) b.textContent = ' (' + auditLog.length + ')'; }
+function renderOperator() {
+  $('operatorName').textContent = operator || '（尚未登入）';
+  $('btnSwitchUser').textContent = operator ? '切換使用者' : '登入';
+}
+let loginForced = false;
+function openLogin(forced) {
+  loginForced = !!forced;
+  $('loginInput').value = '';
+  $('loginMsg').textContent = forced ? '請先輸入您的姓名才能進行修改' : '';
+  const box = $('loginSuggest'); box.textContent = '';
+  const names = [];
+  for (const g of GROUPS) for (const sh of SHIFTS) for (const nm of cfg.roster[g][sh]) if (!names.some(x => sameName(x, nm))) names.push(nm);
+  for (const nm of names.slice(0, 120)) box.appendChild(el('button', { type: 'button', text: nm, onclick: () => { $('loginInput').value = nm; doLogin(); } }));
+  if (!names.length) box.appendChild(el('span', { class: 'hint', text: '（名單尚未建立，請直接輸入姓名）' }));
+  const dlg = $('loginDlg');
+  if (!dlg.open) { if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', ''); }
+  setTimeout(() => $('loginInput').focus(), 30);
+}
+function closeLogin() { const dlg = $('loginDlg'); if (dlg.open && typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); }
+function doLogin() {
+  const nm = cleanName($('loginInput').value);
+  if (!nm) { $('loginMsg').textContent = '請輸入您的姓名'; return; }
+  const prev = operator;
+  operator = nm;
+  try { localStorage.setItem(OPERATOR_KEY, operator); } catch (e) {}
+  renderOperator();
+  closeLogin();
+  logAudit(prev ? '切換使用者' : '使用者登入', prev ? '使用者由「' + prev + '」切換為「' + nm + '」' : '「' + nm + '」登入', { month: '' });
+  toast('目前使用者：' + nm);
+}
+function requireOperator() {
+  if (operator) return true;
+  openLogin(true);
+  return false;
+}
+function auditFiltered() {
+  const q = cleanName($('auditSearch').value).toLocaleLowerCase();
+  const act = $('auditAction').value;
+  return auditLog.filter(e => (!act || e.action === act) && (!q || [e.operator, e.action, e.detail, e.group, e.month, e.date].join(' ').toLocaleLowerCase().includes(q)))
+    .slice().reverse();
+}
+function renderAudit() {
+  const sel = $('auditAction');
+  const keep = sel.value;
+  const acts = [...new Set(auditLog.map(e => e.action))];
+  sel.textContent = '';
+  sel.appendChild(el('option', { value: '', text: '全部' }));
+  for (const a of acts) sel.appendChild(el('option', { value: a, text: a }));
+  sel.value = acts.includes(keep) ? keep : '';
+  const rows = auditFiltered();
+  $('auditCount').textContent = '共 ' + auditLog.length + ' 筆' + (rows.length !== auditLog.length ? '，符合篩選 ' + rows.length + ' 筆' : '') + '（最新在最上）';
+  const t = $('auditTable'); t.textContent = '';
+  t.appendChild(el('thead', null, el('tr', null, ['改動時間', '操作者', '動作類型', '詳細改動內容'].map(h => el('th', { text: h })))));
+  const tb = el('tbody');
+  if (!rows.length) tb.appendChild(el('tr', null, el('td', { colspan: '4', class: 'hint', text: '尚無異動紀錄' })));
+  for (const e of rows) tb.appendChild(el('tr', null, [
+    el('td', { text: e.timestamp }), el('td', { text: e.operator }), el('td', { text: e.action }), el('td', { class: 'detail', text: e.detail })
+  ]));
+  t.appendChild(tb);
+  updateAuditBadge();
+}
+function exportAuditCsv() {
+  const rows = [['改動時間', '操作者', '動作類型', '年月', '班別', '組別', '日期', '詳細改動內容']];
+  for (const e of auditFiltered()) rows.push([e.timestamp, e.operator, e.action, e.month, e.shift, e.group, e.date, e.detail]);
+  const csv = '\uFEFF' + rows.map(r => r.map(csvEscape).join(',')).join('\r\n') + '\r\n';
+  download('異動紀錄.csv', csv, 'text/csv;charset=utf-8');
+  toast('已匯出異動紀錄 CSV');
+}
+function mergeAudit(list) {
+  if (!Array.isArray(list)) return 0;
+  const ids = new Set(auditLog.map(e => e.id));
+  let added = 0;
+  for (const x of list) { const e = sanitizeAudit(x); if (e && !ids.has(e.id)) { ids.add(e.id); auditLog.push(e); added++; } }
+  if (added) { auditLog.sort((a, b) => a.timestamp.localeCompare(b.timestamp)); if (auditLog.length > AUDIT_MAX) auditLog = auditLog.slice(-AUDIT_MAX); saveAudit(); }
+  return added;
+}
+
+
+/* ===================== 整月班表 PNG 匯出（原生 Canvas，離線可用） ===================== */
+function canvasLines(ctx, text, maxW) {
+  const out = [];
+  let cur = '';
+  for (const ch of String(text)) {
+    if (ctx.measureText(cur + ch).width > maxW && cur) { out.push(cur); cur = ch; }
+    else cur += ch;
+  }
+  if (cur) out.push(cur);
+  return out.length ? out : [''];
+}
+function buildScheduleCanvas() {
+  const n = daysInMonth(monthKey);
+  const dn = viewDN;
+  const groups = GROUPS.filter(g => viewGroup === 'all' || viewGroup === g);
+  const FONT = '"Noto Sans TC","PingFang TC","Microsoft JhengHei","Noto Serif CJK TC",sans-serif';
+  const labelW = 118, colW = 92, pad = 18, titleH = 64, headH = 58, lineH = 15, chipPad = 3;
+  const meas = document.createElement('canvas').getContext('2d');
+  const rowsDef = [
+    ['expected', '當班應出席'], ['leave', '請假人員'], ['cover', '代班人員'], ['overtime', '加班人員'], ['actual', '當日實際出席人數']
+  ];
+  const cellText = (g, key, d) => {
+    if (key === 'expected') {
+      const list = expectedList(dn, g, d);
+      return list.length ? list.map(x => ({ text: x.name + (x.onLeave ? ' (請假)' : ''), gone: x.onLeave })) : [{ text: '（無名單）', gone: true }];
+    }
+    if (key === 'leave') return leavesOf(dn, g, d).map(p => ({ text: p.leave + ' (代:' + p.sub + ')' }));
+    if (key === 'cover') return leavesOf(dn, g, d).map(p => ({ text: p.sub + ' (代:' + p.leave + ')' }));
+    if (key === 'overtime') { const o = overtimeOf(dn, g, d); return o.map(nm => ({ text: nm })).concat([{ text: o.length + '/' + cfg.otCap[g] + (o.length >= cfg.otCap[g] ? ' 滿' : ''), small: true }]); }
+    return [{ text: String(actualCount(dn, g, d)), big: true }];
+  };
+  meas.font = '12px ' + FONT;
+  // compute row heights
+  const layout = groups.map(g => rowsDef.map(([key]) => {
+    let maxLines = 1;
+    for (let d = 1; d <= n; d++) {
+      let lines = 0;
+      for (const it of cellText(g, key, d)) lines += canvasLines(meas, it.text, colW - 12).length;
+      maxLines = Math.max(maxLines, lines);
+    }
+    return Math.max(30, maxLines * lineH + chipPad * 2 + 6);
+  }));
+  const groupHeadH = 30, gap = 14;
+  let H = pad + titleH;
+  layout.forEach(rh => { H += groupHeadH + headH + rh.reduce((a, b) => a + b, 0) + gap; });
+  H += pad - gap + 20;
+  const W = pad * 2 + labelW + colW * n;
+  const scale = 2;
+  const cv = document.createElement('canvas');
+  cv.width = Math.ceil(W * scale); cv.height = Math.ceil(H * scale);
+  const ctx = cv.getContext('2d');
+  ctx.scale(scale, scale);
+  ctx.fillStyle = '#f4f6fb'; ctx.fillRect(0, 0, W, H);
+  // title
+  const grad = ctx.createLinearGradient(0, 0, W, 0);
+  grad.addColorStop(0, '#0f172a'); grad.addColorStop(1, '#1e3a8a');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, titleH - 8);
+  const p = parseMonth(monthKey);
+  const dnInfo = DNS.find(x => x.key === dn);
+  ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  ctx.font = 'bold 22px ' + FONT;
+  ctx.fillText('技術員四班二輪排班表｜' + p.y + '年' + p.mo + '月｜' + dnInfo.label + ' ' + dnInfo.time + (viewGroup !== 'all' ? '｜' + viewGroup + ' 組' : ''), pad, 26);
+  ctx.font = '12px ' + FONT; ctx.fillStyle = '#dbeafe';
+  ctx.fillText('匯出時間：' + nowStamp() + (operator ? '｜匯出者：' + operator : '') + '｜A/B 輪班基準日：' + cfg.anchor, pad, 48);
+  let y = pad + titleH - 8;
+  const colors = {
+    expected: { bg: '#eff4ff', bd: '#c7d7fe', fg: '#1e3a8a' },
+    leave: { bg: '#fef2f2', bd: '#fecaca', fg: '#b91c1c' },
+    cover: { bg: '#ecfdf5', bd: '#a7f3d0', fg: '#047857' },
+    overtime: { bg: '#f5f3ff', bd: '#ddd6fe', fg: '#6d28d9' }
+  };
+  const roundRect = (x, yy, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, yy); ctx.arcTo(x + w, yy, x + w, yy + h, r); ctx.arcTo(x + w, yy + h, x, yy + h, r); ctx.arcTo(x, yy + h, x, yy, r); ctx.arcTo(x, yy, x + w, yy, r); ctx.closePath(); };
+  groups.forEach((g, gi) => {
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px ' + FONT; ctx.textAlign = 'left';
+    ctx.fillText(g + ' 組', pad, y + groupHeadH / 2);
+    y += groupHeadH;
+    const x0 = pad, top = y;
+    // header
+    ctx.fillStyle = '#e2e8f0'; ctx.fillRect(x0, y, labelW, headH);
+    ctx.fillStyle = '#334155'; ctx.font = 'bold 12px ' + FONT; ctx.textAlign = 'center';
+    ctx.fillText('類別 ＼ 日期', x0 + labelW / 2, y + headH / 2);
+    for (let d = 1; d <= n; d++) {
+      const x = x0 + labelW + (d - 1) * colW;
+      const h = holidayOf(monthKey, d);
+      ctx.fillStyle = h ? '#fff1f2' : (isWeekend(monthKey, d) ? '#eff6ff' : '#f1f5f9');
+      ctx.fillRect(x, y, colW, headH);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px ' + FONT;
+      ctx.fillText(String(d), x + colW / 2, y + 13);
+      ctx.font = '11px ' + FONT; ctx.fillStyle = '#475569';
+      ctx.fillText('週' + WEEK[weekday(monthKey, d)], x + colW / 2, y + 29);
+      const ab = abOf(monthKey, d);
+      ctx.fillStyle = ab === 'A' ? '#1f9d55' : '#d99a00';
+      roundRect(x + colW / 2 - 22, y + 37, 44, 14, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 10px ' + FONT;
+      ctx.fillText(ab + '班 ' + dutyShift(dn, monthKey, d), x + colW / 2, y + 44);
+      if (h) { ctx.fillStyle = '#c00'; ctx.font = '9px ' + FONT; ctx.fillText(canvasLines(ctx, shortHoliday(h), colW - 4)[0], x + colW / 2, y + headH - 3); }
+    }
+    y += headH;
+    rowsDef.forEach(([key, label], ri) => {
+      const rh = layout[gi][ri];
+      ctx.fillStyle = key === 'actual' ? '#f8fafc' : '#ffffff';
+      ctx.fillRect(x0, y, labelW, rh);
+      const stripe = { expected: '#2563eb', leave: '#dc2626', cover: '#7c3aed', overtime: '#ea580c', actual: '#475569' }[key];
+      ctx.fillStyle = stripe; ctx.fillRect(x0, y, 5, rh);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px ' + FONT; ctx.textAlign = 'left';
+      ctx.fillText(label, x0 + 12, y + rh / 2);
+      for (let d = 1; d <= n; d++) {
+        const x = x0 + labelW + (d - 1) * colW;
+        const h = holidayOf(monthKey, d);
+        ctx.fillStyle = key === 'actual' ? '#f8fafc' : (h ? '#fff1f2' : (isWeekend(monthKey, d) ? '#eff6ff' : '#ffffff'));
+        ctx.fillRect(x, y, colW, rh);
+        const items = cellText(g, key, d);
+        // total lines
+        ctx.font = '12px ' + FONT;
+        const blocks = items.map(it => ({ it, lines: canvasLines(ctx, it.text, colW - 12) }));
+        const total = blocks.reduce((a, b) => a + b.lines.length, 0);
+        let ty = y + (rh - total * lineH) / 2 + lineH / 2;
+        for (const b of blocks) {
+          if (key === 'actual') {
+            const low = expectedList(dn, g, d).length > 0 && actualCount(dn, g, d) < GROUP_INFO[g].min;
+            if (low) { ctx.fillStyle = '#fee2e2'; ctx.fillRect(x, y, colW, rh); }
+            ctx.fillStyle = low ? '#b91c1c' : '#0f172a'; ctx.font = 'bold 14px ' + FONT; ctx.textAlign = 'center';
+            ctx.fillText(b.lines[0], x + colW / 2, y + rh / 2);
+            continue;
+          }
+          const c = colors[key];
+          if (!b.it.small) {
+            ctx.fillStyle = b.it.gone ? '#f1f5f9' : c.bg;
+            roundRect(x + 3, ty - lineH / 2 - 1, colW - 6, b.lines.length * lineH + 2, 6); ctx.fill();
+            ctx.strokeStyle = b.it.gone ? '#e2e8f0' : c.bd; ctx.lineWidth = 1; ctx.stroke();
+          }
+          ctx.fillStyle = b.it.small ? '#64748b' : (b.it.gone ? '#94a3b8' : c.fg);
+          ctx.font = (b.it.small ? '10px ' : '12px ') + FONT; ctx.textAlign = 'center';
+          for (const ln of b.lines) { ctx.fillText(ln, x + colW / 2, ty); ty += lineH; }
+          ty += 2;
+        }
+      }
+      y += rh;
+    });
+    // grid lines
+    const bottom = y;
+    ctx.strokeStyle = '#dbe1ea'; ctx.lineWidth = 1;
+    ctx.strokeRect(x0 + 0.5, top + 0.5, labelW + colW * n, bottom - top);
+    for (let d = 0; d <= n; d++) { const x = x0 + labelW + d * colW + 0.5; ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke(); }
+    y += gap;
+  });
+  return cv;
+}
+let pngUrl = null;
+function exportPng() {
+  try {
+    const cv = buildScheduleCanvas();
+    const url = cv.toDataURL('image/png');
+    if (!url || url.length < 1000 || !url.startsWith('data:image/png')) throw new Error('PNG 產生失敗');
+    const fname = '排班表_' + monthKey + '_' + (viewDN === 'day' ? '日班' : '夜班') + '.png';
+    if (pngUrl) URL.revokeObjectURL(pngUrl);
+    cv.toBlob(blob => {
+      pngUrl = blob ? URL.createObjectURL(blob) : url;
+      const a = el('a', { href: pngUrl, download: fname });
+      document.body.appendChild(a); a.click(); a.remove();
+      $('pngPreview').src = url;
+      $('pngDownload').href = pngUrl; $('pngDownload').setAttribute('download', fname);
+      const dlg = $('pngDlg');
+      if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    }, 'image/png');
+    window.__lastPng = { url, w: cv.width, h: cv.height, fname };
+    toast('已產生整月班表圖檔 ' + fname);
+    return url;
+  } catch (e) { toast('圖檔產生失敗：' + e.message); return null; }
+}
+
 /* 測試用 */
-window.__shift = { abOf, dutyShift, checkRule, csvEscape, getData: () => data, getCfg: () => cfg, expectedList, actualCount, overtimeStats };
+window.__shift = { abOf, dutyShift, checkRule, csvEscape, getData: () => data, getCfg: () => cfg, expectedList, actualCount, overtimeStats, personStats, complianceErrors, undo, redo };
 </script>
 </body>
 </html>
