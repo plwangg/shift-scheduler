@@ -367,6 +367,19 @@ html:has(body.mode-mobile){overflow-x:hidden}
 body.mode-mobile #toast{bottom:84px}
 body.mode-mobile .seg.dn{flex-direction:row;border-radius:14px}
 body.mode-mobile .seg.dn button{flex:1}
+/* cloud sync */
+.cloud-box{display:flex;align-items:center;gap:6px;margin-right:auto}
+.cloud-badge{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:#e0f2fe;color:#075985;border:1px solid #bae6fd;white-space:nowrap}
+.cloud-badge.st-saving{background:#fef9c3;color:#854d0e;border-color:#fde68a}
+.cloud-badge.st-pending{background:#ffedd5;color:#9a3412;border-color:#fed7aa}
+.cloud-badge.st-offline,.cloud-badge.st-lock{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+.cloud-badge.st-ok{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+#btnCloudSync{font-size:12px;padding:4px 10px;border-radius:999px;white-space:nowrap;flex:none}
+.cloud-settings input[type=url]{min-width:min(520px,100%);flex:1}
+body.mode-mobile .cloud-badge{font-size:11.5px;padding:4px 8px}
+body.mode-mobile .mode-row{flex-wrap:wrap;gap:6px;justify-content:space-between}
+body.mode-mobile .mode-switch button{white-space:nowrap}
+body.mode-mobile #btnCloudSync{padding:4px 8px}
 </style>
 </head>
 <body>
@@ -380,6 +393,7 @@ body.mode-mobile .seg.dn button{flex:1}
     <span class="operator-box">👤 目前使用者：<b id="operatorName">（尚未登入）</b> <button type="button" id="btnSwitchUser">登入／切換使用者</button></span>
   </nav>
   <div class="mode-row noprint">
+<span class="cloud-box"><span class="cloud-badge st-init" id="cloudBadge" role="status" aria-live="polite">☁️ 連線雲端中...</span> <button type="button" id="btnCloudSync" title="立即與 Google 試算表同步最新班表">🔄 重新同步</button></span>
 <span class="mode-switch" id="modeSwitch" role="group" aria-label="顯示模式">
       <button type="button" data-mode="desktop">💻 電腦模式</button>
       <button type="button" data-mode="mobile">📱 手機模式</button>
@@ -409,14 +423,14 @@ body.mode-mobile .seg.dn button{flex:1}
   </div>
   <div id="rosterGroups"></div>
   <div class="panel">
-    <strong>加班人數上限</strong>
+    <strong>加班人數上限</strong> <span class="hint">每日每班加班上限：Review 4｜Inform 2｜Recipe 1</span>
     <div class="limits" style="margin-top:8px">
-      <label>Recipe 每日加班人數上限 <input type="number" min="0" max="99" id="capRecipe"></label>
-      <label>Inform 每日加班人數上限 <input type="number" min="0" max="99" id="capInform"></label>
-      <label>Review 每日加班人數上限 <input type="number" min="0" max="99" id="capReview"></label>
+      <label>Recipe 每日每班加班人數上限 <input type="number" min="0" max="99" id="capRecipe"></label>
+      <label>Inform 每日每班加班人數上限 <input type="number" min="0" max="99" id="capInform"></label>
+      <label>Review 每日每班加班人數上限 <input type="number" min="0" max="99" id="capReview"></label>
       <label>每人每月加班天數上限 <input type="number" min="0" max="31" id="capPerson"></label>
     </div>
-    <p class="hint">每日加班人數上限以「每組、每日、日班或夜班各自」計算。每人每月加班天數上限用於下方加班統計面板的警示。</p>
+    <p class="hint">預設每日每班加班上限：Review 4｜Inform 2｜Recipe 1（每組、每日、日班或夜班各自計算）。每人每月加班天數上限用於下方加班統計面板的警示。</p>
   </div>
   <div class="panel">
     <strong>輪班基準設定</strong>
@@ -430,6 +444,19 @@ body.mode-mobile .seg.dn button{flex:1}
       廠內加班規則：≤5天可全平日；6天至少1天週末；7天至少2天週末。
     </div>
   </div>
+  <details class="panel cloud-settings noprint" id="cloudSettings">
+    <summary><strong>☁️ 雲端同步設定</strong> <span class="hint" id="cloudSettingsState"></span></summary>
+    <p class="hint">所有技術員的班表、名單與異動紀錄都同步儲存在共用的 Google 試算表。一般情況不需要修改這裡。</p>
+    <div class="row">
+      <a id="cloudSheetLink" class="dl-btn" href="https://docs.google.com/spreadsheets/d/1YRvc2ej7sis-eJsbIyJ-2yPLJPgUG_k_X9Pvu9hJAr8/edit" target="_blank" rel="noopener">📊 開啟 Google 試算表總表</a>
+    </div>
+    <div class="row">
+      <label for="cloudApiInput">雲端同步網址（Apps Script）</label>
+      <input type="url" id="cloudApiInput" spellcheck="false">
+      <button type="button" id="btnCloudSaveUrl">套用網址</button>
+      <button type="button" id="btnCloudResetUrl">還原預設網址</button>
+    </div>
+  </details>
   <div class="panel" style="text-align:center">
     <button type="button" class="primary big" id="btnSaveApply">儲存並套入排班頁</button>
   </div>
@@ -571,7 +598,7 @@ body.mode-mobile .seg.dn button{flex:1}
   </div>
 </dialog>
 
-<footer class="noprint">資料僅儲存在您目前使用的瀏覽器（localStorage）。技術員各自填寫後，可用「匯出 JSON」或「匯出 CSV」交給主管；主管可用「合併匯入 JSON」彙整多人資料。</footer>
+<footer class="noprint">資料同步儲存在共用的 Google 試算表（雲端），所有技術員開啟同一網址即可看到同一份班表；本機瀏覽器另保留一份暫存，離線時可稍後按「🔄 重新同步」。</footer>
 <nav id="bottomNav" class="noprint" aria-label="手機底部導覽">
   <button type="button" data-page="sched"><span class="ic">📅</span>排班</button>
   <button type="button" data-page="roster"><span class="ic">👥</span>人員</button>
@@ -589,6 +616,14 @@ body.mode-mobile .seg.dn button{flex:1}
     <button type="button" id="pngClose">關閉</button>
     <a id="pngDownload" class="dl-btn" download>下載 PNG</a>
   </div>
+</dialog>
+
+<dialog id="passDlg">
+  <h3>🔒 請輸入群組通行碼</h3>
+  <p class="hint">此排班系統已設定群組通行碼，輸入正確後才能查看與修改班表。</p>
+  <input type="password" id="passInput" placeholder="群組通行碼" maxlength="60" style="width:100%" autocomplete="off">
+  <div class="req" id="passMsg"></div>
+  <div class="dlg-actions"><button type="button" class="primary" id="passOk">確認</button></div>
 </dialog>
 
 <dialog id="leaveDlg">
@@ -747,7 +782,7 @@ function toast(msg) {
 
 /* ===================== 名單與上限 ===================== */
 function emptyConfig() {
-  const c = { version: 3, roster: {}, otCap: { Recipe: 2, Inform: 4, Review: 8 }, personMonthCap: 7, anchor: '2026-12-16', dnSwap: false };
+  const c = { version: 3, roster: {}, otCap: { Recipe: 1, Inform: 2, Review: 4 }, personMonthCap: 7, anchor: '2026-12-16', dnSwap: false };
   for (const g of GROUPS) { c.roster[g] = {}; for (const s of SHIFTS) c.roster[g][s] = []; }
   return c;
 }
@@ -778,6 +813,7 @@ function loadConfig() {
   catch (e) { return emptyConfig(); }
 }
 function saveConfig() {
+  cloudNoteConfigSaved();
   try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); $('rosterState').textContent = '已儲存 ' + new Date().toLocaleTimeString('zh-TW', { hour12: false }); }
   catch (e) { $('rosterState').textContent = '⚠ 無法寫入本機儲存空間'; }
 }
@@ -842,6 +878,7 @@ function loadMonth(key) {
 function saveMonth() {
   try {
     localStorage.setItem(MONTH_PREFIX + monthKey, JSON.stringify(data));
+    cloudNoteMonthSaved();
     $('saveState').textContent = '已自動儲存 ' + new Date().toLocaleTimeString('zh-TW', { hour12: false });
   } catch (e) { $('saveState').textContent = '⚠ 無法寫入本機儲存空間，請記得匯出 JSON'; }
 }
@@ -1116,7 +1153,7 @@ function renderGroup(dn, g) {
   sec.appendChild(el('div', { class: 'group-head' }, [
     el('h2', { text: g + ' 組' }),
     el('span', { class: 'badge', text: dnInfo.label + ' ' + dnInfo.time, style: dn === 'night' ? 'background:#4338ca' : 'background:#0f766e' }),
-    el('span', { class: 'ref', text: GROUP_INFO[g].ref + '｜每日加班上限 ' + cfg.otCap[g] + ' 人｜班別時間：日班 07:20–19:20｜夜班 19:20–07:20' })
+    el('span', { class: 'ref', text: GROUP_INFO[g].ref + '｜每日每班加班上限 ' + cfg.otCap[g] + ' 人｜班別時間：日班 07:20–19:20｜夜班 19:20–07:20' })
   ]));
   const table = el('table');
   table.appendChild(el('thead', null, renderHeaderRow(dn)));
@@ -1510,6 +1547,7 @@ async function importFiles(files) {
           monthKey = ok; data = stored; // 讓合規檢查讀到該月份
           mergeMonthInto(stored, sanitizeMonth(obj.months[ok], ok), ok, f.name);
           try { localStorage.setItem(MONTH_PREFIX + ok, JSON.stringify(stored)); } catch (e) {}
+          cloudNoteMonthWritten(ok);
           monthKey = prevKey; data = prevData;
           if (merged > before) otherMonths++;
         }
@@ -1537,6 +1575,7 @@ function init() {
   mp.addEventListener('change', () => {
     if (!parseMonth(mp.value)) { mp.value = monthKey; return; }
     monthKey = mp.value; data = loadMonth(monthKey); mobileDay = 1; renderSched();
+    cloudOnMonthSwitch();
   });
   document.querySelectorAll('#dnSeg button').forEach(b => b.addEventListener('click', () => { viewDN = b.dataset.dn; renderSched(); }));
   document.querySelectorAll('#grpSeg button').forEach(b => b.addEventListener('click', () => { viewGroup = b.dataset.grp; renderSched(); }));
@@ -1548,7 +1587,7 @@ function init() {
   $('btnPrint').addEventListener('click', () => window.print());
   $('btnClear').addEventListener('click', () => {
     if (!requireOperator()) return;
-    if (confirm('確定要清除 ' + monthKey + ' 日班與夜班的所有請假、代班與加班資料嗎？（可用「復原」還原；建議先匯出 JSON 備份）')) { pushUndo(); data = emptyMonth(); saveMonth(); renderSched(); logAudit('清除本月資料', '清除 ' + monthKey + ' 日班與夜班的所有請假、代班與加班資料'); toast('已清除本月資料，可按「復原」還原'); }
+    if (confirm('確定要清除 ' + monthKey + ' 日班與夜班的所有請假、代班與加班資料嗎？（可用「復原」還原；建議先匯出 JSON 備份）')) { pushUndo(); data = emptyMonth(); if (!cloud.allowClear.includes(monthKey)) cloud.allowClear.push(monthKey); saveMonth(); renderSched(); logAudit('清除本月資料', '清除 ' + monthKey + ' 日班與夜班的所有請假、代班與加班資料'); toast('已清除本月資料，可按「復原」還原'); }
   });
   $('btnGoRoster').addEventListener('click', () => showPage('roster'));
   $('btnSample').addEventListener('click', loadSample);
@@ -1630,6 +1669,7 @@ function init() {
     $('btnMoreTools').textContent = open ? '⚙️ 收合工具' : '⚙️ 匯出與更多工具';
   });
   showPage('sched');
+  startCloud();
   if (viewMode === 'mobile') { if (page === 'sched') renderMobileSched(); }
   if (!operator) openLogin(true);
 }
@@ -2064,6 +2104,7 @@ function logAudit(action, detail, meta) {
   auditLog.push(e);
   if (auditLog.length > AUDIT_MAX) auditLog = auditLog.slice(-AUDIT_MAX);
   saveAudit();
+  cloudNoteAudit(e);
   updateAuditBadge();
   if (page === 'audit') renderAudit();
 }
@@ -2143,7 +2184,7 @@ function mergeAudit(list) {
   const ids = new Set(auditLog.map(e => e.id));
   let added = 0;
   for (const x of list) { const e = sanitizeAudit(x); if (e && !ids.has(e.id)) { ids.add(e.id); auditLog.push(e); added++; } }
-  if (added) { auditLog.sort((a, b) => a.timestamp.localeCompare(b.timestamp)); if (auditLog.length > AUDIT_MAX) auditLog = auditLog.slice(-AUDIT_MAX); saveAudit(); }
+  if (added) { auditLog.sort((a, b) => a.timestamp.localeCompare(b.timestamp)); if (auditLog.length > AUDIT_MAX) auditLog = auditLog.slice(-AUDIT_MAX); saveAudit(); for (const a of list || []) { const sa = sanitizeAudit(a); if (sa && !cloud.auditPending.some(x => x.id === sa.id)) cloud.auditPending.push(sa); } cloudScheduleSave(); }
   return added;
 }
 
@@ -2489,7 +2530,579 @@ function renderAuditCards() {
 }
 
 /* 測試用 */
-window.__shift = { abOf, dutyShift, checkRule, csvEscape, getData: () => data, getCfg: () => cfg, expectedList, actualCount, overtimeStats, personStats, complianceErrors, undo, redo };
+
+/* ===================== ☁️ Google Sheets 雲端同步（多人共用） ===================== */
+const CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbzIUk0YPvQ4KYa4z2taWVbdnWBx9-hyed6teUz2tUgiGt8jHN2kVCtzUM5Q__bgBVOP/exec';
+const CLOUD_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1YRvc2ej7sis-eJsbIyJ-2yPLJPgUG_k_X9Pvu9hJAr8/edit';
+const CLOUD_META_KEY = 'shiftScheduler.cloud.meta.v1';
+const CLOUD_URL_KEY = 'shiftScheduler.cloud.url';
+const CLOUD_PASS_KEY = 'shiftScheduler.cloud.passcode';
+const CLOUD_POLL_MS = 30000;
+const CLOUD_DEBOUNCE_MS = 700;
+
+const cloud = {
+  url: CLOUD_API_URL,
+  passcode: '',
+  version: null,          // 最後一次與雲端一致的版本
+  baseConfig: null,       // 雲端快照（三方合併共同祖先）
+  baseMonths: {},
+  knownMonths: [],        // 曾從雲端取得的月份
+  dirtyMonths: [],
+  configDirty: false,
+  auditPending: [],
+  allowClear: [],
+  status: 'init',
+  loaded: false,          // 是否成功從雲端載入過
+  locked: false,          // 等待通行碼
+  inFlight: false,
+  loading: false,
+  applying: false,
+  timer: null,
+  pollTimer: null,
+  chain: Promise.resolve(),
+  rev: 0,
+  retry: 0,
+  passWaiters: []
+};
+
+function cloudClone(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
+function stableStr(v) {
+  if (Array.isArray(v)) return '[' + v.map(stableStr).join(',') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stableStr(v[k])).join(',') + '}';
+  return JSON.stringify(v === undefined ? null : v);
+}
+function cloudConfigOf(c) {
+  return { version: 3, roster: cloudClone(c.roster), otCap: { Recipe: c.otCap.Recipe, Inform: c.otCap.Inform, Review: c.otCap.Review }, personMonthCap: c.personMonthCap, anchor: c.anchor, dnSwap: !!c.dnSwap };
+}
+function isEmptyMonthData(m) {
+  if (!m || !m.shifts) return true;
+  for (const dn of DNS) for (const g of GROUPS) {
+    const c = m.shifts[dn.key] && m.shifts[dn.key][g];
+    if (c && (Object.keys(c.leaves || {}).length || Object.keys(c.overtime || {}).length)) return false;
+  }
+  return true;
+}
+function readLocalMonth(mk) {
+  try { const s = localStorage.getItem(MONTH_PREFIX + mk); return s ? sanitizeMonthFor(JSON.parse(s), mk) : emptyMonth(); }
+  catch (e) { return emptyMonth(); }
+}
+function writeLocalMonth(mk, m) {
+  try {
+    if (isEmptyMonthData(m)) localStorage.removeItem(MONTH_PREFIX + mk);
+    else localStorage.setItem(MONTH_PREFIX + mk, JSON.stringify(m));
+  } catch (e) {}
+}
+function localMonth(mk) { return mk === monthKey && data ? sanitizeMonthFor(data, mk) : readLocalMonth(mk); }
+
+/* ---------- 設定讀取 ---------- */
+function loadCloudPrefs() {
+  try { const u = localStorage.getItem(CLOUD_URL_KEY); if (u && /^https:\/\/script\.google\.com\//.test(u)) cloud.url = u; } catch (e) {}
+  try { cloud.passcode = sessionStorage.getItem(CLOUD_PASS_KEY) || localStorage.getItem(CLOUD_PASS_KEY) || ''; } catch (e) { cloud.passcode = ''; }
+  try {
+    const m = JSON.parse(localStorage.getItem(CLOUD_META_KEY) || 'null');
+    if (m && typeof m === 'object' && m.url === cloud.url) {
+      cloud.version = Number.isFinite(m.version) ? m.version : null;
+      cloud.baseConfig = m.baseConfig ? sanitizeConfig(m.baseConfig) : null;
+      cloud.baseMonths = {};
+      if (m.baseMonths && typeof m.baseMonths === 'object') for (const k in m.baseMonths) if (parseMonth(k)) cloud.baseMonths[k] = sanitizeMonthFor(m.baseMonths[k], k);
+      cloud.knownMonths = Array.isArray(m.knownMonths) ? m.knownMonths.filter(k => parseMonth(k)) : [];
+      cloud.dirtyMonths = Array.isArray(m.dirtyMonths) ? m.dirtyMonths.filter(k => parseMonth(k)) : [];
+      cloud.configDirty = !!m.configDirty;
+      cloud.auditPending = Array.isArray(m.auditPending) ? m.auditPending.map(sanitizeAudit).filter(Boolean) : [];
+      cloud.allowClear = Array.isArray(m.allowClear) ? m.allowClear.filter(k => parseMonth(k)) : [];
+    }
+  } catch (e) {}
+}
+function persistCloudMeta() {
+  try {
+    localStorage.setItem(CLOUD_META_KEY, JSON.stringify({
+      url: cloud.url, version: cloud.version, baseConfig: cloud.baseConfig, baseMonths: cloud.baseMonths,
+      knownMonths: cloud.knownMonths, dirtyMonths: cloud.dirtyMonths, configDirty: cloud.configDirty,
+      auditPending: cloud.auditPending, allowClear: cloud.allowClear
+    }));
+  } catch (e) {}
+}
+function cloudHasPending() { return cloud.dirtyMonths.length > 0 || cloud.configDirty || cloud.auditPending.length > 0; }
+function cloudAddDirty(mk) { if (parseMonth(mk) && !cloud.dirtyMonths.includes(mk)) cloud.dirtyMonths.push(mk); }
+
+/* ---------- 狀態徽章 ---------- */
+function setCloudStatus(kind, text) {
+  cloud.status = kind;
+  const b = $('cloudBadge');
+  if (b) { b.textContent = text; b.className = 'cloud-badge st-' + kind; b.title = text; }
+  const s = $('cloudSettingsState');
+  if (s) s.textContent = text;
+}
+function refreshCloudBadge() {
+  if (cloud.locked) return setCloudStatus('lock', '🔒 需要群組通行碼');
+  if (cloud.inFlight) return setCloudStatus('saving', '🔄 雲端同步中...');
+  if (cloud.status === 'offline') return setCloudStatus('offline', '⚠️ 離線暫存（待重新同步）');
+  if (cloud.loaded && cloud.version != null) {
+    if (cloudHasPending()) return setCloudStatus('pending', '🕒 有變更待同步 (v' + cloud.version + ')');
+    return setCloudStatus('ok', '☁️ 雲端已同步 (v' + cloud.version + ')');
+  }
+  setCloudStatus('init', '☁️ 連線雲端中...');
+}
+
+/* ---------- 網路 ---------- */
+async function cloudFetchJson(url, opts) {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const to = setTimeout(() => { if (ctrl) ctrl.abort(); }, 45000);
+  try {
+    const res = await fetch(url, Object.assign({ cache: 'no-store', redirect: 'follow', signal: ctrl ? ctrl.signal : undefined }, opts || {}));
+    const text = await res.text();
+    try { return JSON.parse(text); }
+    catch (e) { const err = new Error('雲端回應格式錯誤（HTTP ' + res.status + '）'); err.badResponse = true; throw err; }
+  } finally { clearTimeout(to); }
+}
+function cloudGet(params) {
+  const q = new URLSearchParams(params);
+  if (cloud.passcode) q.set('passcode', cloud.passcode);
+  q.set('_', String(Date.now()));
+  return cloudFetchJson(cloud.url + (cloud.url.includes('?') ? '&' : '?') + q.toString(), { method: 'GET' });
+}
+function cloudPost(body) {
+  const b = Object.assign({}, body);
+  if (cloud.passcode) b.passcode = cloud.passcode;
+  return cloudFetchJson(cloud.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(b) });
+}
+
+/* ---------- 通行碼 ---------- */
+function askPasscode(msg) {
+  cloud.locked = true;
+  refreshCloudBadge();
+  const dlg = $('passDlg');
+  if (msg) $('passMsg').textContent = msg;
+  if (!dlg.open) {
+    $('passInput').value = '';
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    setTimeout(() => $('passInput').focus(), 50);
+  }
+  return new Promise(resolve => cloud.passWaiters.push(resolve));
+}
+function closePasscode() {
+  const dlg = $('passDlg');
+  if (dlg.open && typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
+}
+async function submitPasscode() {
+  const v = String($('passInput').value || '').trim();
+  if (!v) { $('passMsg').textContent = '請輸入群組通行碼'; return; }
+  $('passMsg').textContent = '驗證中…';
+  const prev = cloud.passcode;
+  cloud.passcode = v;
+  try {
+    const r = await cloudGet({ action: 'ping' });
+    if (r && r.ok && r.authorized) {
+      try { sessionStorage.setItem(CLOUD_PASS_KEY, v); localStorage.setItem(CLOUD_PASS_KEY, v); } catch (e) {}
+      cloud.locked = false;
+      $('passMsg').textContent = '';
+      closePasscode();
+      const ws = cloud.passWaiters; cloud.passWaiters = [];
+      ws.forEach(fn => fn(true));
+      return;
+    }
+    cloud.passcode = prev;
+    $('passMsg').textContent = '通行碼錯誤，請再試一次';
+  } catch (e) {
+    cloud.passcode = prev;
+    $('passMsg').textContent = '無法連線雲端，請確認網路後再試';
+  }
+}
+
+/* ---------- 套用雲端資料 ---------- */
+function rerenderAll() {
+  invalidateCache(); statsCache = null;
+  renderSched();
+  if (page === 'roster') renderRoster();
+  if (page === 'hours') renderHoursPanel();
+  if (page === 'audit') renderAudit();
+  updateAuditBadge();
+}
+function anyDialogOpen() { return !!document.querySelector('dialog[open]'); }
+
+// 以雲端內容更新本機；preserveDirty=true 時保留尚未同步的本機修改
+function applyCloudSnapshot(res, preserveDirty) {
+  if (!res || !res.data) return;
+  cloud.applying = true;
+  try {
+    const d = res.data;
+    const serverCfg = sanitizeConfig(res.config || { roster: d.roster, otCap: d.settings && d.settings.otCap, personMonthCap: d.settings && d.settings.personMonthCap, anchor: d.settings && d.settings.anchorDate, dnSwap: d.settings && d.settings.dnSwap });
+    const serverMonths = {};
+    const sm = d.months && typeof d.months === 'object' ? d.months : {};
+    for (const k in sm) if (parseMonth(k)) serverMonths[k] = sanitizeMonthFor(sm[k], k);
+    const returned = Object.keys(serverMonths);
+    // 伺服器完整回傳所有月份時，未列出的已知月份代表已被清空
+    const full = res._fullMonths === true;
+
+    if (!(preserveDirty && cloud.configDirty)) cfg = sanitizeConfig(serverCfg);
+    cloud.baseConfig = cloudClone(cloudConfigOf(serverCfg));
+
+    const keys = new Set([...returned, ...cloud.knownMonths, ...cloud.dirtyMonths, monthKey]);
+    for (const mk of keys) {
+      const dirty = preserveDirty && cloud.dirtyMonths.includes(mk);
+      let srv;
+      if (serverMonths[mk]) srv = serverMonths[mk];
+      else if (full || mkAround(mk)) srv = emptyMonth();
+      else srv = cloud.baseMonths[mk] || readLocalMonth(mk);
+      if (!dirty) writeLocalMonth(mk, srv);
+      cloud.baseMonths[mk] = cloudClone(srv);
+    }
+    cloud.knownMonths = [...new Set([...cloud.knownMonths, ...returned, monthKey, shiftMonthKey(monthKey, -1), shiftMonthKey(monthKey, 1)])].filter(k => parseMonth(k));
+    if (!(preserveDirty && cloud.dirtyMonths.includes(monthKey))) data = readLocalMonth(monthKey);
+    if (Array.isArray(d.auditLog)) {
+      const pend = preserveDirty ? cloud.auditPending : [];
+      const ids = new Set(d.auditLog.map(a => a && a.id));
+      auditLog = d.auditLog.map(sanitizeAudit).filter(Boolean).concat(pend.filter(a => !ids.has(a.id)));
+      auditLog.sort((a, b) => String(a.timestamp).localeCompare(String(b.timestamp)));
+      if (auditLog.length > AUDIT_MAX) auditLog = auditLog.slice(-AUDIT_MAX);
+      saveAudit();
+    }
+    try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+    cloud.version = Number(res.version);
+    cloud.loaded = true;
+  } finally { cloud.applying = false; }
+  persistCloudMeta();
+  rerenderAll();
+}
+function mkAround(mk) {
+  return mk === monthKey || mk === shiftMonthKey(monthKey, -1) || mk === shiftMonthKey(monthKey, 1);
+}
+
+/* ---------- 載入 ---------- */
+async function cloudLoad(opts) {
+  opts = opts || {};
+  if (cloud.loading) return false;
+  cloud.loading = true;
+  if (!opts.silent) setCloudStatus('saving', '🔄 雲端同步中...');
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      let res;
+      try { res = await cloudGet({ action: 'load', month: monthKey }); }
+      catch (e) {
+        if (opts.silent && cloud.loaded) return false;
+        setCloudStatus('offline', '⚠️ 離線暫存（待重新同步）');
+        return false;
+      }
+      if (res && res.ok === false && res.error === 'PASSCODE_REQUIRED') {
+        await askPasscode(cloud.passcode ? '通行碼已變更或錯誤，請重新輸入群組通行碼' : '');
+        continue;
+      }
+      if (res && res.ok === false && res.error === 'LOCK_TIMEOUT') { await new Promise(r => setTimeout(r, 1500)); continue; }
+      if (!res || !res.ok) {
+        setCloudStatus('offline', '⚠️ 雲端回應異常（待重新同步）');
+        return false;
+      }
+      // 若目前有對話框開啟或正在輸入，延後套用遠端更新，避免打斷操作
+      if (opts.silent && (anyDialogOpen() || cloudHasPending() || cloud.inFlight)) return false;
+      applyCloudSnapshot(res, cloudHasPending());
+      refreshCloudBadge();
+      if (!opts.silent && opts.announce) toast('☁️ 已載入最新雲端班表 (v' + cloud.version + ')');
+      return true;
+    }
+    setCloudStatus('offline', '⚠️ 雲端忙碌中（待重新同步）');
+    return false;
+  } finally { cloud.loading = false; }
+}
+
+/* ---------- 變更通知（由 saveMonth / saveConfig / logAudit 呼叫） ---------- */
+function cloudNoteMonthSaved() {
+  if (cloud.applying) return;
+  cloudAddDirty(monthKey);
+  if (isEmptyMonthData(data) && !isEmptyMonthData(cloud.baseMonths[monthKey])) { if (!cloud.allowClear.includes(monthKey)) cloud.allowClear.push(monthKey); }
+  cloudScheduleSave();
+}
+function cloudNoteConfigSaved() {
+  if (cloud.applying) return;
+  cloud.configDirty = true;
+  cloudScheduleSave();
+}
+function cloudNoteAudit(entry) {
+  if (cloud.applying) return;
+  if (entry && !cloud.auditPending.some(a => a.id === entry.id)) cloud.auditPending.push(cloudClone(entry));
+  cloudScheduleSave();
+}
+function cloudNoteMonthWritten(mk) {
+  if (cloud.applying) return;
+  cloudAddDirty(mk);
+  const m = readLocalMonth(mk);
+  if (isEmptyMonthData(m) && !isEmptyMonthData(cloud.baseMonths[mk]) && !cloud.allowClear.includes(mk)) cloud.allowClear.push(mk);
+}
+function cloudScheduleSave(delay) {
+  cloud.rev++;
+  persistCloudMeta();
+  refreshCloudBadge();
+  clearTimeout(cloud.timer);
+  cloud.timer = setTimeout(() => { cloudFlush(); }, delay == null ? CLOUD_DEBOUNCE_MS : delay);
+}
+function cloudFlush() {
+  clearTimeout(cloud.timer);
+  cloud.chain = cloud.chain.then(() => cloudSaveOnce()).catch(e => { console.warn('cloud save error', e); });
+  return cloud.chain;
+}
+
+/* ---------- 三方合併（與 Code.gs 相同邏輯，用於同步期間的本機新修改） ---------- */
+function merge3Month(mk, base, srv, loc) {
+  const out = emptyMonth();
+  for (const dn of DNS) for (const g of GROUPS) for (const kind of ['leaves', 'overtime']) {
+    const n = daysInMonth(mk);
+    for (let d = 1; d <= n; d++) {
+      const bV = (base && base.shifts[dn.key][g][kind][d]) || [];
+      const sV = (srv && srv.shifts[dn.key][g][kind][d]) || [];
+      const lV = (loc && loc.shifts[dn.key][g][kind][d]) || [];
+      let pick = lV;
+      if (stableStr(lV) !== stableStr(sV)) {
+        if (stableStr(lV) === stableStr(bV)) pick = sV;
+        else if (stableStr(sV) !== stableStr(bV)) pick = sV; // 同格衝突：以雲端為準
+      }
+      if (pick.length) out.shifts[dn.key][g][kind][d] = cloudClone(pick);
+    }
+  }
+  return out;
+}
+function merge3Config(base, srv, loc) {
+  const out = sanitizeConfig(srv);
+  const b = base || srv;
+  for (const g of GROUPS) for (const s of SHIFTS) {
+    const bL = b.roster[g][s], sL = srv.roster[g][s], lL = loc.roster[g][s];
+    if (stableStr(lL) !== stableStr(bL) && stableStr(sL) === stableStr(bL)) out.roster[g][s] = cloudClone(lL);
+  }
+  for (const g of GROUPS) if (loc.otCap[g] !== b.otCap[g] && srv.otCap[g] === b.otCap[g]) out.otCap[g] = loc.otCap[g];
+  if (loc.personMonthCap !== b.personMonthCap && srv.personMonthCap === b.personMonthCap) out.personMonthCap = loc.personMonthCap;
+  if (loc.anchor !== b.anchor && srv.anchor === b.anchor) out.anchor = loc.anchor;
+  if (!!loc.dnSwap !== !!b.dnSwap && !!srv.dnSwap === !!b.dnSwap) out.dnSwap = !!loc.dnSwap;
+  return out;
+}
+
+/* ---------- 存檔（序列化佇列） ---------- */
+async function cloudSaveOnce() {
+  if (cloud.locked) return;
+  if (!cloudHasPending()) { refreshCloudBadge(); return; }
+  if (!cloud.loaded || cloud.version == null || !cloud.baseConfig) {
+    // 尚未取得雲端基準：先載入，避免用不明基準覆蓋他人資料
+    const ok = await cloudLoadForPending();
+    if (!ok) return;
+    if (!cloudHasPending()) { refreshCloudBadge(); return; }
+  }
+  const sentRev = cloud.rev;
+  const sentMonths = {};
+  const sentBaseMonths = {};
+  for (const mk of cloud.dirtyMonths) {
+    sentMonths[mk] = localMonth(mk);
+    sentBaseMonths[mk] = cloudClone(cloud.baseMonths[mk] || emptyMonth());
+  }
+  const sentCfg = cloudConfigOf(cfg);
+  const sentBaseCfg = cloudClone(cloud.baseConfig);
+  const sentAudit = cloud.auditPending.slice();
+  const sentDirty = cloud.dirtyMonths.slice();
+  const sentClear = cloud.allowClear.filter(mk => sentDirty.includes(mk) && isEmptyMonthData(sentMonths[mk]));
+  const body = {
+    action: 'save', operator: operator || '（未登入）', baseVersion: cloud.version,
+    config: sentCfg, baseConfig: sentBaseCfg,
+    months: sentMonths, baseMonths: sentBaseMonths,
+    auditAppend: sentAudit,
+    month: monthKey, returnAllMonths: true
+  };
+  if (sentClear.length) body.allowClearMonth = true;
+  cloud.inFlight = true;
+  setCloudStatus('saving', '🔄 雲端同步中...');
+  let res = null, netErr = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try { res = await cloudPost(body); netErr = null; }
+    catch (e) { netErr = e; res = null; }
+    if (res && res.ok === false && res.error === 'LOCK_TIMEOUT') { await new Promise(r => setTimeout(r, 1500 + attempt * 1500)); continue; }
+    break;
+  }
+  cloud.inFlight = false;
+
+  if (!res) {
+    setCloudStatus('offline', '⚠️ 離線暫存（待重新同步）');
+    persistCloudMeta();
+    scheduleRetry();
+    return;
+  }
+  if (res.ok === false && res.error === 'PASSCODE_REQUIRED') {
+    persistCloudMeta();
+    askPasscode('請輸入群組通行碼以同步您的變更').then(() => cloudFlush());
+    return;
+  }
+  if (res.ok === false && res.error === 'VERSION_CONFLICT') {
+    const detail = Array.isArray(res.conflicts) ? res.conflicts.map(c => c.detail).filter(Boolean).slice(0, 8).join('\n') : '';
+    // 捨棄本次衝突的本機修改，改採雲端最新資料
+    cloud.dirtyMonths = cloud.dirtyMonths.filter(mk => !sentDirty.includes(mk));
+    if (cloud.rev === sentRev) cloud.configDirty = false;
+    cloud.auditPending = cloud.auditPending.filter(a => !sentAudit.some(s => s.id === a.id));
+    cloud.allowClear = [];
+    if (res.data) { res._fullMonths = true; applyCloudSnapshot(res, cloudHasPending()); }
+    cloud.version = Number(res.serverVersion != null ? res.serverVersion : res.version);
+    persistCloudMeta();
+    refreshCloudBadge();
+    alert('⚠️ 偵測到多人同時修改同一格，已重新載入最新雲端班表，請確認後再操作' + (detail ? '\n\n衝突位置：\n' + detail : ''));
+    if (cloudHasPending()) cloudScheduleSave(300);
+    return;
+  }
+  if (!res.ok) {
+    setCloudStatus('offline', '⚠️ 雲端同步失敗（' + (res.error || '未知錯誤') + '），待重新同步');
+    persistCloudMeta();
+    return;
+  }
+  // 成功
+  cloud.retry = 0;
+  const changedDuring = cloud.rev !== sentRev;
+  const respMonths = {};
+  const rm = res.data && res.data.months && typeof res.data.months === 'object' ? res.data.months : {};
+  for (const k in rm) if (parseMonth(k)) respMonths[k] = sanitizeMonthFor(rm[k], k);
+  const respCfg = sanitizeConfig(res.config || sentCfg);
+
+  // 已送出的項目視為完成
+  cloud.dirtyMonths = cloud.dirtyMonths.filter(mk => !(sentDirty.includes(mk) && stableStr(localMonth(mk)) === stableStr(sentMonths[mk])));
+  // 同步期間又被改動的月份仍保留 dirty
+  for (const mk of sentDirty) if (stableStr(localMonth(mk)) !== stableStr(sentMonths[mk])) cloudAddDirty(mk);
+  if (stableStr(cloudConfigOf(cfg)) === stableStr(sentCfg)) cloud.configDirty = false; else cloud.configDirty = true;
+  cloud.auditPending = cloud.auditPending.filter(a => !sentAudit.some(s => s.id === a.id));
+  cloud.allowClear = cloud.allowClear.filter(mk => cloud.dirtyMonths.includes(mk));
+
+  cloud.applying = true;
+  try {
+    // 設定
+    if (!cloud.configDirty) cfg = sanitizeConfig(respCfg);
+    else cfg = merge3Config(sentCfg, respCfg, cloudConfigOf(cfg));
+    cloud.baseConfig = cloudClone(cloudConfigOf(respCfg));
+    try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+    // 月份（回應帶回全部月份）
+    const keys = new Set([...Object.keys(respMonths), ...cloud.knownMonths, ...cloud.dirtyMonths, monthKey]);
+    const respFull = Object.keys(respMonths).length > 0 || !cloud.knownMonths.some(mk => !isEmptyMonthData(cloud.baseMonths[mk]));
+    for (const mk of keys) {
+      const srv = respMonths[mk] || (respFull ? emptyMonth() : (cloud.baseMonths[mk] || emptyMonth()));
+      cloud.baseMonths[mk] = cloudClone(srv);
+      if (cloud.dirtyMonths.includes(mk)) {
+        const merged = merge3Month(mk, sentMonths[mk] || cloud.baseMonths[mk], srv, localMonth(mk));
+        if (mk === monthKey) data = merged;
+        writeLocalMonth(mk, merged);
+      } else {
+        if (mk === monthKey) data = cloudClone(srv); else writeLocalMonth(mk, srv);
+        if (mk === monthKey) writeLocalMonth(mk, srv);
+      }
+    }
+    cloud.knownMonths = [...new Set([...cloud.knownMonths, ...Object.keys(respMonths)])];
+    if (res.data && Array.isArray(res.data.auditLog)) {
+      const ids = new Set(res.data.auditLog.map(a => a && a.id));
+      auditLog = res.data.auditLog.map(sanitizeAudit).filter(Boolean).concat(cloud.auditPending.filter(a => !ids.has(a.id)));
+      auditLog.sort((a, b) => String(a.timestamp).localeCompare(String(b.timestamp)));
+      if (auditLog.length > AUDIT_MAX) auditLog = auditLog.slice(-AUDIT_MAX);
+      saveAudit();
+    }
+    cloud.version = Number(res.version);
+    cloud.loaded = true;
+  } finally { cloud.applying = false; }
+  persistCloudMeta();
+  rerenderAll();
+  refreshCloudBadge();
+  if (cloudHasPending()) cloudScheduleSave(changedDuring ? 300 : 800);
+}
+
+// 有待同步變更但尚未載入雲端基準時：取得雲端資料作為 base，並把本機待同步修改三方合併到雲端之上
+async function cloudLoadForPending() {
+  let res;
+  try { res = await cloudGet({ action: 'load', month: monthKey }); }
+  catch (e) { setCloudStatus('offline', '⚠️ 離線暫存（待重新同步）'); scheduleRetry(); return false; }
+  if (res && res.ok === false && res.error === 'PASSCODE_REQUIRED') { askPasscode('').then(() => cloudFlush()); return false; }
+  if (!res || !res.ok) { setCloudStatus('offline', '⚠️ 雲端回應異常（待重新同步）'); return false; }
+  const localCfg = cloudConfigOf(cfg);
+  const localMonths = {};
+  for (const mk of cloud.dirtyMonths) localMonths[mk] = localMonth(mk);
+  const hadBase = !!cloud.baseConfig && cloud.version != null;
+  const oldBaseCfg = cloud.baseConfig, oldBaseMonths = cloud.baseMonths;
+  // 先套用雲端
+  const dirtyBackup = { m: cloud.dirtyMonths.slice(), c: cloud.configDirty };
+  cloud.dirtyMonths = []; cloud.configDirty = false;
+  applyCloudSnapshot(res, false); // load 只回傳前後月，不可視為完整月份清單
+  cloud.dirtyMonths = dirtyBackup.m; cloud.configDirty = dirtyBackup.c;
+  // 再把本機修改疊回（以舊 base 判斷本機改了什麼；沒有舊 base 時以雲端為 base，本機內容直接視為修改）
+  cloud.applying = true;
+  try {
+    if (cloud.configDirty) {
+      cfg = hadBase ? merge3Config(oldBaseCfg, cloudConfigOf(cfg), localCfg) : sanitizeConfig(localCfg);
+      try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+    }
+    for (const mk of cloud.dirtyMonths) {
+      const srv = localMonth(mk);
+      const base = hadBase ? (oldBaseMonths[mk] || emptyMonth()) : srv;
+      const merged = hadBase ? merge3Month(mk, base, srv, localMonths[mk]) : localMonths[mk];
+      if (mk === monthKey) data = cloudClone(merged);
+      writeLocalMonth(mk, merged);
+    }
+  } finally { cloud.applying = false; }
+  persistCloudMeta();
+  rerenderAll();
+  return true;
+}
+
+function scheduleRetry() {
+  cloud.retry = Math.min(cloud.retry + 1, 6);
+  const wait = Math.min(60000, 5000 * Math.pow(2, cloud.retry - 1));
+  clearTimeout(cloud.retryTimer);
+  cloud.retryTimer = setTimeout(() => { if (cloudHasPending() && !cloud.locked) cloudFlush(); else if (!cloud.loaded) cloudLoad({ silent: true }); }, wait);
+}
+
+/* ---------- 自動更新 ---------- */
+async function cloudPoll() {
+  if (document.visibilityState !== 'visible' || cloud.locked || cloud.inFlight || cloud.loading || cloudHasPending() || anyDialogOpen()) return;
+  try {
+    const r = await cloudGet({ action: 'ping' });
+    if (!r || !r.ok) return;
+    if (r.requiresPasscode && !r.authorized) { askPasscode('').then(() => cloudLoad()); return; }
+    if (r.version != null && cloud.version != null && Number(r.version) > Number(cloud.version)) {
+      const before = cloud.version;
+      const ok = await cloudLoad({ silent: true });
+      if (ok && cloud.version !== before) toast('☁️ 已同步其他同仁的最新變更 (v' + cloud.version + ')');
+    } else if (!cloud.loaded) {
+      await cloudLoad({ silent: true });
+    } else if (cloud.status === 'offline') refreshCloudBadge();
+  } catch (e) { /* 靜默 */ }
+}
+
+async function cloudManualSync() {
+  if (cloudHasPending()) { await cloudFlush(); if (cloudHasPending()) return; }
+  await cloudLoad({ announce: true });
+}
+
+/* ---------- 初始化與事件 ---------- */
+function initCloudUi() {
+  $('passOk').addEventListener('click', submitPasscode);
+  $('passInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitPasscode(); } });
+  $('passDlg').addEventListener('cancel', e => { e.preventDefault(); });
+  $('btnCloudSync').addEventListener('click', cloudManualSync);
+  $('cloudApiInput').value = cloud.url;
+  $('cloudSheetLink').href = CLOUD_SHEET_URL;
+  $('btnCloudSaveUrl').addEventListener('click', () => {
+    const v = String($('cloudApiInput').value || '').trim();
+    if (v && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v)) { toast('⚠ 請輸入有效的 Apps Script 網頁應用程式網址（https://script.google.com/macros/s/…/exec）'); return; }
+    try { if (!v || v === CLOUD_API_URL) localStorage.removeItem(CLOUD_URL_KEY); else localStorage.setItem(CLOUD_URL_KEY, v); localStorage.removeItem(CLOUD_META_KEY); } catch (e) {}
+    toast('已更新雲端同步網址，重新載入中…');
+    setTimeout(() => location.reload(), 600);
+  });
+  $('btnCloudResetUrl').addEventListener('click', () => { $('cloudApiInput').value = CLOUD_API_URL; $('btnCloudSaveUrl').click(); });
+  window.addEventListener('online', () => { if (cloudHasPending()) cloudFlush(); else cloudLoad({ silent: true }); });
+  window.addEventListener('beforeunload', e => { if (cloudHasPending() || cloud.inFlight) { e.preventDefault(); e.returnValue = ''; } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') cloudPoll(); });
+  cloud.pollTimer = setInterval(cloudPoll, CLOUD_POLL_MS);
+}
+async function startCloud() {
+  loadCloudPrefs();
+  initCloudUi();
+  refreshCloudBadge();
+  if (cloudHasPending()) await cloudFlush();
+  else await cloudLoad();
+  refreshCloudBadge();
+}
+
+async function cloudOnMonthSwitch() {
+  if (cloud.locked) return;
+  if (cloudHasPending()) { await cloudFlush(); }
+  if (!cloudHasPending()) await cloudLoad({ silent: false });
+}
+
+window.__shift = { cloud, cloudFlush, cloudLoad, cloudPoll, abOf, dutyShift, checkRule, csvEscape, getData: () => data, getCfg: () => cfg, expectedList, actualCount, overtimeStats, personStats, complianceErrors, undo, redo };
 </script>
 </body>
 </html>
