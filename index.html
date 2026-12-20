@@ -465,6 +465,8 @@ body.mode-mobile .pool-entry{flex-direction:column;align-items:stretch}
 .sk-badge.sk-new{background:#ffedd5;color:#9a3412;border:1px solid #fdba74}
 .tool-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid #cbd5e1;background:#fff;color:#475569;cursor:pointer;min-height:26px}
 .tool-pill.on{background:#0f766e;color:#fff;border-color:#0f766e}
+.snap-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;white-space:nowrap}
+.snap-pill[hidden]{display:none}
 .tool-tag{display:inline-block;padding:1px 6px;border-radius:6px;font-size:11px;font-weight:700;background:#ccfbf1;color:#115e59;margin:1px 2px}
 .tool-tag.miss{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
 .health-warn{display:block;margin-top:3px;padding:2px 5px;border-radius:5px;font-size:10px;font-weight:700;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;line-height:1.3;text-align:left}
@@ -635,6 +637,7 @@ body.mode-mobile .p2-person-controls{width:100%}
   <div class="row">
     <label for="monthPicker">選擇年月：</label>
     <input type="month" id="monthPicker">
+    <span id="rosterSnapBadge" class="snap-pill" hidden title="此月份已鎖定歷史名單快照，不受後續人員設定改動影響">📸 已鎖定當月名單快照</span>
     <label>班別切換：</label>
     <div class="seg dn" id="dnSeg">
       <button type="button" data-dn="day">☀️ 日班 07:20–19:20 (DA/DB)</button>
@@ -655,6 +658,7 @@ body.mode-mobile .p2-person-controls{width:100%}
     <button type="button" id="btnOnDutyBoard" title="管理員／組長專用：檢視今日日班＋夜班實際在場人員、戰力分布、Recipe 機台覆蓋與一鍵複製交接文字">📋 當班人員一覽表</button>
     <button type="button" id="btnLeadNotes" title="組長註記、遲到與臨時請假懲罰管理">📝 組長註記<span id="leadNotesBadge"></span></button>
     <button type="button" id="btnUnlockHistory" title="管理員／組長專用：填寫原因解鎖歷史鎖帳日期">🔓 解鎖歷史班表</button>
+    <button type="button" id="btnRosterSnap" hidden title="管理員專用：凍結、更新或解除當月名單快照">📸 凍結本月名單</button>
     <button type="button" class="tool-secondary" id="btnCsv">匯出 CSV</button>
     <button type="button" class="tool-secondary" id="btnCopy">一鍵複製彙整文字</button>
     <button type="button" class="tool-secondary" id="btnJson">匯出 JSON</button>
@@ -1065,6 +1069,15 @@ body.mode-mobile .p2-person-controls{width:100%}
     <button type="button" class="primary" id="unlockHistOk">確認解鎖並記帳</button>
   </div>
 </dialog>
+<dialog id="snapDlg">
+  <h3 id="snapDlgTitle">📸 名單快照管理</h3>
+  <p id="snapDlgDesc" class="hint"></p>
+  <div class="dlg-actions" style="flex-wrap:wrap">
+    <button type="button" id="snapDlgCancel">取消</button>
+    <button type="button" class="danger" id="snapDlgUnfreeze">🔓 解除快照（改用即時名單）</button>
+    <button type="button" class="primary" id="snapDlgRefresh">🔄 以最新名單更新快照</button>
+  </div>
+</dialog>
 <script>
 'use strict';
 /* ===================== 國定假日（2026–2027） ===================== */
@@ -1225,16 +1238,55 @@ function loadConfig() {
   try { const s = localStorage.getItem(CFG_KEY); return sanitizeConfig(s ? JSON.parse(s) : null); }
   catch (e) { return emptyConfig(); }
 }
-function saveConfig() {
+let prevLiveRoster = null;
+function emptyRoster() {
+  const r = {};
+  for (const g of GROUPS) { r[g] = {}; for (const s of SHIFTS) r[g][s] = []; }
+  return r;
+}
+function sanitizeRoster(raw) {
+  const r = emptyRoster();
+  if (!raw || typeof raw !== 'object') return r;
+  for (const g of GROUPS) for (const s of SHIFTS) {
+    const arr = raw[g] && Array.isArray(raw[g][s]) ? raw[g][s] : [];
+    for (const nm of arr) { const c = cleanName(nm); if (c && !r[g][s].some(x => sameName(x, c))) r[g][s].push(c); }
+  }
+  return r;
+}
+function cloneRoster(r) { return sanitizeRoster(r); }
+function rostersEqual(a, b) {
+  if (!a || !b) return false;
+  for (const g of GROUPS) for (const s of SHIFTS) {
+    const x = (a[g] && a[g][s]) || [], y = (b[g] && b[g][s]) || [];
+    if (x.length !== y.length) return false;
+    for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return false;
+  }
+  return true;
+}
+function rosterHasAnyIn(r) { return !!r && GROUPS.some(g => SHIFTS.some(s => r[g] && r[g][s] && r[g][s].length)); }
+function hasRosterSnapshot(mk) {
+  const k = mk || monthKey;
+  return !!(p2Meta.rosterSnapshots && rosterHasAnyIn(p2Meta.rosterSnapshots[k]));
+}
+function rosterForMonth(mk) {
+  const k = mk || monthKey;
+  return hasRosterSnapshot(k) ? p2Meta.rosterSnapshots[k] : cfg.roster;
+}
+function saveConfig(opts) {
+  if (!(opts && opts.skipAutoFreeze) && prevLiveRoster && rosterHasAnyIn(prevLiveRoster) && !rostersEqual(prevLiveRoster, cfg.roster)) {
+    autoFreezePastMonths(prevLiveRoster);
+  }
+  prevLiveRoster = cloneRoster(cfg.roster);
   cloudNoteConfigSaved();
   try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); $('rosterState').textContent = '已儲存 ' + new Date().toLocaleTimeString('zh-TW', { hour12: false }); }
   catch (e) { $('rosterState').textContent = '⚠ 無法寫入本機儲存空間'; }
 }
-function rosterHasAny() { return GROUPS.some(g => SHIFTS.some(s => cfg.roster[g][s].length)); }
-function rosterOf(g, s) { return cfg.roster[g][s]; }
-function groupMembers(g) {
+function rosterHasAny(mk) { return rosterHasAnyIn(rosterForMonth(mk)); }
+function rosterOf(g, s, mk) { return rosterForMonth(mk)[g][s]; }
+function groupMembers(g, mk) {
   const out = [];
-  for (const s of SHIFTS) for (const nm of cfg.roster[g][s]) if (!out.some(x => sameName(x, nm))) out.push(nm);
+  const r = rosterForMonth(mk);
+  for (const s of SHIFTS) for (const nm of r[g][s]) if (!out.some(x => sameName(x, nm))) out.push(nm);
   return out;
 }
 function sampleConfig() {
@@ -1773,6 +1825,7 @@ function renderSched() {
   document.querySelectorAll('#grpSeg button').forEach(b => b.classList.toggle('on', b.dataset.grp === viewGroup));
   renderOpenCoverageBoard();
   updateFeatureBadges();
+  renderRosterSnapUi();
   renderMobileSched();
 }
 
@@ -1869,7 +1922,7 @@ function readLimits() {
 function loadSample() {
   if (!requireOperator()) return;
   if (!canAdminActions()) { toast('⛔ 僅「管理員」可修改名單'); return; }
-  if (rosterHasAny() && !confirm('載入範例名單會取代目前所有名單，確定嗎？')) return;
+  if (rosterHasAnyIn(cfg.roster) && !confirm('載入範例名單會取代目前所有名單，確定嗎？')) return;
   pushUndo(); cfg = sampleConfig(); saveConfig(); renderRoster(); renderSched();
   logAudit('修改名單', '載入範例測試名單（取代所有名單）', { month: '' });
   toast('已載入範例測試名單');
@@ -2106,6 +2159,7 @@ async function importFiles(files) {
 /* ===================== 事件 ===================== */
 function init() {
   cfg = loadConfig();
+  prevLiveRoster = cloneRoster(cfg.roster);
   loadOperator(); loadAudit(); renderOperator(); updateAuditBadge();
   const mp = $('monthPicker');
   monthKey = parseMonth(mp.value) ? mp.value : taipeiTodayIso().slice(0, 7);
@@ -2153,7 +2207,7 @@ function init() {
   $('btnSaveApply').addEventListener('click', () => {
     readLimits(); saveConfig();
     showPage('sched');
-    toast(rosterHasAny() ? '已儲存並套入排班頁' : '已儲存，但尚未建立名單');
+    toast(rosterHasAnyIn(cfg.roster) ? '已儲存並套入排班頁' : '已儲存，但尚未建立名單');
   });
   // 請假對話框
   $('subInput').addEventListener('input', () => { renderSubSuggest(); updateLeaveSave(); });
@@ -2253,7 +2307,7 @@ function shiftsOf(name, t, extra) {
     const code = dutyShift(dn.key, key, d);
     const leaves = md.shifts[dn.key][g].leaves[d] || [];
     const ots = md.shifts[dn.key][g].overtime[d] || [];
-    if (cfg.roster[g][code].some(nm => sameName(nm, name)) && !leaves.some(p => sameName(p.leave, name))) res.push({ dn: dn.key, kind: 'duty', g, d, key });
+    if (rosterOf(g, code, key).some(nm => sameName(nm, name)) && !leaves.some(p => sameName(p.leave, name))) res.push({ dn: dn.key, kind: 'duty', g, d, key });
     if (leaves.some(p => { const cp = coverPersonName(p); return cp && sameName(cp, name); })) res.push({ dn: dn.key, kind: 'cover', g, d, key });
     if (ots.some(nm => sameName(nm, name))) res.push({ dn: dn.key, kind: 'ot', g, d, key });
   }
@@ -2326,7 +2380,8 @@ function rosterPeople() {
     if (!p) { p = { group: g, name: nm, inRoster: !!inRoster }; list.push(p); }
     else if (inRoster) p.inRoster = true;
   };
-  for (const g of GROUPS) for (const s of SHIFTS) for (const nm of cfg.roster[g][s]) add(g, nm, true);
+  const mr = rosterForMonth(monthKey);
+  for (const g of GROUPS) for (const s of SHIFTS) for (const nm of mr[g][s]) add(g, nm, true);
   const md = data, n = daysInMonth(monthKey);
   for (const dn of DNS) for (const g of GROUPS) for (let d = 1; d <= n; d++) {
     for (const p of (md.shifts[dn.key][g].leaves[d] || [])) { add(g, p.leave, false); const info = parseLeaveSub(p.sub); if (info.person) add(info.kind === 'cross' && GROUPS.includes(info.fromGroup) ? info.fromGroup : g, info.person, false); }
@@ -2359,7 +2414,7 @@ function personStats() {
       for (const dn of DNS) {
         const code = dutyShift(dn.key, monthKey, d);
         const leaves = data.shifts[dn.key][g].leaves[d] || [];
-        if (cfg.roster[g][code].some(x => sameName(x, nm))) {
+        if (rosterOf(g, code, monthKey).some(x => sameName(x, nm))) {
           scheduled++;
           if (leaves.some(x => sameName(x.leave, nm))) leaveDays++; else actualDuty++;
         } else if (leaves.some(x => sameName(x.leave, nm))) { scheduled++; leaveDays++; }
@@ -2376,7 +2431,7 @@ function personStats() {
     let weekend = 0, otHoliday = 0;
     for (const d of otDays) if (isWeekend(monthKey, d)) weekend++;
     for (const d of otDays) if (holidayOf(monthKey, d)) otHoliday++;
-    const shiftCodes = SHIFTS.filter(sh => cfg.roster[g][sh].some(x => sameName(x, nm)));
+    const shiftCodes = SHIFTS.filter(sh => rosterOf(g, sh, monthKey).some(x => sameName(x, nm)));
     // 最長連上（實際出勤：當班未請假＋代班＋加班），跨月
     let maxStreak = 0, cur = 0, streakEnd = null, bestRange = null, curStart = null;
     for (let t = mStart - 31 * DAY_MS; t <= mEnd + 31 * DAY_MS; t += DAY_MS) {
@@ -2550,7 +2605,7 @@ function applySnapshot(s) {
   monthKey = o.monthKey;
   $('monthPicker').value = monthKey;
   data = sanitizeMonth(o.data, monthKey);
-  saveConfig(); saveMonth(); invalidateCache(); statsCache = null;
+  saveConfig({ skipAutoFreeze: true }); saveMonth(); invalidateCache(); statsCache = null;
   renderSched(); if (page === 'roster') renderRoster();
   updateUndoButtons();
 }
@@ -3439,7 +3494,7 @@ function applyCloudSnapshot(res, preserveDirty) {
     // 伺服器完整回傳所有月份時，未列出的已知月份代表已被清空
     const full = res._fullMonths === true;
 
-    if (!(preserveDirty && cloud.configDirty)) cfg = sanitizeConfig(serverCfg);
+    if (!(preserveDirty && cloud.configDirty)) { cfg = sanitizeConfig(serverCfg); prevLiveRoster = cloneRoster(cfg.roster); }
     cloud.baseConfig = cloudClone(cloudConfigOf(serverCfg));
 
     const keys = new Set([...returned, ...cloud.knownMonths, ...cloud.dirtyMonths, monthKey]);
@@ -4990,7 +5045,8 @@ let p2Meta = {
   skills: {},
   recipeTools: {},
   floors: { Recipe: { senior: 0, nonNew: 0 }, Inform: { senior: 0, nonNew: 0 }, Review: { senior: 0, nonNew: 0 } },
-  userPins: {}
+  userPins: {},
+  rosterSnapshots: {}
 };
 let pinTrust = {};
 let unlockedHistDates = new Set();
@@ -5019,6 +5075,12 @@ function loadP2Meta() {
       p2Meta.skills = (raw.skills && typeof raw.skills === 'object') ? raw.skills : {};
       p2Meta.recipeTools = (raw.recipeTools && typeof raw.recipeTools === 'object') ? raw.recipeTools : {};
       p2Meta.userPins = (raw.userPins && typeof raw.userPins === 'object') ? raw.userPins : {};
+      p2Meta.rosterSnapshots = {};
+      if (raw.rosterSnapshots && typeof raw.rosterSnapshots === 'object') {
+        for (const k of Object.keys(raw.rosterSnapshots)) {
+          if (parseMonth(k)) p2Meta.rosterSnapshots[k] = sanitizeRoster(raw.rosterSnapshots[k]);
+        }
+      }
       if (raw.floors && typeof raw.floors === 'object') {
         for (const g of GROUPS) {
           if (raw.floors[g]) p2Meta.floors[g] = { senior: Math.max(0, Number(raw.floors[g].senior) || 0), nonNew: Math.max(0, Number(raw.floors[g].nonNew) || 0) };
@@ -5159,6 +5221,7 @@ function applyRoleVisibility() {
   if ($('btnLeadNotes')) $('btnLeadNotes').hidden = !isLead;
   if ($('btnHoursLeadNotes')) $('btnHoursLeadNotes').hidden = !isLead;
   if ($('btnUnlockHistory')) $('btnUnlockHistory').hidden = !isLead;
+  if ($('btnRosterSnap')) $('btnRosterSnap').hidden = !isAdmin;
   if ($('btnClear')) $('btnClear').hidden = !isLead;
   if ($('btnImport')) $('btnImport').hidden = !isLead;
   if (page === 'roster' && !isAdmin) showPage('sched');
@@ -5197,7 +5260,7 @@ function evaluateShiftHealth(dn, g, d, overrideLeaves, targetMk) {
   const leaves = overrideLeaves || (cell.leaves && cell.leaves[d]) || [];
   const ots = (cell.overtime && cell.overtime[d]) || [];
   const code = dutyShift(dn, mkUse, d);
-  const exp = rosterOf(g, code);
+  const exp = rosterOf(g, code, mkUse);
   const present = [];
   const addUnique = (nm) => { if (nm && !present.some(x => sameName(x, nm))) present.push(nm); };
   for (const nm of exp) if (!leaves.some(p => sameName(p.leave, nm))) addUnique(nm);
@@ -5673,7 +5736,7 @@ function buildOnDutyShiftData(iso, dn) {
   const dayNotes = notesOfMonth(mk).filter(n => n.date === iso);
   const groupsOut = [];
   for (const g of GROUPS) {
-    const exp = rosterOf(g, code);
+    const exp = rosterOf(g, code, mk);
     const cell = (mObj.shifts && mObj.shifts[dn] && mObj.shifts[dn][g]) || { leaves: {}, overtime: {} };
     const leaves = (cell.leaves && cell.leaves[d]) || [];
     const ots = (cell.overtime && cell.overtime[d]) || [];
@@ -5810,12 +5873,121 @@ function saveMyPinDialog() {
   toast('🔑 已儲存 ' + operator + ' 的個人 4 碼 PIN');
 }
 
+/* ---------- 歷史月份名單快照（Monthly Roster Snapshot） ---------- */
+function rosterCountIn(r) {
+  let n = 0;
+  if (r) for (const g of GROUPS) for (const s of SHIFTS) n += ((r[g] && r[g][s]) || []).length;
+  return n;
+}
+let unfrozenMonths = new Set();
+let lastSnapVer = 0;
+function nextSnapVer() { const now = Date.now(); lastSnapVer = now > lastSnapVer ? now : lastSnapVer + 1; return lastSnapVer; }
+function syncP2RosterSnapshotAudit(mk, snap, label) {
+  if (!parseMonth(mk)) return;
+  const clean = sanitizeRoster(snap);
+  const tagText = label || ('凍結 ' + mk + ' 名單快照');
+  const v = nextSnapVer();
+  let seq = 0;
+  logAudit('月份名單快照', '[P2_RSNAP:' + JSON.stringify({ m: mk, init: 1, v, q: seq++ }) + '] ' + tagText, { month: mk });
+  for (const g of GROUPS) for (const s of SHIFTS) {
+    const names = clean[g][s];
+    if (!names.length) continue;
+    let batch = [], first = true;
+    for (const nm of names) {
+      const next = batch.concat([nm]);
+      const test = JSON.stringify({ m: mk, g, s, a: first ? 0 : 1, v, q: seq, n: next });
+      if (test.length > 360 && batch.length) {
+        logAudit('月份名單快照', '[P2_RSNAP:' + JSON.stringify({ m: mk, g, s, a: first ? 0 : 1, v, q: seq++, n: batch }) + '] ' + mk + ' ' + g + ' ' + s, { month: mk, group: g });
+        batch = [nm]; first = false;
+      } else batch = next;
+    }
+    if (batch.length) {
+      logAudit('月份名單快照', '[P2_RSNAP:' + JSON.stringify({ m: mk, g, s, a: first ? 0 : 1, v, q: seq++, n: batch }) + '] ' + mk + ' ' + g + ' ' + s, { month: mk, group: g });
+    }
+  }
+}
+function freezeMonthRoster(mk, sourceRoster, label) {
+  if (!parseMonth(mk)) return false;
+  const snap = cloneRoster(sourceRoster || cfg.roster);
+  if (!rosterHasAnyIn(snap)) return false;
+  if (!p2Meta.rosterSnapshots) p2Meta.rosterSnapshots = {};
+  p2Meta.rosterSnapshots[mk] = snap;
+  unfrozenMonths.delete(mk);
+  saveP2Meta();
+  syncP2RosterSnapshotAudit(mk, snap, label);
+  return true;
+}
+function unfreezeMonthRoster(mk) {
+  if (!parseMonth(mk) || !hasRosterSnapshot(mk)) return false;
+  delete p2Meta.rosterSnapshots[mk];
+  unfrozenMonths.add(mk);
+  saveP2Meta();
+  logAudit('月份名單快照', '[P2_RSNAP_CLR:' + JSON.stringify({ m: mk, v: nextSnapVer(), q: 0 }) + '] 解除 ' + mk + ' 名單快照', { month: mk });
+  return true;
+}
+function autoFreezePastMonths(prevRoster) {
+  if (!rosterHasAnyIn(prevRoster)) return;
+  if (cloud.enabled && !cloud.loaded) return;
+  const curMk = taipeiTodayIso().slice(0, 7);
+  const cands = new Set();
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(MONTH_PREFIX)) {
+        const mk = k.slice(MONTH_PREFIX.length);
+        if (parseMonth(mk) && mk < curMk && !isEmptyMonthData(readLocalMonth(mk))) cands.add(mk);
+      }
+    }
+  } catch (e) {}
+  for (const mk of (cloud.knownMonths || [])) {
+    if (parseMonth(mk) && mk < curMk) cands.add(mk);
+  }
+  const frozen = [];
+  for (const mk of [...cands].sort()) {
+    if (!hasRosterSnapshot(mk) && !unfrozenMonths.has(mk) && freezeMonthRoster(mk, prevRoster, '自動凍結歷史月份 ' + mk + ' 名單快照')) frozen.push(mk);
+  }
+  if (frozen.length) toast('📸 已自動凍結歷史名單快照：' + frozen.join('、'));
+}
+function renderRosterSnapUi() {
+  const has = hasRosterSnapshot(monthKey);
+  if ($('rosterSnapBadge')) $('rosterSnapBadge').hidden = !has;
+  const btn = $('btnRosterSnap');
+  if (btn) {
+    btn.hidden = !canAdminActions();
+    btn.textContent = has ? '📸 更新／解除名單快照' : '📸 凍結本月名單';
+  }
+}
+function handleRosterSnapClick() {
+  if (!requireOperator()) return;
+  if (!canAdminActions()) { toast('⛔ 僅「管理員」可管理月份名單快照'); return; }
+  if (!hasRosterSnapshot(monthKey)) {
+    if (!rosterHasAnyIn(cfg.roster)) { toast('目前尚未建立即時名單，無法凍結快照'); return; }
+    const curMk = taipeiTodayIso().slice(0, 7);
+    const msg = monthKey >= curMk
+      ? '⚠️ 注意：' + monthKey + ' 為當月或未來月份，手動凍結後在「人員設定」做的改動將不會自動反映到 ' + monthKey + '。確定要手動凍結嗎？'
+      : '確定要凍結 ' + monthKey + ' 的名單快照嗎？\n凍結後，未來在「人員設定」調班、換組或增減人員都不會影響 ' + monthKey + ' 的班表、工時與公平計分板。';
+    if (!confirm(msg)) return;
+    freezeMonthRoster(monthKey, cfg.roster, '管理員手動凍結 ' + monthKey + ' 名單快照');
+    statsCache = null; renderSched();
+    toast('📸 已凍結 ' + monthKey + ' 名單快照');
+    return;
+  }
+  const cnt = rosterCountIn(p2Meta.rosterSnapshots[monthKey]);
+  $('snapDlgTitle').textContent = '📸 ' + monthKey + ' 名單快照管理';
+  $('snapDlgDesc').textContent = '此月份已鎖定歷史名單快照（共 ' + cnt + ' 人），不受後續人員調班或離職影響。您可以選擇以最新名單更新快照，或解除快照改回即時名單。';
+  const dlg = $('snapDlg');
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+}
+
 /* ---------- 雲端 Audit 重建 Phase 2 設定（零後端更動） ---------- */
 function rebuildPhase2FromAudit() {
   if (!p2MetaLoaded) loadP2Meta();
-  for (const a of (auditLog || [])) {
+  if (!p2Meta.rosterSnapshots || typeof p2Meta.rosterSnapshots !== 'object') p2Meta.rosterSnapshots = {};
+  const snapEvents = [];
+  for (let idx = 0; idx < (auditLog || []).length; idx++) {
+    const a = auditLog[idx];
     if (!a || !a.detail) continue;
-    const m = /\[(P2_P|P2_MGR|P2_FL|P2_UPIN):(\{[\s\S]*?\})\]/.exec(a.detail);
+    const m = /\[(P2_P|P2_MGR|P2_FL|P2_UPIN|P2_RSNAP|P2_RSNAP_CLR):(\{[\s\S]*?\})\]/.exec(a.detail);
     if (!m) continue;
     let obj;
     try { obj = JSON.parse(m[2]); } catch (e) { continue; }
@@ -5836,8 +6008,30 @@ function rebuildPhase2FromAudit() {
     } else if (tag === 'P2_UPIN' && obj.n) {
       const k = normKey(obj.n);
       if (obj.h) p2Meta.userPins[k] = String(obj.h); else { delete p2Meta.userPins[k]; delete pinTrust[k]; }
+    } else if ((tag === 'P2_RSNAP' || tag === 'P2_RSNAP_CLR') && parseMonth(obj.m)) {
+      snapEvents.push({ ts: String(a.timestamp || ''), v: Number.isFinite(obj.v) ? obj.v : 0, q: Number.isFinite(obj.q) ? obj.q : 0, idx, tag, obj });
     }
   }
+  snapEvents.sort((x, y) => x.ts.localeCompare(y.ts) || x.v - y.v || x.q - y.q || x.idx - y.idx);
+  for (const ev of snapEvents) {
+    const { tag, obj } = ev;
+    if (tag === 'P2_RSNAP_CLR') {
+      delete p2Meta.rosterSnapshots[obj.m];
+      unfrozenMonths.add(obj.m);
+    } else if (obj.init) {
+      p2Meta.rosterSnapshots[obj.m] = emptyRoster();
+      unfrozenMonths.delete(obj.m);
+    } else if (GROUPS.includes(obj.g) && SHIFTS.includes(obj.s) && Array.isArray(obj.n)) {
+      if (!p2Meta.rosterSnapshots[obj.m]) p2Meta.rosterSnapshots[obj.m] = emptyRoster();
+      const list = obj.n.map(cleanName).filter(Boolean);
+      if (obj.a) {
+        for (const x of list) if (!p2Meta.rosterSnapshots[obj.m][obj.g][obj.s].some(y => sameName(y, x))) p2Meta.rosterSnapshots[obj.m][obj.g][obj.s].push(x);
+      } else {
+        p2Meta.rosterSnapshots[obj.m][obj.g][obj.s] = list;
+      }
+    }
+  }
+  statsCache = null;
   saveP2Meta();
   savePinTrust();
 }
@@ -5889,7 +6083,24 @@ function initPhase2Ui() {
   $('btnUnlockHistory').addEventListener('click', openUnlockHistDialog);
   $('unlockHistOk').addEventListener('click', confirmUnlockHistory);
   $('unlockHistCancel').addEventListener('click', () => { const d = $('unlockHistDlg'); if (d.open && d.close) d.close(); else d.removeAttribute('open'); });
+  if ($('btnRosterSnap')) $('btnRosterSnap').addEventListener('click', handleRosterSnapClick);
+  const closeSnapDlg = () => { const d = $('snapDlg'); if (d.open && d.close) d.close(); else d.removeAttribute('open'); };
+  if ($('snapDlgCancel')) $('snapDlgCancel').addEventListener('click', closeSnapDlg);
+  if ($('snapDlgRefresh')) $('snapDlgRefresh').addEventListener('click', () => {
+    if (!requireOperator() || !canAdminActions()) return;
+    if (!rosterHasAnyIn(cfg.roster)) { toast('目前尚未建立即時名單，無法更新快照'); return; }
+    freezeMonthRoster(monthKey, cfg.roster, '管理員更新 ' + monthKey + ' 名單快照');
+    closeSnapDlg(); statsCache = null; renderSched();
+    toast('🔄 已以最新名單更新 ' + monthKey + ' 快照');
+  });
+  if ($('snapDlgUnfreeze')) $('snapDlgUnfreeze').addEventListener('click', () => {
+    if (!requireOperator() || !canAdminActions()) return;
+    unfreezeMonthRoster(monthKey);
+    closeSnapDlg(); statsCache = null; renderSched();
+    toast('🔓 已解除 ' + monthKey + ' 名單快照（改用即時名單）');
+  });
   renderOperator();
+  renderRosterSnapUi();
 }
 
 
