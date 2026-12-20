@@ -2,35 +2,228 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>技術員四班二輪排班系統</title>
 <style>
-body { font-family: "Microsoft JhengHei", Arial, sans-serif; margin: 20px; background: #f5f5f5; }
-.calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 20px; }
-.day { border: 1px solid #ccc; padding: 8px; text-align: center; background: white; min-height: 90px; position: relative; }
-.holiday { background: #ffe6e6; font-weight: bold; color: #c00; }
-.weekend { background: #e6f3ff; }
-.shift-A { border-left: 5px solid #28a745; }
-.shift-B { border-left: 5px solid #ffc107; }
-button, select, input { padding: 8px 12px; margin: 5px; font-size: 14px; }
-.info { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+:root{
+  --bg:#f3f5f8; --card:#fff; --line:#d5d9e0; --text:#1f2933; --muted:#667085;
+  --wknd:#e8f2ff; --holi:#ffe8e8; --a:#1f9d55; --b:#d99a00;
+  --accent:#2563eb; --danger:#d92d20; --ok:#15803d;
+}
+*{box-sizing:border-box}
+body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",Arial,sans-serif;margin:0;background:var(--bg);color:var(--text);font-size:14px}
+header{padding:14px 18px 4px}
+h1{font-size:22px;margin:0 0 6px}
+details.info{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+details.info summary{cursor:pointer;font-weight:bold}
+details.info p{margin:6px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 18px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.row + .row{margin-top:8px}
+label{font-weight:bold;white-space:nowrap}
+input,select,button{font:inherit;padding:6px 9px;border:1px solid #b9c0cc;border-radius:6px;background:#fff;color:var(--text)}
+input:focus,select:focus{outline:2px solid #93b4f8;border-color:var(--accent)}
+button{cursor:pointer;background:#f8fafc}
+button:hover{background:#eef2f7}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:bold}
+button.primary:hover{background:#1d4ed8}
+.seg{display:inline-flex;border:1px solid #b9c0cc;border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;border-right:1px solid #b9c0cc;padding:6px 12px}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--accent);color:#fff;font-weight:bold}
+.seg.dn button.on{background:#0f766e}
+.hint{color:var(--muted);font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:0 18px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid #ccc}
+.group{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:12px 18px;overflow:hidden}
+.group-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;border-bottom:1px solid var(--line);background:#fafbfc}
+.group-head h2{margin:0;font-size:18px}
+.group-head .ref{color:var(--muted);font-size:12px}
+.baseline input{width:62px;text-align:center}
+.tablewrap{overflow:auto;max-height:78vh;position:relative}
+table{border-collapse:separate;border-spacing:0;min-width:100%}
+th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px;vertical-align:top;text-align:center}
+thead th{position:sticky;top:0;z-index:3;background:#eef1f5;font-weight:bold;min-width:64px;padding:4px 2px}
+thead th .dn{font-size:16px}
+thead th .wd{font-size:11px;color:#444;font-weight:normal}
+.badge{display:inline-block;font-size:10px;line-height:14px;padding:0 4px;border-radius:3px;color:#fff;margin-top:1px}
+.badge.A{background:var(--a)} .badge.B{background:var(--b)}
+thead th .hn{display:block;font-size:10px;color:#c00;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70px}
+th.wknd,td.wknd{background:var(--wknd)}
+th.holi,td.holi{background:var(--holi)}
+.sticky{position:sticky;left:0;z-index:2;background:#fff;text-align:left;min-width:118px;max-width:140px;font-weight:bold;padding:6px 8px;border-right:2px solid #aab2bf}
+thead th.sticky{z-index:5;background:#eef1f5}
+.cat-expected .sticky{border-left:5px solid #2563eb}
+.cat-leave .sticky{border-left:5px solid #dc2626}
+.cat-cover .sticky{border-left:5px solid #7c3aed}
+.cat-overtime .sticky{border-left:5px solid #ea580c}
+.sticky small{display:block;font-weight:normal;color:var(--muted);font-size:10px}
+td.cell{cursor:pointer;min-width:64px;height:38px}
+td.cell:hover{outline:2px solid #93b4f8;outline-offset:-2px}
+.base-num{color:#6b7280;font-size:15px;font-weight:bold;display:block;padding-top:4px}
+.base-num::after{content:" (基準)";font-size:9px;font-weight:normal;color:#9ca3af}
+.chip{display:flex;align-items:center;justify-content:space-between;gap:2px;background:#e0e7ff;border:1px solid #c7d2fe;border-radius:10px;padding:1px 3px 1px 6px;margin:2px 0;font-size:12px;text-align:left;line-height:16px}
+.cat-leave .chip{background:#fee2e2;border-color:#fecaca}
+.cat-cover .chip{background:#ede9fe;border-color:#ddd6fe}
+.cat-overtime .chip{background:#ffedd5;border-color:#fed7aa}
+.chip span{overflow-wrap:anywhere}
+.chip button{border:0;background:transparent;color:#6b7280;padding:0 2px;font-size:12px;line-height:1}
+.chip button:hover{color:var(--danger)}
+.addmark{display:block;color:#b0b7c3;font-size:12px;line-height:14px}
+tr.actual td,tr.actual th{background:#f8fafc;font-weight:bold;vertical-align:middle;padding:6px 3px}
+tr.actual td.low{background:#fee2e2;color:var(--danger)}
+tr.actual td.high{color:#1d4ed8}
+.ot-panel{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:12px 18px;padding:10px 12px}
+.ot-panel h2{margin:0 0 8px;font-size:18px}
+.ot-panel table{min-width:0;width:100%}
+.ot-panel th,.ot-panel td{padding:5px 8px;vertical-align:middle}
+.ot-panel thead th{position:static}
+.ok{display:inline-block;background:#dcfce7;color:var(--ok);border-radius:10px;padding:1px 8px;font-weight:bold;font-size:12px}
+.warn{display:inline-block;background:#fee2e2;color:var(--danger);border-radius:10px;padding:1px 8px;font-weight:bold;font-size:12px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+#toast.show{opacity:.95}
+dialog{border:1px solid var(--line);border-radius:10px;padding:14px;min-width:280px;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+dialog::backdrop{background:rgba(0,0,0,.3)}
+dialog h3{margin:0 0 6px;font-size:16px}
+#dlgList{margin:8px 0;display:flex;flex-wrap:wrap;gap:4px}
+#dlgList .chip{margin:0}
+#dlgInput{width:100%}
+.dlg-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}
+.suggest{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.suggest button{font-size:12px;padding:2px 8px;border-radius:12px}
+#dayChecks{display:flex;flex-wrap:wrap;gap:3px}
+#dayChecks label{font-weight:normal;border:1px solid #cbd2dc;border-radius:5px;padding:2px 5px;font-size:12px;cursor:pointer;user-select:none}
+#dayChecks label.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#dayChecks input{display:none}
+footer{margin:16px 18px;color:var(--muted);font-size:12px}
+@media (max-width:640px){
+  .panel,.group,.ot-panel{margin-left:6px;margin-right:6px}
+  header{padding:10px 8px 2px}
+  .sticky{min-width:86px;max-width:96px;font-size:12px;padding:4px 5px}
+  thead th,td.cell{min-width:58px}
+}
+@media print{
+  @page{size:landscape;margin:8mm}
+  body{background:#fff;font-size:9px}
+  .noprint,.panel,footer,#toast,dialog{display:none !important}
+  details.info{border:0;padding:0}
+  details.info summary{display:none}
+  .group,.ot-panel{margin:4px 0;border:0;break-inside:avoid}
+  .tablewrap{overflow:visible;max-height:none}
+  .group.hidden-view{display:block !important}
+  thead th{position:static;min-width:0}
+  .sticky{position:static;min-width:60px}
+  th,td{padding:1px}
+  thead th .dn{font-size:10px}
+  .chip button,.addmark,.baseline input[type=number]{display:none}
+  .chip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th.wknd,td.wknd,th.holi,td.holi,tr.actual td.low{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .print-title{display:block !important}
+}
+.print-title{display:none;font-weight:bold;margin:6px 0 2px}
 </style>
 </head>
 <body>
-<div class="info">
-<h1>技術員四班二輪排班系統</h1>
-<p><strong>班別時間：</strong>日班 07:20–19:20 ｜ 夜班 19:20–07:20</p>
-<p><strong>人力：</strong>Recipe 3人/班 (共12) ｜ Inform 6人/班 (共24) ｜ Review 約20–23人/班 (總99，機/人比2.2–2.5)</p>
-<p><strong>加班規則：</strong>≤5天可全平日；6天至少1天週末；7天至少2天週末。上限遵守勞基法。</p>
-<p><strong>日夜輪替：</strong>每4個月一次（2026年11月剛輪過）</p>
+<header>
+  <h1>技術員四班二輪排班系統</h1>
+  <details class="info">
+    <summary>排班說明（班別時間／人力／加班規則／日夜輪替）</summary>
+    <p><strong>班別時間：</strong>日班 07:20–19:20 ｜ 夜班 19:20–07:20</p>
+    <p><strong>人力：</strong>Recipe 3人/班 (共12) ｜ Inform 6人/班 (共24) ｜ Review 約20–23人/班 (總99，機/人比2.2–2.5)</p>
+    <p><strong>加班規則：</strong>≤5天可全平日；6天至少1天週末；7天至少2天週末。上限遵守勞基法。</p>
+    <p><strong>日夜輪替：</strong>每4個月一次（2026年11月剛輪過）</p>
+    <p><strong>填寫方式：</strong>先選上方「日班／夜班」，再點任一日期格輸入姓名後按 Enter（可輸入多人），或用「快速填報」一次填多天。每個組別分為：當班應出席、請假人員、代班人員、加班人員；最下方自動計算「當日實際出席人數 ＝ 當班應出席 − 請假 ＋ 代班 ＋ 加班」。資料自動儲存在本機瀏覽器。</p>
+  </details>
+</header>
+
+<div class="panel noprint">
+  <div class="row">
+    <label for="monthPicker">選擇年月：</label>
+    <input type="month" id="monthPicker" value="2027-01">
+    <label>班別切換：</label>
+    <div class="seg dn" id="dnSeg">
+      <button type="button" data-dn="day">日班 (07:20–19:20)</button>
+      <button type="button" data-dn="night">夜班 (19:20–07:20)</button>
+    </div>
+    <label>組別：</label>
+    <div class="seg" id="grpSeg">
+      <button type="button" data-grp="all">全部組別</button>
+      <button type="button" data-grp="Recipe">Recipe</button>
+      <button type="button" data-grp="Inform">Inform</button>
+      <button type="button" data-grp="Review">Review</button>
+    </div>
+  </div>
+  <div class="row">
+    <button type="button" class="primary" id="btnCsv">匯出 CSV</button>
+    <button type="button" id="btnCopy">一鍵複製彙整文字</button>
+    <button type="button" id="btnJson">匯出 JSON</button>
+    <button type="button" id="btnImport">合併匯入 JSON</button>
+    <input type="file" id="fileImport" accept=".json,application/json" multiple hidden>
+    <button type="button" id="btnPrint">列印</button>
+    <button type="button" id="btnClear" title="清除本月日班與夜班所有填寫">清除本月資料</button>
+    <span class="hint" id="saveState"></span>
+  </div>
 </div>
-<div>
-<label>選擇年月：</label>
-<input type="month" id="monthPicker" value="2027-01">
-<button onclick="generateCalendar()">生成班表</button>
-<button onclick="window.print()">列印</button>
+
+<div class="panel noprint" id="quickFill">
+  <div class="row">
+    <strong>快速填報／填寫姓名：</strong>
+    <label for="qfShift">班別</label>
+    <select id="qfShift"><option value="day">日班</option><option value="night">夜班</option></select>
+    <label for="qfGroup">組別</label>
+    <select id="qfGroup"><option>Recipe</option><option>Inform</option><option>Review</option></select>
+    <label for="qfCat">類別</label>
+    <select id="qfCat">
+      <option value="expected">當班應出席</option>
+      <option value="leave">請假人員</option>
+      <option value="cover">代班人員</option>
+      <option value="overtime">加班人員</option>
+    </select>
+    <label for="qfName">姓名</label>
+    <input type="text" id="qfName" list="nameList" placeholder="姓名（多人用逗號分隔）" maxlength="60" style="width:190px">
+    <datalist id="nameList"></datalist>
+    <button type="button" class="primary" id="qfAdd">新增並自動帶入班表</button>
+  </div>
+  <div class="row">
+    <label>日期（可複選）：</label>
+    <div id="dayChecks"></div>
+    <button type="button" id="qfAllDays">全選</button>
+    <button type="button" id="qfNoDays">清除</button>
+  </div>
 </div>
-<div id="calendar" class="calendar"></div>
+
+<div class="legend noprint">
+  <span><i style="background:var(--wknd)"></i>週末</span>
+  <span><i style="background:var(--holi)"></i>國定假日</span>
+  <span><span class="badge A">DA</span> A班日班</span>
+  <span><span class="badge B">DB</span> B班日班</span>
+  <span>點日期格可新增／移除姓名；「當班應出席」未填姓名時以基準人數計算。</span>
+</div>
+
+<main id="groups"></main>
+
+<section class="ot-panel" id="otPanel">
+  <h2>加班規則自動統計面板 <span class="hint" id="otScope"></span></h2>
+  <div style="overflow:auto"><table id="otTable"></table></div>
+</section>
+
+<footer class="noprint">資料僅儲存在您目前使用的瀏覽器（localStorage）。技術員各自填寫後，可用「匯出 JSON」或「匯出 CSV」交給主管；主管可用「合併匯入 JSON」彙整多人資料。</footer>
+<div id="toast"></div>
+
+<dialog id="cellDlg">
+  <h3 id="dlgTitle"></h3>
+  <div class="hint" id="dlgSub"></div>
+  <div id="dlgList"></div>
+  <input type="text" id="dlgInput" list="nameList" placeholder="輸入姓名後按 Enter 新增（多人可用逗號分隔）" maxlength="80">
+  <div class="suggest" id="dlgSuggest"></div>
+  <div class="dlg-actions">
+    <button type="button" id="dlgDone" class="primary">完成</button>
+  </div>
+</dialog>
+
 <script>
+'use strict';
+/* ===================== 國定假日（2026–2027） ===================== */
 const holidays = {
   '2026-12-25': '行憲紀念日',
   '2026-12-26': '行憲紀念日連假',
@@ -70,47 +263,526 @@ const holidays = {
   '2027-12-31': '2028元旦補假'
 };
 
-function generateCalendar() {
-  const picker = document.getElementById('monthPicker').value;
-  const [year, month] = picker.split('-').map(Number);
-  const firstDay = new Date(year, month - 1, 1).getDay();
-  const daysInMonth = new Date(year, month, 0).getDate();
-  const cal = document.getElementById('calendar');
-  cal.innerHTML = '';
-  ['日','一','二','三','四','五','六'].forEach(d => {
-    const h = document.createElement('div');
-    h.textContent = d;
-    h.style.fontWeight = 'bold';
-    h.style.background = '#eee';
-    cal.appendChild(h);
-  });
-  for (let i = 0; i < firstDay; i++) cal.appendChild(document.createElement('div'));
-  const base = new Date(2026, 11, 16);
-  for (let d = 1; d <= daysInMonth; d++) {
-    const dateStr = `${year}-${String(month).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const date = new Date(year, month - 1, d);
-    const div = document.createElement('div');
-    div.className = 'day';
-    if (date.getDay() === 0 || date.getDay() === 6) div.classList.add('weekend');
-    if (holidays[dateStr]) {
-      div.classList.add('holiday');
-      div.innerHTML = `${d}<br><small>${holidays[dateStr]}</small>`;
-    } else {
-      div.innerHTML = `${d}`;
+/* ===================== 常數 ===================== */
+const GROUPS = ['Recipe', 'Inform', 'Review'];
+const GROUP_INFO = {
+  Recipe: { ref: '人力參考：3 人/班，共 12 人', baseline: 3, min: 3 },
+  Inform: { ref: '人力參考：6 人/班，共 24 人', baseline: 6, min: 6 },
+  Review: { ref: '人力參考：約 20–23 人/班，總 99 人，機/人比 2.2–2.5', baseline: 21, min: 20 }
+};
+const CATS = [
+  { key: 'expected', label: '當班應出席' },
+  { key: 'leave', label: '請假人員' },
+  { key: 'cover', label: '代班人員' },
+  { key: 'overtime', label: '加班人員' }
+];
+const DNS = [
+  { key: 'day', label: '日班', time: '07:20–19:20' },
+  { key: 'night', label: '夜班', time: '19:20–07:20' }
+];
+const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
+const STORE_PREFIX = 'shiftScheduler.v2.';
+const BASE_UTC = Date.UTC(2026, 11, 16); // 2026-12-16 = A班第1天
+const DAY_MS = 86400000;
+
+/* ===================== 狀態 ===================== */
+let monthKey = '2027-01';
+let data = null;
+let viewDN = 'day';
+let viewGroup = 'all';
+let dlgCtx = null;
+
+/* ===================== 工具 ===================== */
+const $ = (id) => document.getElementById(id);
+function el(tag, props, children) {
+  const e = document.createElement(tag);
+  if (props) for (const k in props) {
+    if (k === 'class') e.className = props[k];
+    else if (k === 'text') e.textContent = props[k];
+    else if (k === 'title') e.title = props[k];
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), props[k]);
+    else e.setAttribute(k, props[k]);
+  }
+  if (children) for (const c of [].concat(children)) if (c != null) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  return e;
+}
+function parseMonth(key) {
+  const m = /^(\d{4})-(\d{2})$/.exec(key || '');
+  if (!m) return null;
+  const y = +m[1], mo = +m[2];
+  if (mo < 1 || mo > 12) return null;
+  return { y, mo };
+}
+function daysInMonth(key) { const p = parseMonth(key); return new Date(Date.UTC(p.y, p.mo, 0)).getUTCDate(); }
+function dateStr(key, d) { return key + '-' + String(d).padStart(2, '0'); }
+function weekday(key, d) { const p = parseMonth(key); return new Date(Date.UTC(p.y, p.mo - 1, d)).getUTCDay(); }
+function isWeekend(key, d) { const w = weekday(key, d); return w === 0 || w === 6; }
+// A/B 輪替：2 天 A、2 天 B；以 UTC 計算，負數天差也安全
+function abOf(key, d) {
+  const p = parseMonth(key);
+  const diffDays = Math.round((Date.UTC(p.y, p.mo - 1, d) - BASE_UTC) / DAY_MS);
+  const cycle = ((Math.floor(diffDays / 2) % 2) + 2) % 2;
+  return cycle === 0 ? 'A' : 'B';
+}
+function shiftCode(dn, ab) { return (dn === 'day' ? 'D' : 'N') + ab; }
+function holidayOf(key, d) { return holidays[dateStr(key, d)] || ''; }
+function shortHoliday(name) { return name.replace('紀念日', '').replace('連假', '').replace('補假', '補'); }
+function cleanName(s) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 30); }
+function splitNames(s) { return String(s || '').split(/[,，、;；\n]+/).map(cleanName).filter(Boolean); }
+function sameName(a, b) { return a.toLocaleLowerCase() === b.toLocaleLowerCase(); }
+
+let toastTimer = null;
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ===================== 資料結構與儲存 ===================== */
+function emptyMonth() {
+  const m = { version: 2, baseline: {}, shifts: {} };
+  for (const g of GROUPS) m.baseline[g] = GROUP_INFO[g].baseline;
+  for (const dn of DNS) {
+    m.shifts[dn.key] = {};
+    for (const g of GROUPS) {
+      m.shifts[dn.key][g] = {};
+      for (const c of CATS) m.shifts[dn.key][g][c.key] = {};
     }
-    const diffDays = Math.floor((date - base) / (1000 * 60 * 60 * 24));
-    const cycle = Math.floor(diffDays / 2) % 2;
-    if (cycle === 0) {
-      div.classList.add('shift-A');
-      div.innerHTML += '<br><small>A班</small>';
-    } else {
-      div.classList.add('shift-B');
-      div.innerHTML += '<br><small>B班</small>';
+  }
+  return m;
+}
+function sanitizeMonth(raw) {
+  const m = emptyMonth();
+  if (!raw || typeof raw !== 'object') return m;
+  if (raw.baseline && typeof raw.baseline === 'object') {
+    for (const g of GROUPS) {
+      const v = Number(raw.baseline[g]);
+      if (Number.isFinite(v) && v >= 0) m.baseline[g] = Math.min(999, Math.round(v));
     }
-    cal.appendChild(div);
+  }
+  const n = daysInMonth(monthKey);
+  if (raw.shifts && typeof raw.shifts === 'object') {
+    for (const dn of DNS) for (const g of GROUPS) for (const c of CATS) {
+      const src = raw.shifts[dn.key] && raw.shifts[dn.key][g] && raw.shifts[dn.key][g][c.key];
+      if (!src || typeof src !== 'object') continue;
+      for (const dStr in src) {
+        const d = Number(dStr);
+        if (!Number.isInteger(d) || d < 1 || d > n || !Array.isArray(src[dStr])) continue;
+        const arr = [];
+        for (const x of src[dStr]) { const nm = cleanName(x); if (nm && !arr.some(y => sameName(y, nm))) arr.push(nm); }
+        if (arr.length) m.shifts[dn.key][g][c.key][d] = arr;
+      }
+    }
+  }
+  return m;
+}
+function loadMonth(key) {
+  try {
+    const s = localStorage.getItem(STORE_PREFIX + key);
+    return sanitizeMonth(s ? JSON.parse(s) : null);
+  } catch (e) { return emptyMonth(); }
+}
+function saveMonth() {
+  try {
+    localStorage.setItem(STORE_PREFIX + monthKey, JSON.stringify(data));
+    $('saveState').textContent = '已自動儲存 ' + new Date().toLocaleTimeString('zh-TW', { hour12: false });
+  } catch (e) {
+    $('saveState').textContent = '⚠ 無法寫入本機儲存空間，請記得匯出 JSON';
   }
 }
-generateCalendar();
+function cellNames(dn, g, cat, d) { return data.shifts[dn][g][cat][d] || []; }
+function addName(dn, g, cat, d, name) {
+  const arr = data.shifts[dn][g][cat][d] || (data.shifts[dn][g][cat][d] = []);
+  if (arr.some(x => sameName(x, name))) return false;
+  arr.push(name); return true;
+}
+function removeName(dn, g, cat, d, name) {
+  const arr = data.shifts[dn][g][cat][d];
+  if (!arr) return;
+  const i = arr.findIndex(x => sameName(x, name));
+  if (i >= 0) arr.splice(i, 1);
+  if (!arr.length) delete data.shifts[dn][g][cat][d];
+}
+function expectedCount(dn, g, d) {
+  const names = cellNames(dn, g, 'expected', d);
+  return names.length ? names.length : data.baseline[g];
+}
+function actualCount(dn, g, d) {
+  return expectedCount(dn, g, d) - cellNames(dn, g, 'leave', d).length
+    + cellNames(dn, g, 'cover', d).length + cellNames(dn, g, 'overtime', d).length;
+}
+
+/* ===================== 畫面 ===================== */
+function colClass(d) {
+  const h = holidayOf(monthKey, d);
+  return h ? 'holi' : (isWeekend(monthKey, d) ? 'wknd' : '');
+}
+function renderHeaderRow(dn) {
+  const n = daysInMonth(monthKey);
+  const tr = el('tr', null, el('th', { class: 'sticky', text: '類別 ＼ 日期' }));
+  for (let d = 1; d <= n; d++) {
+    const ab = abOf(monthKey, d);
+    const h = holidayOf(monthKey, d);
+    const th = el('th', { class: colClass(d), title: monthKey + '-' + String(d).padStart(2, '0') + '（' + WEEK[weekday(monthKey, d)] + '）' + ab + '班 ' + shiftCode(dn, ab) + (h ? '｜' + h : '') }, [
+      el('div', { class: 'dn', text: String(d) }),
+      el('div', { class: 'wd', text: '週' + WEEK[weekday(monthKey, d)] }),
+      el('span', { class: 'badge ' + ab, text: shiftCode(dn, ab) }),
+      h ? el('span', { class: 'hn', text: shortHoliday(h), title: h }) : null
+    ]);
+    tr.appendChild(th);
+  }
+  return tr;
+}
+function renderChip(dn, g, cat, d, name) {
+  return el('div', { class: 'chip' }, [
+    el('span', { text: name }),
+    el('button', { type: 'button', title: '移除 ' + name, 'aria-label': '移除 ' + name, text: '×', onclick: (ev) => {
+      ev.stopPropagation();
+      removeName(dn, g, cat, d, name); saveMonth(); renderAll();
+    } })
+  ]);
+}
+function renderCell(dn, g, cat, d) {
+  const names = cellNames(dn, g, cat, d);
+  const td = el('td', { class: 'cell ' + colClass(d), title: '點擊新增姓名' });
+  if (cat === 'expected' && !names.length) td.appendChild(el('span', { class: 'base-num', text: String(data.baseline[g]) }));
+  for (const nm of names) td.appendChild(renderChip(dn, g, cat, d, nm));
+  td.appendChild(el('span', { class: 'addmark', text: '＋' }));
+  td.addEventListener('click', () => openCellDialog(dn, g, cat, d));
+  return td;
+}
+function renderGroup(dn, g) {
+  const n = daysInMonth(monthKey);
+  const dnInfo = DNS.find(x => x.key === dn);
+  const sec = el('section', { class: 'group', 'data-group': g });
+  const baseInput = el('input', { type: 'number', min: '0', max: '999', step: '1', value: String(data.baseline[g]), 'aria-label': g + ' 基準人數' });
+  baseInput.addEventListener('change', () => {
+    const v = Number(baseInput.value);
+    if (Number.isFinite(v) && v >= 0) { data.baseline[g] = Math.min(999, Math.round(v)); saveMonth(); renderAll(); }
+    else baseInput.value = String(data.baseline[g]);
+  });
+  sec.appendChild(el('div', { class: 'group-head' }, [
+    el('h2', { text: g + ' 組' }),
+    el('span', { class: 'badge ' + (dn === 'day' ? 'A' : 'B'), text: dnInfo.label + ' ' + dnInfo.time, style: dn === 'night' ? 'background:#4338ca' : 'background:#0f766e' }),
+    el('span', { class: 'ref', text: GROUP_INFO[g].ref + '｜班別時間：日班 07:20–19:20｜夜班 19:20–07:20' }),
+    el('label', { class: 'baseline' }, ['基準人數 ', baseInput, ' 人']),
+    el('span', { class: 'hint', text: '低於 ' + GROUP_INFO[g].min + ' 人標紅' })
+  ]));
+  const table = el('table');
+  table.appendChild(el('thead', null, renderHeaderRow(dn)));
+  const tb = el('tbody');
+  for (const c of CATS) {
+    const tr = el('tr', { class: 'cat-' + c.key });
+    tr.appendChild(el('th', { class: 'sticky', scope: 'row' }, [c.label, c.key === 'expected' ? el('small', { text: '未填姓名＝基準人數' }) : null]));
+    for (let d = 1; d <= n; d++) tr.appendChild(renderCell(dn, g, c.key, d));
+    tb.appendChild(tr);
+  }
+  const ar = el('tr', { class: 'actual' }, el('th', { class: 'sticky', scope: 'row' }, ['當日實際出席人數', el('small', { text: '應出席−請假＋代班＋加班' })]));
+  for (let d = 1; d <= n; d++) {
+    const a = actualCount(dn, g, d);
+    const cls = colClass(d) + (a < GROUP_INFO[g].min ? ' low' : '');
+    ar.appendChild(el('td', { class: cls.trim(), text: String(a), title: d + '日 實際出席 ' + a + ' 人' + (a < GROUP_INFO[g].min ? '（低於 ' + GROUP_INFO[g].min + ' 人）' : '') }));
+  }
+  tb.appendChild(ar);
+  table.appendChild(tb);
+  sec.appendChild(el('div', { class: 'tablewrap' }, table));
+  return sec;
+}
+function renderDayChecks() {
+  const box = $('dayChecks'); const keep = new Set(selectedDays());
+  box.textContent = '';
+  const n = daysInMonth(monthKey);
+  for (let d = 1; d <= n; d++) {
+    const cb = el('input', { type: 'checkbox', value: String(d) });
+    const lab = el('label', { title: '週' + WEEK[weekday(monthKey, d)] + (holidayOf(monthKey, d) ? ' ' + holidayOf(monthKey, d) : '') }, [cb, String(d)]);
+    if (keep.has(d)) { cb.checked = true; lab.classList.add('on'); }
+    cb.addEventListener('change', () => lab.classList.toggle('on', cb.checked));
+    box.appendChild(lab);
+  }
+}
+function selectedDays() { return [...$('dayChecks').querySelectorAll('input:checked')].map(x => +x.value); }
+function allNames() {
+  const set = [];
+  for (const dn of DNS) for (const g of GROUPS) for (const c of CATS) {
+    const obj = data.shifts[dn.key][g][c.key];
+    for (const d in obj) for (const nm of obj[d]) if (!set.some(x => sameName(x, nm))) set.push(nm);
+  }
+  return set.sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+}
+function renderNameList() {
+  const dl = $('nameList'); dl.textContent = '';
+  for (const nm of allNames()) dl.appendChild(el('option', { value: nm }));
+}
+
+/* ===================== 加班規則 ===================== */
+function overtimeStats() {
+  const map = new Map();
+  const n = daysInMonth(monthKey);
+  for (const dn of DNS) for (const g of GROUPS) {
+    const obj = data.shifts[dn.key][g].overtime;
+    for (let d = 1; d <= n; d++) for (const nm of (obj[d] || [])) {
+      const k = g + '\u0000' + nm.toLocaleLowerCase();
+      if (!map.has(k)) map.set(k, { group: g, name: nm, days: new Map() });
+      const rec = map.get(k);
+      if (!rec.days.has(d)) rec.days.set(d, []);
+      rec.days.get(d).push(dn.label);
+    }
+  }
+  const rows = [];
+  for (const rec of map.values()) {
+    const days = [...rec.days.keys()].sort((a, b) => a - b);
+    let weekend = 0, weekdayOt = 0, holiday = 0;
+    for (const d of days) { if (isWeekend(monthKey, d)) weekend++; else weekdayOt++; if (holidayOf(monthKey, d)) holiday++; }
+    rows.push({ group: rec.group, name: rec.name, days, total: days.length, weekend, weekday: weekdayOt, holiday, shifts: rec.days, rule: checkRule(days.length, weekend) });
+  }
+  rows.sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || b.total - a.total || a.name.localeCompare(b.name, 'zh-Hant'));
+  return rows;
+}
+function checkRule(total, weekend) {
+  if (total <= 5) return { ok: true, text: '符合（≤5天可全平日）' };
+  if (total === 6) return weekend >= 1 ? { ok: true, text: '符合（6天含' + weekend + '天週末）' } : { ok: false, text: '缺週末加班: 6天需≥1週末' };
+  if (total === 7) return weekend >= 2 ? { ok: true, text: '符合（7天含' + weekend + '天週末）' } : { ok: false, text: '缺週末加班: 7天需≥2週末' };
+  return { ok: false, text: '超過7天，注意勞基法上限' };
+}
+function renderOvertime() {
+  const rows = overtimeStats();
+  $('otScope').textContent = monthKey + '｜日班＋夜班合計（同一天日夜班皆加班只算 1 天）';
+  const t = $('otTable'); t.textContent = '';
+  const head = el('tr', null, ['組別', '姓名', '加班總天數', '平日加班', '週末加班', '其中國定假日', '加班日期', '規則檢查'].map(h => el('th', { text: h })));
+  t.appendChild(el('thead', null, head));
+  const tb = el('tbody');
+  if (!rows.length) tb.appendChild(el('tr', null, el('td', { colspan: '8', class: 'hint', text: '本月尚無加班人員資料' })));
+  for (const r of rows) {
+    const dates = r.days.map(d => d + '(' + WEEK[weekday(monthKey, d)] + (r.shifts.get(d).length > 1 ? '・日夜' : '・' + r.shifts.get(d)[0]) + ')').join('、');
+    tb.appendChild(el('tr', null, [
+      el('td', { text: r.group }), el('td', { text: r.name }), el('td', { text: String(r.total) }),
+      el('td', { text: String(r.weekday) }), el('td', { text: String(r.weekend) }), el('td', { text: String(r.holiday) }),
+      el('td', { text: dates, style: 'text-align:left' }),
+      el('td', null, el('span', { class: r.rule.ok ? 'ok' : 'warn', text: (r.rule.ok ? '🟢 ' : '🔴 ') + r.rule.text }))
+    ]));
+  }
+  t.appendChild(tb);
+}
+function renderAll() {
+  const main = $('groups'); main.textContent = '';
+  const p = parseMonth(monthKey);
+  for (const g of GROUPS) {
+    if (viewGroup !== 'all' && viewGroup !== g) continue;
+    const sec = renderGroup(viewDN, g);
+    sec.prepend(el('div', { class: 'print-title', text: p.y + '年' + p.mo + '月 排班表' }));
+    main.appendChild(sec);
+  }
+  renderNameList();
+  renderOvertime();
+  document.querySelectorAll('#dnSeg button').forEach(b => b.classList.toggle('on', b.dataset.dn === viewDN));
+  document.querySelectorAll('#grpSeg button').forEach(b => b.classList.toggle('on', b.dataset.grp === viewGroup));
+}
+
+/* ===================== 格子對話框 ===================== */
+function openCellDialog(dn, g, cat, d) {
+  dlgCtx = { dn, g, cat, d };
+  renderDialog();
+  const dlg = $('cellDlg');
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  setTimeout(() => $('dlgInput').focus(), 30);
+}
+function closeDialog() { const dlg = $('cellDlg'); if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); dlgCtx = null; renderAll(); }
+function renderDialog() {
+  if (!dlgCtx) return;
+  const { dn, g, cat, d } = dlgCtx;
+  const catLabel = CATS.find(c => c.key === cat).label;
+  const dnInfo = DNS.find(x => x.key === dn);
+  const ab = abOf(monthKey, d);
+  const h = holidayOf(monthKey, d);
+  $('dlgTitle').textContent = g + ' 組｜' + catLabel;
+  $('dlgSub').textContent = monthKey + '-' + String(d).padStart(2, '0') + '（週' + WEEK[weekday(monthKey, d)] + '）' + dnInfo.label + ' ' + shiftCode(dn, ab) + (h ? '｜' + h : '')
+    + (cat === 'expected' ? '｜未填姓名時以基準 ' + data.baseline[g] + ' 人計算' : '');
+  const list = $('dlgList'); list.textContent = '';
+  const names = cellNames(dn, g, cat, d);
+  if (!names.length) list.appendChild(el('span', { class: 'hint', text: '（尚無姓名）' }));
+  for (const nm of names) list.appendChild(el('div', { class: 'chip cat-' + cat }, [el('span', { text: nm }), el('button', { type: 'button', text: '×', title: '移除', onclick: () => { removeName(dn, g, cat, d, nm); saveMonth(); renderDialog(); } })]));
+  const sug = $('dlgSuggest'); sug.textContent = '';
+  const cands = allNames().filter(nm => !names.some(x => sameName(x, nm))).slice(0, 30);
+  if (cands.length) sug.appendChild(el('span', { class: 'hint', text: '快速選擇：' }));
+  for (const nm of cands) sug.appendChild(el('button', { type: 'button', text: nm, onclick: () => { addName(dn, g, cat, d, nm); saveMonth(); renderDialog(); } }));
+}
+function dialogAdd() {
+  if (!dlgCtx) return;
+  const names = splitNames($('dlgInput').value);
+  if (!names.length) return;
+  let added = 0;
+  for (const nm of names) if (addName(dlgCtx.dn, dlgCtx.g, dlgCtx.cat, dlgCtx.d, nm)) added++;
+  $('dlgInput').value = '';
+  saveMonth(); renderDialog();
+  if (!added) toast('此姓名已在格子中');
+}
+
+/* ===================== 快速填報 ===================== */
+function quickAdd() {
+  const dn = $('qfShift').value, g = $('qfGroup').value, cat = $('qfCat').value;
+  const names = splitNames($('qfName').value);
+  const days = selectedDays();
+  if (!names.length) { toast('請先輸入姓名'); $('qfName').focus(); return; }
+  if (!days.length) { toast('請勾選日期，或直接點表格中的日期格填寫'); return; }
+  let added = 0;
+  for (const d of days) for (const nm of names) if (addName(dn, g, cat, d, nm)) added++;
+  saveMonth();
+  if (dn !== viewDN) { viewDN = dn; }
+  renderAll();
+  toast('已新增 ' + added + ' 筆（' + names.join('、') + '）');
+}
+
+/* ===================== 匯出 / 匯入 ===================== */
+function csvEscape(v) {
+  let s = v == null ? '' : String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // 避免試算表公式注入
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function download(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = el('a', { href: url, download: filename });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function exportCsv() {
+  const n = daysInMonth(monthKey);
+  const rows = [];
+  const header = ['年月', '班別', '組別', '類別'];
+  for (let d = 1; d <= 31; d++) header.push(d + '日');
+  header.push('合計人次');
+  rows.push(header);
+  // 表頭日期資訊列
+  const info = (label, fn) => { const r = [monthKey, '', '', label]; for (let d = 1; d <= 31; d++) r.push(d <= n ? fn(d) : ''); r.push(''); return r; };
+  rows.push(info('星期', d => '週' + WEEK[weekday(monthKey, d)]));
+  rows.push(info('A/B班', d => abOf(monthKey, d) + '班'));
+  rows.push(info('國定假日', d => holidayOf(monthKey, d)));
+  for (const dn of DNS) for (const g of GROUPS) {
+    if (viewGroup !== 'all' && viewGroup !== g) continue;
+    for (const c of CATS) {
+      const r = [monthKey, dn.label, g, c.label]; let sum = 0;
+      for (let d = 1; d <= 31; d++) {
+        if (d > n) { r.push(''); continue; }
+        const names = cellNames(dn.key, g, c.key, d);
+        sum += names.length;
+        r.push(names.length ? names.join('、') : (c.key === 'expected' ? '基準' + data.baseline[g] : ''));
+      }
+      r.push(sum); rows.push(r);
+    }
+    const r = [monthKey, dn.label, g, '當日實際出席人數'];
+    for (let d = 1; d <= 31; d++) r.push(d <= n ? actualCount(dn.key, g, d) : '');
+    r.push(''); rows.push(r);
+  }
+  rows.push([]);
+  rows.push(['加班規則自動統計', '組別', '姓名', '加班總天數', '平日加班', '週末加班', '其中國定假日', '加班日期', '規則檢查']);
+  for (const s of overtimeStats()) rows.push(['', s.group, s.name, s.total, s.weekday, s.weekend, s.holiday, s.days.join('、'), s.rule.text]);
+  const csv = '\uFEFF' + rows.map(r => r.map(csvEscape).join(',')).join('\r\n') + '\r\n';
+  download('排班表_' + monthKey + '.csv', csv, 'text/csv;charset=utf-8');
+  toast('已匯出 CSV');
+}
+function buildSummaryText() {
+  const n = daysInMonth(monthKey);
+  const p = parseMonth(monthKey);
+  const lines = ['【' + p.y + '年' + p.mo + '月 技術員排班彙整】'];
+  for (const dn of DNS) {
+    lines.push('', '■ ' + dn.label + '（' + dn.time + '）');
+    for (const g of GROUPS) {
+      if (viewGroup !== 'all' && viewGroup !== g) continue;
+      lines.push('◆ ' + g + ' 組（基準 ' + data.baseline[g] + ' 人）');
+      for (const c of CATS) {
+        const parts = [];
+        for (let d = 1; d <= n; d++) {
+          const names = cellNames(dn.key, g, c.key, d);
+          if (names.length) parts.push(d + '日:' + names.join('、'));
+        }
+        lines.push('  ' + c.label + '：' + (parts.length ? parts.join('；') : (c.key === 'expected' ? '（未填姓名，以基準人數計算）' : '（無）')));
+      }
+      const low = [];
+      for (let d = 1; d <= n; d++) if (actualCount(dn.key, g, d) < GROUP_INFO[g].min) low.push(d + '日(' + actualCount(dn.key, g, d) + '人)');
+      lines.push('  實際出席不足日：' + (low.length ? low.join('、') : '無'));
+    }
+  }
+  const stats = overtimeStats();
+  lines.push('', '■ 加班規則統計');
+  if (!stats.length) lines.push('  （無加班人員）');
+  for (const s of stats) lines.push('  ' + s.group + ' ' + s.name + '：加班' + s.total + '天（平日' + s.weekday + '／週末' + s.weekend + '）' + (s.rule.ok ? ' ✔ ' : ' ⚠ ') + s.rule.text);
+  return lines.join('\n');
+}
+async function copySummary() {
+  const text = buildSummaryText();
+  try { await navigator.clipboard.writeText(text); toast('已複製彙整文字，可貼到 LINE / Teams'); }
+  catch (e) {
+    const ta = el('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    if (ok) toast('已複製彙整文字'); else { window.prompt('請手動複製以下文字：', text); }
+  }
+}
+function exportJson() {
+  const payload = { app: 'shift-scheduler', version: 2, month: monthKey, exportedAt: new Date().toISOString(), data };
+  download('排班表_' + monthKey + '.json', JSON.stringify(payload, null, 2), 'application/json');
+  toast('已匯出 JSON');
+}
+async function importFiles(files) {
+  let merged = 0, skipped = 0, dup = 0;
+  for (const f of files) {
+    try {
+      const obj = JSON.parse(await f.text());
+      const mk = obj && obj.month;
+      const src = obj && obj.data ? obj.data : obj;
+      if (!parseMonth(mk) || !src || !src.shifts) { skipped++; continue; }
+      if (mk !== monthKey) {
+        if (!confirm('檔案「' + f.name + '」是 ' + mk + ' 的資料，要切換到該月份並合併嗎？')) { skipped++; continue; }
+        monthKey = mk; $('monthPicker').value = mk; data = loadMonth(mk); renderDayChecks();
+      }
+      const clean = sanitizeMonth(src);
+      for (const dn of DNS) for (const g of GROUPS) for (const c of CATS) {
+        const o = clean.shifts[dn.key][g][c.key];
+        for (const d in o) for (const nm of o[d]) { if (addName(dn.key, g, c.key, +d, nm)) merged++; else dup++; }
+      }
+      // 基準人數：只有在目前仍是預設值時才採用匯入檔的基準
+      for (const g of GROUPS) if (data.baseline[g] === GROUP_INFO[g].baseline && clean.baseline[g] !== GROUP_INFO[g].baseline) data.baseline[g] = clean.baseline[g];
+    } catch (e) { skipped++; }
+  }
+  saveMonth(); renderAll();
+  toast('合併完成：新增 ' + merged + ' 筆，重複略過 ' + dup + ' 筆' + (skipped ? '，略過檔案 ' + skipped + ' 個' : ''));
+}
+
+/* ===================== 事件 ===================== */
+function init() {
+  const mp = $('monthPicker');
+  monthKey = parseMonth(mp.value) ? mp.value : '2027-01';
+  data = loadMonth(monthKey);
+  renderDayChecks(); renderAll();
+  mp.addEventListener('change', () => {
+    if (!parseMonth(mp.value)) { mp.value = monthKey; return; }
+    monthKey = mp.value; data = loadMonth(monthKey); renderDayChecks(); renderAll();
+  });
+  document.querySelectorAll('#dnSeg button').forEach(b => b.addEventListener('click', () => { viewDN = b.dataset.dn; $('qfShift').value = viewDN; renderAll(); }));
+  document.querySelectorAll('#grpSeg button').forEach(b => b.addEventListener('click', () => { viewGroup = b.dataset.grp; renderAll(); }));
+  $('qfAdd').addEventListener('click', quickAdd);
+  $('qfName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); quickAdd(); } });
+  $('qfAllDays').addEventListener('click', () => $('dayChecks').querySelectorAll('label').forEach(l => { l.querySelector('input').checked = true; l.classList.add('on'); }));
+  $('qfNoDays').addEventListener('click', () => $('dayChecks').querySelectorAll('label').forEach(l => { l.querySelector('input').checked = false; l.classList.remove('on'); }));
+  $('btnCsv').addEventListener('click', exportCsv);
+  $('btnCopy').addEventListener('click', copySummary);
+  $('btnJson').addEventListener('click', exportJson);
+  $('btnImport').addEventListener('click', () => $('fileImport').click());
+  $('fileImport').addEventListener('change', e => { const fs = [...e.target.files]; if (fs.length) importFiles(fs); e.target.value = ''; });
+  $('btnPrint').addEventListener('click', () => window.print());
+  $('btnClear').addEventListener('click', () => {
+    if (confirm('確定要清除 ' + monthKey + ' 日班與夜班的所有填寫資料嗎？（建議先匯出 JSON 備份）')) { data = emptyMonth(); saveMonth(); renderAll(); toast('已清除本月資料'); }
+  });
+  $('dlgInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); dialogAdd(); } });
+  $('dlgInput').addEventListener('change', () => { if ($('dlgInput').value.trim()) dialogAdd(); });
+  $('dlgDone').addEventListener('click', closeDialog);
+  $('cellDlg').addEventListener('close', () => { if (dlgCtx) { dlgCtx = null; renderAll(); } });
+  $('cellDlg').addEventListener('click', e => { if (e.target === $('cellDlg')) closeDialog(); });
+}
+document.addEventListener('DOMContentLoaded', init);
+
+/* 測試用匯出 */
+window.__shift = { abOf, checkRule, csvEscape, overtimeStats: () => overtimeStats(), getData: () => data, addName: (...a) => { const r = addName(...a); saveMonth(); renderAll(); return r; }, setMonth: (k) => { monthKey = k; $('monthPicker').value = k; data = loadMonth(k); renderDayChecks(); renderAll(); }, actualCount };
 </script>
 </body>
 </html>
