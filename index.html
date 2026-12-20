@@ -131,7 +131,7 @@ footer{margin:16px 18px;color:var(--muted);font-size:12px}
 
 /* ===== v4 additions ===== */
 .chip.hit{outline:3px solid #f59e0b;background:#fef3c7 !important;border-color:#f59e0b}
-.chip.miss{opacity:.35}
+.chip.miss{opacity:.55}
 th.abn,td.abn{box-shadow:inset 0 -3px 0 #dc2626}
 .colhide{display:none !important}
 .tag-leave{font-size:9px;background:#dc2626;color:#fff;border-radius:3px;padding:0 3px;margin-left:2px;text-decoration:none;display:inline-block}
@@ -546,6 +546,252 @@ body.mode-mobile .p2-person-controls{width:100%}
 .p2-filter-bar input[type="text"]{min-width:150px;flex:1;max-width:240px}
 .audit-more-wrap{text-align:center;padding:12px 0 4px}
 .xfer-warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:10px;padding:8px 10px;font-size:12px;margin:8px 0;line-height:1.5}
+
+/* ===================== Group Color System, Day/Night Themes & High-Contrast Names ===================== */
+:root{--ink:var(--text)}
+body{transition:background-color .25s ease,color .2s ease}
+body.theme-day{
+  color-scheme:light;
+  background:linear-gradient(180deg,#faf9f5 0%,#f1f6fc 100%);
+  background-attachment:fixed;
+}
+body.theme-day header{background:linear-gradient(135deg,#163056 0%,#25539e 100%)}
+body.theme-day .tabs button.on{background:#faf9f5;border-color:#faf9f5;color:#1e3a8a}
+
+/* High-contrast crisp person names (Day) */
+.cat-expected .chip:not(.gone){background:#f8fafc;border-color:#cbd5e1;color:#0f172a;font-weight:600}
+.cat-expected .chip:not(.gone).drag:hover{background:#e2e8f0;border-color:#94a3b8;box-shadow:0 3px 8px rgba(15,23,42,.12)}
+.chip .grip{color:#64748b}
+.m-pill:not(.gone):not(.leave):not(.cover):not(.ot):not(.pending):not(.approved):not(.cross){
+  background:#f8fafc;border-color:#cbd5e1;color:#0f172a;font-weight:600;
+}
+
+/* Per-group distinct low-saturation palette (Day) */
+[data-group="Recipe"]{
+  --grp-accent:#4f46e5;
+  --grp-head-bg:linear-gradient(180deg,#f6f8ff,#eef2ff);
+  --grp-pill-bg:#e0e7ff; --grp-pill-fg:#3730a3; --grp-pill-bd:#c7d2fe;
+}
+[data-group="Inform"]{
+  --grp-accent:#0d9488;
+  --grp-head-bg:linear-gradient(180deg,#f2fbfa,#e6f7f5);
+  --grp-pill-bg:#ccfbf1; --grp-pill-fg:#115e59; --grp-pill-bd:#99f6e4;
+}
+[data-group="Review"]{
+  --grp-accent:#8b5e34;
+  --grp-head-bg:linear-gradient(180deg,#fcfaf7,#f5efe6);
+  --grp-pill-bg:#f2e8dc; --grp-pill-fg:#6b4423; --grp-pill-bd:#decbb5;
+}
+.group[data-group],.m-card[data-group],.cap-card[data-group],.p2-floor-card[data-group]{border-top:3px solid var(--grp-accent)}
+.group[data-group] .group-head,.m-card[data-group] .m-card-head{background:var(--grp-head-bg)}
+.group[data-group] .group-head h2,.m-card[data-group] .m-card-head h2{
+  background:var(--grp-pill-bg);color:var(--grp-pill-fg);border:1px solid var(--grp-pill-bd);
+  padding:2px 11px;border-radius:999px;font-size:16px;letter-spacing:.2px;
+}
+.group[data-group] thead th.sticky{border-left:4px solid var(--grp-accent)}
+.onduty-grp[data-group],.cap-pill[data-group]{border-left:4px solid var(--grp-accent)}
+.onduty-grp[data-group] .onduty-grp-top strong{
+  background:var(--grp-pill-bg);color:var(--grp-pill-fg);border:1px solid var(--grp-pill-bd);
+  padding:2px 9px;border-radius:999px;font-size:13px;
+}
+
+/* Night shift atmospheric theme (Direction A: Deep Midnight Slate — screen only so @media print stays crisp light) */
+@media screen{
+  body.theme-night{
+    color-scheme:dark;
+    --bg:#0b1220; --card:#182235; --line:#2b3a52; --border:#2b3a52;
+    --text:#f1f5f9; --ink:#f1f5f9; --muted:#94a3b8;
+    --wknd:#17253e; --holi:#2d1924; --accent:#60a5fa;
+    --shadow:0 4px 18px rgba(2,6,23,.45); --shadow-lg:0 12px 34px rgba(2,6,23,.68);
+    background:linear-gradient(180deg,#0b1220 0%,#111c30 100%);
+    background-attachment:fixed;
+    color:var(--text);
+  }
+  body.theme-night [data-group="Recipe"]{
+    --grp-accent:#818cf8;
+    --grp-head-bg:linear-gradient(180deg,#1e2745,#19213a);
+    --grp-pill-bg:rgba(99,102,241,.22); --grp-pill-fg:#c7d2fe; --grp-pill-bd:rgba(129,140,248,.42);
+  }
+  body.theme-night [data-group="Inform"]{
+    --grp-accent:#2dd4bf;
+    --grp-head-bg:linear-gradient(180deg,#142e36,#12272f);
+    --grp-pill-bg:rgba(20,184,166,.2); --grp-pill-fg:#99f6e4; --grp-pill-bd:rgba(45,212,191,.4);
+  }
+  body.theme-night [data-group="Review"]{
+    --grp-accent:#d6a77a;
+    --grp-head-bg:linear-gradient(180deg,#2c241e,#231d19);
+    --grp-pill-bg:rgba(180,128,76,.22); --grp-pill-fg:#ecd3b8; --grp-pill-bd:rgba(214,167,122,.4);
+  }
+  body.theme-night header{background:linear-gradient(135deg,#070d19 0%,#131f3b 100%);border-bottom:1px solid #1e2d48}
+  body.theme-night .tabs button:not(.on),
+  body.theme-night .mode-switch button:not(.on){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#e2e8f0}
+  body.theme-night .tabs button:not(.on):hover,
+  body.theme-night .mode-switch button:not(.on):hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28)}
+  body.theme-night .tabs button.on{background:#0b1220;color:#93c5fd;border-color:#2b3a52}
+  body.theme-night .mode-switch button.on{background:#1e293b;color:#f1f5f9;border-color:transparent}
+  body.theme-night .operator-box button{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+  body.theme-night .operator-box button:hover{background:rgba(255,255,255,.22)}
+  body.theme-night details.info summary{color:#93c5fd}
+  body.theme-night input,body.theme-night select,body.theme-night button,body.theme-night textarea{
+    background:#0f172a;border-color:#334155;color:#f1f5f9;
+  }
+  body.theme-night ::placeholder{color:#94a3b8;opacity:1}
+  body.theme-night button:hover{background:#1e293b;border-color:#475569}
+  body.theme-night button:disabled,body.theme-night input:disabled,body.theme-night select:disabled{opacity:.48;cursor:not-allowed}
+  body.theme-night button.primary{background:linear-gradient(135deg,#2563eb,#4338ca);border-color:transparent;color:#fff}
+  body.theme-night button.danger{color:#fca5a5}
+  body.theme-night .seg{background:#0f172a;border-color:#334155}
+  body.theme-night .seg button{background:transparent;color:#cbd5e1}
+  body.theme-night .seg button.on{background:#2563eb;color:#fff}
+  body.theme-night .seg.dn button.on{background:#4f46e5;color:#fff}
+  body.theme-night .legend i{border-color:#475569}
+  body.theme-night .badge.A{background:#15803d;color:#fff}
+  body.theme-night .badge.B{background:#b45309;color:#fff}
+  body.theme-night .group-head{background:#131d2f;border-bottom-color:var(--line)}
+  body.theme-night .group[data-group] .group-head,
+  body.theme-night .m-card[data-group] .m-card-head{background:var(--grp-head-bg)}
+  body.theme-night th,body.theme-night td{border-right-color:#243247;border-bottom-color:#243247}
+  body.theme-night thead th,body.theme-night thead th.sticky,
+  body.theme-night .ot-panel thead th,body.theme-night .audit-table thead th{background:#131d2f;color:#cbd5e1}
+  body.theme-night thead th.wknd,body.theme-night td.wknd{background:var(--wknd)}
+  body.theme-night thead th.holi,body.theme-night td.holi{background:var(--holi)}
+  body.theme-night thead th .wd{color:#94a3b8}
+  body.theme-night thead th .hn{color:#fda4af}
+  body.theme-night .sticky{background:#162033;color:#f1f5f9;border-right-color:#2b3a52;box-shadow:6px 0 10px -6px rgba(2,6,23,.65)}
+  body.theme-night tr.actual td,body.theme-night tr.actual th{background:#131d2f;color:#f1f5f9}
+  body.theme-night tr.actual td.low{background:rgba(220,38,38,.22);color:#fca5a5}
+  body.theme-night th.past-locked{background-image:repeating-linear-gradient(-45deg,rgba(148,163,184,.12),rgba(148,163,184,.12) 6px,transparent 6px,transparent 12px)}
+  body.theme-night .cat-expected .chip:not(.gone){background:#233148;border-color:#3a4f70;color:#f1f5f9}
+  body.theme-night .cat-expected .chip:not(.gone).drag:hover{background:#2c3e5a;border-color:#536f96;box-shadow:0 4px 12px rgba(2,6,23,.45)}
+  body.theme-night .chip .grip{color:#94a3b8}
+  body.theme-night .chip.gone,body.theme-night .m-pill.gone{background:#151e30;border-color:#263449;color:#94a3b8}
+  body.theme-night .cat-leave .chip{background:rgba(220,38,38,.18);border-color:rgba(248,113,113,.45);color:#fecaca}
+  body.theme-night .cat-cover .chip{background:rgba(16,185,129,.18);border-color:rgba(52,211,153,.42);color:#a7f3d0}
+  body.theme-night .cat-overtime .chip{background:rgba(139,92,246,.2);border-color:rgba(167,139,250,.45);color:#ddd6fe}
+  body.theme-night .chip.pending{background:rgba(245,158,11,.18);border-color:rgba(251,191,36,.45);color:#fde68a}
+  body.theme-night .chip.approved{background:rgba(14,165,233,.18);border-color:rgba(56,189,248,.45);color:#bae6fd}
+  body.theme-night .chip.cross{background:rgba(168,85,247,.2);border-color:rgba(192,132,252,.45);color:#e9d5ff}
+  body.theme-night .chip.hit{background:rgba(245,158,11,.28) !important;border-color:#fbbf24;color:#fef3c7 !important;outline-color:#fbbf24}
+  body.theme-night td.dropzone.over{background:rgba(59,130,246,.22) !important}
+  body.theme-night .otcount{background:#0f172a;color:#94a3b8}
+  body.theme-night .otcount.full{background:rgba(220,38,38,.22);color:#fca5a5}
+  body.theme-night .addbtn,body.theme-night .m-otadd{background:rgba(99,102,241,.14);border-color:rgba(129,140,248,.5);color:#c7d2fe}
+  body.theme-night .addbtn:hover,body.theme-night .m-otadd:hover{background:rgba(99,102,241,.25)}
+  body.theme-night dialog{background:#182235;color:#f1f5f9;border:1px solid #2b3a52}
+  body.theme-night dialog::backdrop{background:rgba(2,6,23,.68)}
+  body.theme-night .kv,body.theme-night .pin-inline-box,body.theme-night .pool-sec,
+  body.theme-night .onduty-shift-col,body.theme-night .p2-sec-box,body.theme-night .p2-filter-bar,
+  body.theme-night .cap-pill,body.theme-night .cap-card,body.theme-night .roster-box,
+  body.theme-night .sv-cands,body.theme-night .gap-cands,body.theme-night .hcard .grid div{
+    background:#131d2f;border-color:#2b3a52;color:#e2e8f0;
+  }
+  body.theme-night .onduty-grp,body.theme-night .pool-entry,body.theme-night .note-card,
+  body.theme-night .gap-card,body.theme-night .p2-floor-card,body.theme-night .p2-person-row,
+  body.theme-night .hcard,body.theme-night .acard,body.theme-night .m-card,body.theme-night .m-day{
+    background:#182235;border-color:#2b3a52;color:#f1f5f9;
+  }
+  body.theme-night .cap-pill.warn{background:rgba(245,158,11,.15);border-color:rgba(251,191,36,.45)}
+  body.theme-night .cap-pill.over{background:rgba(220,38,38,.18);border-color:rgba(248,113,113,.45)}
+  /* Re-assert per-group accent borders after Night card border-color overrides */
+  body.theme-night .group[data-group],body.theme-night .m-card[data-group],
+  body.theme-night .cap-card[data-group],body.theme-night .p2-floor-card[data-group]{border-top:3px solid var(--grp-accent)}
+  body.theme-night .onduty-grp[data-group],body.theme-night .cap-pill[data-group],
+  body.theme-night .cap-pill[data-group].warn,body.theme-night .cap-pill[data-group].over{border-left:4px solid var(--grp-accent)}
+  body.theme-night .pool-sec h4,body.theme-night .cap-card h4,body.theme-night .cap-pill strong{color:#f1f5f9}
+  body.theme-night .cap-card label,body.theme-night .onduty-meta,body.theme-night .m-sec h3,
+  body.theme-night .m-day .w,body.theme-night .acard .meta,body.theme-night .hcard .grid b{color:#94a3b8}
+  body.theme-night .roster-box li{background:#1e2c44;color:#e2e8f0}
+  body.theme-night .od-chip{background:#1e293b;border-color:#334155;color:#f1f5f9}
+  body.theme-night .od-chip.od-cover{background:rgba(59,130,246,.2);border-color:rgba(96,165,250,.45);color:#bfdbfe}
+  body.theme-night .od-chip.od-cross{background:rgba(139,92,246,.2);border-color:rgba(167,139,250,.45);color:#ddd6fe}
+  body.theme-night .od-chip.od-ot{background:rgba(16,185,129,.2);border-color:rgba(52,211,153,.45);color:#a7f3d0}
+  body.theme-night .od-chip.od-leave{background:rgba(220,38,38,.18);border-color:rgba(248,113,113,.45);color:#fecaca}
+  body.theme-night .od-chip.od-gap{background:rgba(234,88,12,.2);border-color:rgba(251,146,60,.45);color:#fed7aa}
+  body.theme-night .od-chip.od-note{background:rgba(234,179,8,.18);border-color:rgba(250,204,21,.42);color:#fef08a}
+  body.theme-night .onduty-tools{background:rgba(20,184,166,.12);border-color:rgba(45,212,191,.35);color:#ccfbf1}
+  body.theme-night .tool-pill{background:#0f172a;border-color:#334155;color:#cbd5e1}
+  body.theme-night .tool-pill.on{background:#0f766e;border-color:#14b8a6;color:#fff}
+  body.theme-night .tool-tag{background:rgba(20,184,166,.2);color:#99f6e4}
+  body.theme-night .tool-tag.miss{background:rgba(220,38,38,.2);color:#fca5a5;border-color:rgba(248,113,113,.45)}
+  body.theme-night .snap-pill{background:rgba(99,102,241,.22);color:#c7d2fe;border-color:rgba(129,140,248,.42)}
+  body.theme-night .rules-box{background:rgba(14,165,233,.12);border-color:rgba(56,189,248,.32);color:#e2e8f0}
+  body.theme-night .rules-box b{color:#7dd3fc}
+  body.theme-night .compliance-banner{background:rgba(59,130,246,.14);color:#e2e8f0}
+  body.theme-night .compliance-banner.warn{background:rgba(245,158,11,.15)}
+  body.theme-night .compliance-banner.bad{background:rgba(220,38,38,.18)}
+  body.theme-night .empty{background:rgba(245,158,11,.12);border-color:rgba(251,191,36,.45);color:#fef3c7}
+  body.theme-night .gap-board,body.theme-night .sv-box{background:rgba(245,158,11,.12);border-color:rgba(251,191,36,.45)}
+  body.theme-night .gap-board-head h3,body.theme-night .sv-toggle{color:#fde68a}
+  body.theme-night .sv-warn,body.theme-night .xfer-warn,body.theme-night .health-warn.soft{background:rgba(245,158,11,.16);border-color:rgba(251,191,36,.42);color:#fde68a}
+  body.theme-night .health-warn,body.theme-night #lvMsg:not(:empty),body.theme-night #otMsg:not(:empty),body.theme-night #loginMsg:not(:empty){
+    background:rgba(220,38,38,.18);border-color:rgba(248,113,113,.45);color:#fecaca;
+  }
+  body.theme-night .ok,body.theme-night .lg.green,body.theme-night .pill-sm.win,body.theme-night .cloud-badge.st-ok{
+    background:rgba(22,163,74,.22);color:#86efac;border-color:rgba(74,222,128,.38);
+  }
+  body.theme-night .warn,body.theme-night .lg.red,body.theme-night .pill-sm.pen,body.theme-night .cloud-badge.st-offline,body.theme-night .cloud-badge.st-lock{
+    background:rgba(220,38,38,.22);color:#fca5a5;border-color:rgba(248,113,113,.4);
+  }
+  body.theme-night .lg.yellow,body.theme-night .pill-sm.bonus,body.theme-night .gap-tag,body.theme-night .cloud-badge.st-saving,body.theme-night .p2-mgr-chip{
+    background:rgba(245,158,11,.2);color:#fde68a;border-color:rgba(251,191,36,.4);
+  }
+  body.theme-night .cloud-badge{background:rgba(14,165,233,.18);color:#bae6fd;border-color:rgba(56,189,248,.38)}
+  body.theme-night .cloud-badge.st-pending{background:rgba(234,88,12,.22);color:#fed7aa;border-color:rgba(251,146,60,.4)}
+  body.theme-night .role-badge.role-admin{background:rgba(245,158,11,.2);color:#fde68a;border-color:rgba(251,191,36,.45)}
+  body.theme-night .role-badge.role-lead,body.theme-night .pill-sm.wait,body.theme-night .gap-tag.approved{background:rgba(59,130,246,.2);color:#bfdbfe;border-color:rgba(96,165,250,.45)}
+  body.theme-night .role-badge.role-member,body.theme-night .sk-badge.sk-mid,body.theme-night .pill-sm{background:#1e293b;color:#cbd5e1;border-color:#334155}
+  body.theme-night .role-badge.role-init{background:rgba(16,185,129,.2);color:#a7f3d0;border-color:rgba(52,211,153,.45)}
+  body.theme-night .sk-badge.sk-sr,body.theme-night .gap-tag.cross{background:rgba(139,92,246,.22);color:#ddd6fe;border-color:rgba(167,139,250,.45)}
+  body.theme-night .sk-badge.sk-new{background:rgba(234,88,12,.22);color:#fed7aa;border-color:rgba(251,146,60,.45)}
+  body.theme-night .pool-btn-mini,body.theme-night .pill-sm.lock,body.theme-night .rps-btn.on{background:rgba(99,102,241,.22);color:#c7d2fe;border-color:rgba(129,140,248,.45)}
+  body.theme-night .pool-btn-mini.has-pool{background:#4f46e5;color:#fff;border-color:#6366f1}
+  body.theme-night .rps-btn{background:#0f172a;border-color:#334155;color:#e2e8f0}
+  body.theme-night .pool-entry.winner{background:rgba(22,163,74,.16);border-color:rgba(74,222,128,.45)}
+  body.theme-night .pool-entry.waitlist{background:rgba(59,130,246,.16);border-color:rgba(96,165,250,.45)}
+  body.theme-night .pool-entry.disq,body.theme-night .note-card.is-pen{background:rgba(220,38,38,.16);border-color:rgba(248,113,113,.45)}
+  body.theme-night #fairnessTable th.sort-th:hover{background:#1e293b}
+  body.theme-night .hcard .tot{color:#93c5fd}
+  body.theme-night #bottomNav{background:#111c30;border-top-color:#2b3a52;box-shadow:0 -4px 18px rgba(2,6,23,.5)}
+  body.theme-night .m-card-head{border-bottom-color:#2b3a52}
+  body.theme-night .m-sec{border-bottom-color:#243247}
+  body.theme-night .m-day.wknd{background:#17253e}
+  body.theme-night .m-day.holi{background:#2d1924}
+  body.theme-night .m-day.on{border-color:#60a5fa;box-shadow:0 0 0 2px #60a5fa inset}
+  body.theme-night .m-day .hol{color:#fda4af}
+  body.theme-night .m-pill:not(.gone):not(.leave):not(.cover):not(.ot):not(.pending):not(.approved):not(.cross){
+    background:#233148;border-color:#3a4f70;color:#f1f5f9;
+  }
+  body.theme-night .m-pill.leave{background:rgba(220,38,38,.18);border-color:rgba(248,113,113,.45);color:#fecaca}
+  body.theme-night .m-pill.cover{background:rgba(16,185,129,.18);border-color:rgba(52,211,153,.42);color:#a7f3d0}
+  body.theme-night .m-pill.ot{background:rgba(139,92,246,.2);border-color:rgba(167,139,250,.45);color:#ddd6fe}
+  body.theme-night .m-pill.pending{background:rgba(245,158,11,.18);border-color:rgba(251,191,36,.45);color:#fde68a}
+  body.theme-night .m-pill.approved{background:rgba(14,165,233,.18);border-color:rgba(56,189,248,.45);color:#bae6fd}
+  body.theme-night .m-pill.cross{background:rgba(168,85,247,.2);border-color:rgba(192,132,252,.45);color:#e9d5ff}
+  /* Ghost / transparent buttons in Night mode */
+  body.theme-night .chip button,body.theme-night .m-pill .x,
+  body.theme-night .roster-box li button,body.theme-night .roster-box li .xfer-btn,
+  body.theme-night #bottomNav button,body.theme-night .compliance-banner button,
+  body.theme-night .p2-mgr-chip button{background:transparent;border-color:transparent;color:#94a3b8}
+  body.theme-night .chip button:hover{background:#ef4444;border-color:transparent;color:#fff}
+  body.theme-night .m-pill .x:hover{background:rgba(148,163,184,.2);border-color:transparent;color:#f1f5f9}
+  body.theme-night .roster-box li .xfer-btn:hover{background:rgba(59,130,246,.22);border-color:transparent;color:#93c5fd}
+  body.theme-night .roster-box li button:not(.xfer-btn):hover{background:rgba(239,68,68,.18);border-color:transparent;color:#fca5a5}
+  body.theme-night #bottomNav button:hover{background:rgba(59,130,246,.12);border-color:transparent;color:#cbd5e1}
+  body.theme-night #bottomNav button.on{background:rgba(59,130,246,.22);border-color:transparent;color:#93c5fd}
+}
+
+#transferDlg{max-width:min(460px,94vw);width:min(460px,94vw);box-sizing:border-box}
+#transferFromHint{margin:4px 0 12px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+.xfer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:10px 0}
+.xfer-field{display:flex;flex-direction:column;gap:6px;font-size:13px;white-space:normal;min-width:0}
+.xfer-field select{width:100%;min-width:0;box-sizing:border-box}
+body.mode-mobile .xfer-grid{grid-template-columns:1fr}
+@media (max-width:520px){.xfer-grid{grid-template-columns:1fr}}
+@media print{
+  *{transition:none !important}
+  body,body.theme-day,body.theme-night{background:#fff !important;color:#0f172a !important;color-scheme:light}
+  .group,.ot-panel,.sticky{box-shadow:none !important}
+}
 </style>
 </head>
 <body>
@@ -1118,12 +1364,12 @@ body.mode-mobile .p2-person-controls{width:100%}
 <dialog id="transferDlg">
   <h3 id="transferTitle">⇄ 調班／換組</h3>
   <p class="hint" id="transferFromHint"></p>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0">
-    <label style="font-size:13px">目標組別
-      <select id="transferGroup" style="width:100%;margin-top:4px"><option value="Recipe">Recipe</option><option value="Inform">Inform</option><option value="Review">Review</option></select>
+  <div class="xfer-grid">
+    <label class="xfer-field" for="transferGroup"><span>目標組別</span>
+      <select id="transferGroup"><option value="Recipe">Recipe</option><option value="Inform">Inform</option><option value="Review">Review</option></select>
     </label>
-    <label style="font-size:13px">目標班別
-      <select id="transferShift" style="width:100%;margin-top:4px"><option value="DA">DA 日班A</option><option value="DB">DB 日班B</option><option value="NA">NA 夜班A</option><option value="NB">NB 夜班B</option></select>
+    <label class="xfer-field" for="transferShift"><span>目標班別</span>
+      <select id="transferShift"><option value="DA">DA 日班A</option><option value="DB">DB 日班B</option><option value="NA">NA 夜班A</option><option value="NB">NB 夜班B</option></select>
     </label>
   </div>
   <div id="transferWarn" class="xfer-warn" hidden></div>
@@ -1870,7 +2116,13 @@ function renderOvertimePanel() {
   }
   t.appendChild(tb);
 }
+function syncShiftTheme() {
+  const isNight = viewDN === 'night';
+  document.body.classList.toggle('theme-night', isNight);
+  document.body.classList.toggle('theme-day', !isNight);
+}
 function renderSched() {
+  syncShiftTheme();
   checkAutoDeadlinePools();
   const main = $('groups'); main.textContent = '';
   $('emptyGuide').hidden = rosterHasAny();
@@ -1920,7 +2172,7 @@ function renderRosterCapStrip() {
     const low = cap.min > 0 && gSum > 0 && counts.some(c => c.n < cap.min);
     const cls = 'cap-pill' + (over ? ' over' : (low ? ' warn' : ''));
     const capTxt = cap.max > 0 ? (' / 上限 ' + (cap.max * 4)) : '（上限不限）';
-    strip.appendChild(el('div', { class: cls }, [
+    strip.appendChild(el('div', { class: cls, 'data-group': g }, [
       el('strong', { text: g + '：' + gSum + ' 人' + capTxt }),
       el('div', { class: 'cap-shifts', text: counts.map(c => c.s + ' ' + c.n).join(' · ') + (cap.min > 0 ? '｜基準 ≥' + cap.min : '') })
     ]));
@@ -1932,7 +2184,7 @@ function renderStaffingCapsPanel() {
   for (const g of GROUPS) {
     const cap = getGroupCap(g);
     const gSum = SHIFTS.reduce((a, s) => a + cfg.roster[g][s].length, 0);
-    const card = el('div', { class: 'cap-card' }, [
+    const card = el('div', { class: 'cap-card', 'data-group': g }, [
       el('h4', null, [el('span', { text: g + ' 組每班標準' }), el('span', { class: 'hint', text: '目前 ' + gSum + ' 人' })])
     ]);
     const inpMin = el('input', { type: 'number', min: '0', max: '999', value: String(cap.min), 'data-cap-g': g, 'data-cap-k': 'min' });
@@ -1962,7 +2214,7 @@ function renderRoster() {
   const box = $('rosterGroups'); box.textContent = '';
   for (const g of GROUPS) {
     const cap = getGroupCap(g);
-    const sec = el('section', { class: 'group' });
+    const sec = el('section', { class: 'group', 'data-group': g });
     sec.appendChild(el('div', { class: 'group-head' }, [el('h2', { text: g + ' 組' }), el('span', { class: 'ref', text: groupRefText(g) })]));
     const grid = el('div', { class: 'roster-grid' });
     for (const s of SHIFTS) {
@@ -2085,6 +2337,7 @@ function loadSample() {
 
 /* ===================== 頁面切換 ===================== */
 function showPage(p) {
+  syncShiftTheme();
   if (p === 'roster' && !canAdminActions()) {
     toast('⛔ 僅「管理員」可進入人員與系統設定頁');
     p = 'sched';
@@ -2313,6 +2566,7 @@ async function importFiles(files) {
 
 /* ===================== 事件 ===================== */
 function init() {
+  syncShiftTheme();
   cfg = loadConfig();
   prevLiveRoster = cloneRoster(cfg.roster);
   loadOperator(); loadAudit(); renderOperator(); updateAuditBadge();
@@ -3306,6 +3560,7 @@ function dayUnderstaffed(dn, d) {
   return GROUPS.some(g => expectedList(dn, g, d).length && getGroupCap(g).min > 0 && actualCount(dn, g, d) < getGroupCap(g).min);
 }
 function renderMobileSched() {
+  syncShiftTheme();
   const box = $('mobileSched'); if (!box) return;
   box.textContent = '';
   if (viewMode !== 'mobile') return;
@@ -3364,7 +3619,7 @@ function mX(title, fn) {
   return el('button', { type: 'button', class: 'x', title, 'aria-label': title, text: '×', onclick: fn });
 }
 function renderMobileGroup(dn, g, d) {
-  const card = el('section', { class: 'm-card', 'data-mgroup': g });
+  const card = el('section', { class: 'm-card', 'data-mgroup': g, 'data-group': g });
   const a = actualCount(dn, g, d);
   const target = getGroupCap(g).min;
   const hasRoster = expectedList(dn, g, d).length > 0;
@@ -5705,7 +5960,7 @@ function renderPhase2RosterPanel() {
     fGrid.textContent = '';
     for (const g of GROUPS) {
       const fl = p2Meta.floors[g] || { senior: 0, nonNew: 0 };
-      const card = el('div', { class: 'p2-floor-card' }, [el('h4', { text: g + ' 組每班下限' })]);
+      const card = el('div', { class: 'p2-floor-card', 'data-group': g }, [el('h4', { text: g + ' 組每班下限' })]);
       const inpSr = el('input', { type: 'number', min: '0', max: '999', value: String(fl.senior), 'data-floor-g': g, 'data-floor-k': 'senior' });
       const inpNn = el('input', { type: 'number', min: '0', max: '999', value: String(fl.nonNew), 'data-floor-g': g, 'data-floor-k': 'nonNew' });
       const onChg = () => {
@@ -6024,7 +6279,7 @@ function renderOnDutyBoard() {
       el('span', { class: 'badge ' + abOf(mk, d), text: sd.code })
     ]));
     for (const gd of sd.groups) {
-      const card = el('div', { class: 'onduty-grp', 'data-od-group': gd.g });
+      const card = el('div', { class: 'onduty-grp', 'data-od-group': gd.g, 'data-group': gd.g });
       const statusCls = gd.warns.length || gd.gaps.length ? 'lg red' : 'lg green';
       const statusTxt = gd.warns.length || gd.gaps.length ? '🔴 異常／警示' : '🟢 正常';
       card.appendChild(el('div', { class: 'onduty-grp-top' }, [
