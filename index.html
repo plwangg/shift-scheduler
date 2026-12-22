@@ -336,7 +336,8 @@ body.theme-night #toast{background:#e2e8f0;color:#0f172a}
 
 /* 登入與權限 */
 body.locked main,body.locked .head-actions{display:none}
-body.role-member #grpSeg,body.role-member #dnSeg,body.role-leader #dnSeg,body.role-member .cover-mine{display:none}
+body.role-member #grpSeg,body.role-member #dnSeg,body.role-member .cover-mine{display:none}
+body.role-leader .adm-only{display:none}
 body.admin-view .me-card,body.admin-view #otBar,body.admin-view .cover-mine,body.admin-view [data-f="mine"]{display:none}
 .head-actions{flex-wrap:wrap}
 .sync-chip{cursor:pointer;white-space:nowrap}
@@ -362,6 +363,23 @@ body.admin-view .me-card,body.admin-view #otBar,body.admin-view .cover-mine,body
 .adm-who{flex:1;min-width:0;display:flex;flex-direction:column}
 .adm-who small{font-size:11px;color:var(--muted)}
 @media (max-width:520px){.adm-row{flex-wrap:wrap}.adm-who{flex-basis:100%}}
+.name-chip.lot,.name-chip.wait{border-style:dashed}
+.name-chip.wait{background:var(--surface);border-color:var(--line-strong);color:var(--muted)}
+.cover-pair.lot{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent)}
+.act-btn:disabled{opacity:.55;cursor:not-allowed}
+.lock-tag{font-size:11px;opacity:.6}
+.mine-card{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.mine-card[hidden]{display:none}
+.row-wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.list-line{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.list-line button{font-size:12px;padding:3px 9px;white-space:nowrap}
+.hint{font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-top:4px}
+.cap-grid{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:6px;align-items:center;font-size:13px;font-weight:700}
+.pen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.cap-grid input,.pen-grid input,#lockDays{width:100%;min-width:0;padding:7px 9px;border:1px solid var(--line-strong);border-radius:9px;background:var(--card);color:var(--text)}
+#noteDlg{width:min(440px,calc(100vw - 24px))}
+#noteDlg select,#noteDlg input{width:100%;padding:9px 11px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card);color:var(--text);font-size:16px}
+button.tv-name{cursor:pointer;font-family:inherit;color:inherit;text-align:left}
 </style>
 </head>
 <body data-group="Recipe">
@@ -432,6 +450,8 @@ body.admin-view .me-card,body.admin-view #otBar,body.admin-view .cover-mine,body
     </div>
   </section>
 
+  <section class="card mine-card" id="mineCard" hidden></section>
+
   <section class="cover-card" id="coverCard" aria-live="polite"></section>
 
   <section class="card">
@@ -473,10 +493,10 @@ body.admin-view .me-card,body.admin-view #otBar,body.admin-view .cover-mine,body
 <dialog id="adminDlg" aria-labelledby="admTitle">
   <div class="dlg-head"><h2 id="admTitle">管理</h2><button type="button" class="ghost" id="btnCloseAdmin" aria-label="關閉">✕</button></div>
   <div class="dlg-body">
-    <section><h3 class="adm-h">組長指派</h3><div class="adm-leaders" id="admLeaders"></div></section>
+    <section class="adm-only"><h3 class="adm-h">組長指派</h3><div class="adm-leaders" id="admLeaders"></div></section>
     <section>
       <h3 class="adm-h" id="admCount">人員</h3>
-      <form class="adm-add" id="admAddForm">
+      <form class="adm-add adm-only" id="admAddForm">
         <input type="text" id="admName" maxlength="20" placeholder="新增姓名" aria-label="新增姓名">
         <select id="admGroup" aria-label="組別"><option>Recipe</option><option>Inform</option><option>Review</option></select>
         <select id="admShift" aria-label="班別"><option>DA</option><option>DB</option><option>NA</option><option>NB</option></select>
@@ -485,7 +505,7 @@ body.admin-view .me-card,body.admin-view #otBar,body.admin-view .cover-mine,body
       <input type="search" id="admSearch" placeholder="搜尋姓名、組別、班別" aria-label="搜尋人員">
       <div class="adm-list" id="admList"></div>
     </section>
-    <section>
+    <section class="adm-only">
       <h3 class="adm-h">首次登入啟用碼（選用）</h3>
       <form class="adm-add" id="admInviteForm">
         <input type="text" id="admInvite" maxlength="20" placeholder="留空代表不需要" autocomplete="off" aria-label="啟用碼">
@@ -513,7 +533,7 @@ body.admin-view .me-card,body.admin-view #otBar,body.admin-view .cover-mine,body
 
 <dialog id="setDlg">
   <div class="dlg-head">
-    <h2>⚙️ 系統基準設定（本地儲存）</h2>
+    <h2>⚙️ 系統設定</h2>
     <button type="button" class="ghost" id="btnCloseSet" aria-label="關閉">✕</button>
   </div>
   <div class="dlg-body">
@@ -525,6 +545,23 @@ body.admin-view .me-card,body.admin-view #otBar,body.admin-view .cover-mine,body
       <div><label class="field-lbl" for="setBaseRecipe">Recipe 基準</label><input type="number" id="setBaseRecipe" min="1" max="999" style="width:100%;padding:7px 10px;border:1px solid var(--line-strong);border-radius:9px"></div>
       <div><label class="field-lbl" for="setBaseInform">Inform 基準</label><input type="number" id="setBaseInform" min="1" max="999" style="width:100%;padding:7px 10px;border:1px solid var(--line-strong);border-radius:9px"></div>
       <div><label class="field-lbl" for="setBaseReview">Review 基準</label><input type="number" id="setBaseReview" min="1" max="999" style="width:100%;padding:7px 10px;border:1px solid var(--line-strong);border-radius:9px"></div>
+    </div>
+    <div id="ruleSet" style="display:flex;flex-direction:column;gap:14px" hidden>
+      <div>
+        <span class="field-lbl">每日加班人數上限（組別 × 加班者班別）</span>
+        <div class="cap-grid" id="capGrid"></div>
+        <div class="hint">超過上限仍可登記，提前 14 天抽籤。調高上限會讓候補遞補；調低不影響已中籤者。</div>
+      </div>
+      <div>
+        <label class="field-lbl" for="lockDays">班表提前幾天鎖定（X，0–60）</label>
+        <input type="number" id="lockDays" min="0" max="60">
+        <div class="hint">距今 X 天內（含今天與過去）組員不可修改；組長、管理員仍可調整。</div>
+      </div>
+      <div>
+        <span class="field-lbl">上月每次異常扣多少抽籤權重（%）</span>
+        <div class="pen-grid" id="penGrid"></div>
+        <div class="hint">權重＝100% −（各異常次數 × 扣分），不低於下限。權重越低，抽中機會相對越小，但永遠不是 0。</div>
+      </div>
     </div>
     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--line)">
       <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -551,6 +588,21 @@ body.admin-view .me-card,body.admin-view #otBar,body.admin-view .cover-mine,body
       <button type="button" id="tvToday">今天</button>
     </div>
     <div id="tvBody" style="display:flex;flex-direction:column;gap:12px"></div>
+  </div>
+</dialog>
+
+<dialog id="noteDlg" aria-labelledby="noteTitle">
+  <div class="dlg-head"><h2 id="noteTitle">出勤事後標註</h2><button type="button" class="ghost" id="btnCloseNote" aria-label="關閉">✕</button></div>
+  <div class="dlg-body">
+    <form class="auth-form" id="noteForm" novalidate>
+      <label><span class="field-lbl">組員</span><select id="noteWho"></select></label>
+      <label><span class="field-lbl">日期（今天或之前）</span><input type="date" id="noteDate"></label>
+      <label><span class="field-lbl">狀況</span><select id="noteType"></select></label>
+      <label><span class="field-lbl">原因說明（本人看得到）</span><input type="text" id="noteText" maxlength="100"></label>
+      <div class="auth-err" id="noteErr" role="alert"></div>
+      <button type="submit" class="primary">儲存標註</button>
+    </form>
+    <div id="noteList"></div>
   </div>
 </dialog>
 
@@ -650,6 +702,7 @@ function normalizeState(raw) {
       out.roster[g][s] = [...new Set(arr.map(cleanName).filter(Boolean))];
     }
   }
+  if (raw.rules) Object.assign(out, { rules: raw.rules, notes: raw.notes || [], log: raw.log || [], mine: raw.mine });
   return out;
 }
 
@@ -725,6 +778,8 @@ const accountId = (g, s, n) => g + '|' + s + '|' + n;
 const parseId = id => { const [group, shift, ...n] = id.split('|'); return { group, shift, name: n.join('|') }; };
 const isMember = () => Boolean(user && user.role === 'member');
 const isAdmin = () => Boolean(user && user.role === 'admin');
+const isLeader = () => Boolean(user && user.role === 'leader');
+const canManage = p => isAdmin() || (isLeader() && (p.shift === user.shift || p.shift === OPPOSITE[user.shift]));
 const isAdminName = n => ADMIN_NAMES.some(a => a.toLowerCase() === n.toLowerCase());
 // 組員畫面只呈現與自己有關的人：本班日只看自己與代我的人；對班日看得到可代班的請假者。
 function visibleDay(st, cv) {
@@ -948,7 +1003,7 @@ async function syncOnce() {
     const changed = takeServer(r, told);
     const msgs = [...(r.conflicts || []).map(m => '⚠️ ' + m), ...(r.notices || [])];
     if (msgs.length) toast(msgs.join('｜'));
-    if (role !== user.role) { acting = false; applyRole(); } else if (changed) refresh();
+    if (role !== user.role) { acting = false; applyRole(); } else if (changed) { renderManageBtn(); refresh(); }
     if (!pendingCount()) break;
   }
   syncedAt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
@@ -981,21 +1036,23 @@ function refresh() {
 function applyRole() {
   const b = document.body.classList;
   for (const r of ['admin', 'leader', 'member']) b.toggle('role-' + r, user.role === r);
-  if (!isAdmin()) {
-    acting = false;
-    me = { group: user.group, shift: user.shift, name: user.name };
-    if (isMember()) viewGroup = user.group;
-    viewDN = shiftDN(user.shift);
-  }
+  if (isMember()) { acting = false; viewGroup = user.group; viewDN = shiftDN(user.shift); }
+  if (!isAdmin() && !acting) me = { group: user.group, shift: user.shift, name: user.name };
   if (isAdmin() && !acting) me = { group: viewGroup, shift: viewDN === 'day' ? 'DA' : 'NA', name: '' };
   b.toggle('admin-view', isAdmin() && !acting);
   if (dayFilter === 'mine' && !me.name) dayFilter = 'all';
   $('btnToday').hidden = isMember();
-  $('btnAdmin').hidden = $('btnSettings').hidden = !isAdmin();
+  $('btnSettings').hidden = !isAdmin();
+  renderManageBtn();
   $('btnResetDemo').hidden = cloud;
   if (isMember()) { if ($('todayDlg').open) $('todayDlg').close(); }
-  if (!isAdmin()) for (const id of ['adminDlg', 'setDlg']) if ($(id).open) $(id).close();
+  if (!isAdmin()) for (const id of isLeader() ? ['setDlg'] : ['adminDlg', 'setDlg', 'noteDlg']) if ($(id).open) $(id).close();
   refresh();
+}
+function renderManageBtn() {
+  $('btnAdmin').hidden = !(isAdmin() || (isLeader() && state.rules));
+  $('btnAdmin').textContent = isAdmin() ? '👥 管理' : '👥 組員';
+  $('admTitle').textContent = isAdmin() ? '管理' : '本班與對班組員';
 }
 function renderIdentity() {
   const pill = $('idPill');
@@ -1003,11 +1060,11 @@ function renderIdentity() {
     el('span', { class: 'shift-tag', text: isAdmin() ? '管理員' : ROLE_LABEL[user.role] + '｜' + user.group + ' · ' + user.shift + '（對班 ' + OPPOSITE[user.shift] + '）' }));
 }
 function renderRoleBanner() {
-  if (!isAdmin()) return;
+  if (!isAdmin() && !acting) return;
   $('readonlyBanner').hidden = false;
-  $('readonlyText').textContent = acting ? '✏️ 管理員代登記：' + me.name + '（' + me.group + ' ' + me.shift + '）' : '👁️ 管理員檢視。要替組員登記，請到「管理」按「代登記」。';
+  $('readonlyText').textContent = acting ? (isAdmin() ? '✏️ 管理員代登記：' : '✏️ 組長代排班：') + me.name + '（' + me.group + ' ' + me.shift + '）' : '👁️ 管理員檢視。要替組員登記，請到「管理」按「代登記」。';
   $('btnBackMine').hidden = !acting;
-  $('btnBackMine').textContent = '結束代登記';
+  $('btnBackMine').textContent = isAdmin() ? '結束代登記' : '結束代排班';
 }
 
 function enter() {
@@ -1233,30 +1290,33 @@ function actAs(id) {
   applyRole();
 }
 function openAdmin() {
-  if (!isAdmin()) return;
+  if (!isAdmin() && !isLeader()) return;
   $('admSearch').value = '';
-  $('admInvite').value = adminInfo.invite;
+  if (isAdmin()) $('admInvite').value = adminInfo.invite;
   renderAdmin();
   $('adminDlg').showModal();
 }
 function renderAdmin() {
   const people = GROUPS.flatMap(g => SHIFTS.flatMap(s => state.roster[g][s].map(n => ({ id: accountId(g, s, n), g, s, n }))));
+  const info = isAdmin() ? adminInfo : { leaders: {}, pins: [] };
   $('admLeaders').replaceChildren(...SHIFTS.map(s => {
     const sel = el('select', { 'data-leader': s, onchange: async e => { if (await adminCmd('leader', { shift: s, id: e.target.value })) toast('✓ 已更新 ' + s + ' 組長'); } },
       [el('option', { value: '', text: '未指派' }), ...people.filter(p => p.s === s).map(p => el('option', { value: p.id, text: p.n + '（' + p.g + '）' }))]);
-    sel.value = adminInfo.leaders[s] || '';
+    sel.value = info.leaders[s] || '';
     return el('label', {}, [el('span', { class: 'field-lbl', text: s + ' 組長' }), sel]);
   }));
   const q = $('admSearch').value.trim().toLowerCase();
-  const list = people.filter(p => !q || (p.n + ' ' + p.g + ' ' + p.s).toLowerCase().includes(q));
-  $('admCount').textContent = '人員 ' + people.length;
+  const mine = people.filter(p => isAdmin() || (canManage({ shift: p.s }) && p.id !== user.id));
+  const list = mine.filter(p => !q || (p.n + ' ' + p.g + ' ' + p.s).toLowerCase().includes(q));
+  $('admCount').textContent = '人員 ' + mine.length;
   $('admList').replaceChildren(...list.map(p => {
-    const hasPin = adminInfo.pins.includes(p.id);
+    const hasPin = info.pins.includes(p.id);
     return el('div', { class: 'adm-row', 'data-id': p.id }, [
-      el('div', { class: 'adm-who' }, [el('b', { text: p.n }), el('small', { text: p.g + ' · ' + p.s + (adminInfo.leaders[p.s] === p.id ? '・組長' : '') + (hasPin ? '' : '・未設 PIN') })]),
-      el('button', { type: 'button', 'data-act': 'act', text: '代登記', onclick: () => actAs(p.id) }),
-      el('button', { type: 'button', 'data-act': 'reset', text: '重設 PIN', disabled: !hasPin, onclick: async () => { if (window.confirm('重設「' + p.n + '」的 PIN？下次登入需重新設定。') && await adminCmd('resetPin', { id: p.id })) toast('✓ 已重設 PIN'); } }),
-      el('button', { type: 'button', 'data-act': 'remove', class: 'danger', text: '移除', onclick: async () => { if (window.confirm('從名單移除「' + p.n + '」？') && await adminCmd('remove', { id: p.id })) toast('✓ 已移除'); } })
+      el('div', { class: 'adm-who' }, [el('b', { text: p.n }), el('small', { text: p.g + ' · ' + p.s + (info.leaders[p.s] === p.id ? '・組長' : '') + (hasPin || !isAdmin() ? '' : '・未設 PIN') })]),
+      el('button', { type: 'button', 'data-act': 'act', text: isAdmin() ? '代登記' : '排班', onclick: () => actAs(p.id) }),
+      state.rules && el('button', { type: 'button', 'data-act': 'note', text: '標註', onclick: () => openNote(p.id) }),
+      isAdmin() && el('button', { type: 'button', 'data-act': 'reset', text: '重設 PIN', disabled: !hasPin, onclick: async () => { if (window.confirm('重設「' + p.n + '」的 PIN？下次登入需重新設定。') && await adminCmd('resetPin', { id: p.id })) toast('✓ 已重設 PIN'); } }),
+      isAdmin() && el('button', { type: 'button', 'data-act': 'remove', class: 'danger', text: '移除', onclick: async () => { if (window.confirm('從名單移除「' + p.n + '」？') && await adminCmd('remove', { id: p.id })) toast('✓ 已移除'); } })
     ]);
   }));
 }
@@ -1299,13 +1359,13 @@ function dayCovers(mk, grp, dn, d) {
   }
   const uncovered = st.leaves.filter(l => !byLeave[l]);
   for (const o of st.ots) {
-    status[o] = byOt[o] ? 'cover' : !st.leaves.length ? 'plain' : (raw[o] === EXTRA || !uncovered.length) ? 'extra' : 'pending';
+    status[o] = st.lot ? 'lot' : byOt[o] ? 'cover' : !st.leaves.length ? 'plain' : (raw[o] === EXTRA || !uncovered.length) ? 'extra' : 'pending';
   }
   const pending = st.ots.filter(o => status[o] === 'pending');
   return { st, byOt, byLeave, status, uncovered, pending, free: st.ots.filter(o => status[o] !== 'cover') };
 }
 function otStatusText(cv, o) {
-  return { cover: '代 ' + cv.byOt[o], plain: '純加班', extra: '補人力', pending: '待指定代班' }[cv.status[o]];
+  return { cover: '代 ' + cv.byOt[o], plain: '純加班', extra: '補人力', pending: '待指定代班', lot: '待抽籤' + (cv.byOt[o] ? '・代 ' + cv.byOt[o] : '') }[cv.status[o]];
 }
 function monthCoverIssues(mk, grp, dn) {
   const uncovered = [], pending = [];
@@ -1324,6 +1384,29 @@ function setCover(mk, grp, d, otShift, otName, value) {
   rec.cover[otShift] = m;
 }
 
+/* ===================== 鎖定・抽籤 ===================== */
+// 規則與開獎結果由伺服器決定（state.rules）；本機模式沒有 rules，行為照舊。
+const md = iso => +iso.slice(5, 7) + '/' + +iso.slice(8);
+const dateOf = (mk, d) => mk + '-' + pad2(d);
+const isLockedDay = (mk, d) => Boolean(state.rules) && (Date.parse(dateOf(mk, d)) - Date.parse(taipeiNow().iso)) / DAY_MS <= state.rules.lockDays;
+const blocked = (mk, d) => isMember() && isLockedDay(mk, d);
+const LOCK_MSG = '🔒 班表已鎖定，如需調整請洽組長';
+// 回傳正取 ok、候補 wait；lot = 超過上限、尚未開獎
+function otQueue(mk, grp, d, s, regs) {
+  const q = { ok: regs, wait: [], lot: false, cap: null, dr: null };
+  if (!state.rules) return q;
+  const rec = rawDayRec(mk, grp, d), dr = (rec && rec.draw && rec.draw[s]) || null;
+  q.dr = dr;
+  q.cap = Math.max(state.rules.caps[grp][s], dr ? dr.cap : 0);
+  if (dr) {
+    let free = q.cap - regs.filter(n => dr.win.includes(n)).length;
+    q.ok = regs.filter(n => dr.win.includes(n) || (!dr.order.includes(n) && free-- > 0)); // 尚未同步的新登記先佔空位
+    q.wait = regs.filter(n => !q.ok.includes(n)).sort((a, b) => (dr.order.indexOf(a) + 1 || 999) - (dr.order.indexOf(b) + 1 || 999));
+  } else if (dateOf(mk, d) > state.rules.drawnTo) q.lot = regs.length > q.cap;
+  return q;
+}
+const isStandby = (mk, d, p) => otQueue(mk, p.group, d, p.shift, getShiftArr(getDayRec(mk, p.group, d).ot, p.shift)).wait.includes(p.name);
+
 function dayStaffing(mk, grp, dn, d) {
   const duty = dutyShiftFor(dn, mk, d);
   const opp = OPPOSITE[duty];
@@ -1333,13 +1416,15 @@ function dayStaffing(mk, grp, dn, d) {
   const leaves = [...new Set(getShiftArr(rec.leave, duty).filter(n => rosterDuty.includes(n)))];
   const ots = [...new Set(getShiftArr(rec.ot, opp).filter(n => rosterOpp.includes(n)))];
   const expected = rosterDuty.length;
-  const actual = expected - leaves.length + ots.length;
+  const q = otQueue(mk, grp, d, opp, ots);
+  const otN = q.lot ? q.cap : q.ok.length;
+  const actual = expected - leaves.length + otN;
   const baseline = Number(state.baselines[grp]) || 1;
-  return { duty, opp, expected, leaves, ots, actual, baseline, short: actual < baseline, gap: Math.max(0, baseline - actual) };
+  return { duty, opp, expected, leaves, ots: q.ok, wait: q.wait, lot: q.lot, cap: q.cap, dr: q.dr, otN, actual, baseline, short: actual < baseline, gap: Math.max(0, baseline - actual) };
 }
 
 function getPersonMonthDays(mk, person) {
-  const nDays = daysInMonth(mk), leaves = [], ots = [];
+  const nDays = daysInMonth(mk), leaves = [], ots = [], standby = [];
   let dutyCount = 0;
   const dn = shiftDN(person.shift);
   for (let d = 1; d <= nDays; d++) {
@@ -1349,10 +1434,10 @@ function getPersonMonthDays(mk, person) {
       dutyCount++;
       if (getShiftArr(rec.leave, person.shift).includes(person.name)) leaves.push(d);
     } else if (getShiftArr(rec.ot, person.shift).includes(person.name)) {
-      ots.push(d);
+      (isStandby(mk, d, person) ? standby : ots).push(d); // 候補不算出勤與 7 天上限
     }
   }
-  return { dutyCount, leaves, ots };
+  return { dutyCount, leaves, ots, standby };
 }
 
 /* ===================== OT Weekend Rule & Consecutive Days ===================== */
@@ -1381,7 +1466,7 @@ function isPersonWorkingUtc(person, utcMs) {
   const rec = getDayRec(mk, person.group, d);
   return duty === person.shift
     ? !getShiftArr(rec.leave, person.shift).includes(person.name)
-    : getShiftArr(rec.ot, person.shift).includes(person.name);
+    : getShiftArr(rec.ot, person.shift).includes(person.name) && !isStandby(mk, d, person);
 }
 
 function maxConsecutiveStreakInMonth(mk, person) {
@@ -1418,6 +1503,7 @@ function canEditCurrentView() {
 
 function toggleMyLeave(d) {
   if (!canEditCurrentView() || dutyShiftFor(viewDN, monthKey, d) !== me.shift) return;
+  if (blocked(monthKey, d)) return toast(LOCK_MSG);
   const rec = ensureDayRec(monthKey, me.group, d);
   const arr = [...new Set(getShiftArr(rec.leave, me.shift))];
   const idx = arr.indexOf(me.name);
@@ -1481,10 +1567,19 @@ function otAddedToast(d, check, extra) {
 function toggleMyOt(d) {
   if (!canEditCurrentView()) return;
   if (dutyShiftFor(viewDN, monthKey, d) === me.shift) { toast('本班當班日無法勾選加班'); return; }
-  const { ots } = getPersonMonthDays(monthKey, me);
-  const isAdding = !ots.includes(d);
+  const { ots, standby } = getPersonMonthDays(monthKey, me);
+  const isAdding = !ots.includes(d) && !standby.includes(d);
+  if (blocked(monthKey, d) && !standby.includes(d)) return toast(LOCK_MSG); // 鎖定後只能撤回候補
+  if (isAdding && isLeader() && isLockedDay(monthKey, d)) {
+    const st = dayStaffing(monthKey, me.group, viewDN, d);
+    if (st.cap !== null && (st.lot ? st.cap : st.ots.length) >= st.cap) return toast('⚠️ 已達加班上限 ' + st.cap + ' 人，鎖定後不可超過');
+  }
   const curValid = validateOtSet(monthKey, ots).ok;
   const nextDays = isAdding ? [...ots, d] : ots.filter(x => x !== d);
+  const queued = () => {
+    const st = dayStaffing(monthKey, me.group, viewDN, d);
+    return st.wait.includes(me.name) ? '｜名額已滿，列為候補' : st.lot ? '｜超過上限，待抽籤' : '';
+  };
   const check = validateOtSet(monthKey, nextDays);
   // Allow removal if current stored state was somehow already invalid (never trap user)
   if (!check.ok && (isAdding || curValid)) {
@@ -1500,13 +1595,13 @@ function toggleMyOt(d) {
       openCoverPicker(d, true, streakAtDay(monthKey, me, d, true));
     } else if (c.uncovered.length === 1) {
       addOtRecord(d, c.uncovered[0]);
-      otAddedToast(d, check, '你代替 ' + c.uncovered[0] + ' 加班');
+      otAddedToast(d, check, '你代替 ' + c.uncovered[0] + ' 加班' + queued());
     } else if (c.st.leaves.length) {
       addOtRecord(d, EXTRA);
-      otAddedToast(d, check, '請假者皆已有代班，記為補人力');
+      otAddedToast(d, check, '請假者皆已有代班，記為補人力' + queued());
     } else {
       addOtRecord(d, '');
-      otAddedToast(d, check, '純加班');
+      otAddedToast(d, check, '純加班' + queued());
     }
     return;
   }
@@ -1529,7 +1624,7 @@ function toggleMyOt(d) {
 }
 
 function openCoverPicker(d, isNew, streak) {
-  if (!canEditCurrentView()) return;
+  if (!canEditCurrentView() || blocked(monthKey, d)) return;
   const c = dayCovers(monthKey, me.group, viewDN, d);
   if (!isNew && (c.st.opp !== me.shift || !c.st.ots.includes(me.name))) return;
   const cur = c.byOt[me.name] || '';
@@ -1572,7 +1667,7 @@ const pendingDismissed = new Set();
 function promptMyPending(skipDay) {
   if ($('coverDlg').open || $('authDlg').open || !canEditCurrentView()) return;
   for (let d = 1; d <= daysInMonth(monthKey); d++) {
-    if (d === skipDay) continue;
+    if (d === skipDay || blocked(monthKey, d)) continue;
     const c = dayCovers(monthKey, me.group, shiftDN(me.shift), d);
     if (c.st.opp === me.shift && c.status[me.name] === 'pending' && !pendingDismissed.has(monthKey + '|' + me.name + '|' + d)) {
       openCoverPicker(d, false, 0);
@@ -1636,6 +1731,7 @@ function render() {
   renderRoleBanner();
   renderSummary();
   renderOtBar();
+  renderMine();
   renderCoverSummary();
   renderCalendar();
 }
@@ -1827,7 +1923,9 @@ function renderCalendar() {
     const st = cv.st;
     const isMyDuty = st.duty === myShiftInView;
     const myOnLeave = editable && isMyDuty && st.leaves.includes(me.name);
-    const myOnOt = editable && !isMyDuty && st.ots.includes(me.name);
+    const myWait = editable && !isMyDuty && st.wait.includes(me.name);
+    const myOnOt = editable && !isMyDuty && (st.ots.includes(me.name) || myWait);
+    const locked = isLockedDay(monthKey, d), noEdit = blocked(monthKey, d);
 
     if (dayFilter === 'short' && !st.short) continue;
     if (dayFilter === 'mine' && !myOnLeave && !myOnOt) continue;
@@ -1843,7 +1941,8 @@ function renderCalendar() {
       el('div', { class: 'day-num' }, [
         el('span', { text: String(d) }),
         el('span', { class: 'dow-m', text: '(' + WEEK[dow] + ')' }),
-        holi ? el('span', { class: 'day-holi', text: holi, title: holi }) : null
+        holi ? el('span', { class: 'day-holi', text: holi, title: holi }) : null,
+        locked ? el('span', { class: 'lock-tag', text: '🔒', title: '班表已鎖定' }) : null
       ]),
       el('span', { class: 'pill ' + (isMyDuty ? 'grp' : 'neutral'), text: editable ? (isMyDuty ? '本班 ' + st.duty : '對班 ' + st.duty) : st.duty })
     ]);
@@ -1860,6 +1959,7 @@ function renderCalendar() {
 
     const chipsArea = el('div', { class: 'chips-area' });
     const seen = visibleDay(st, cv);
+    const waiting = isMember() ? st.wait.filter(n => n === me.name) : st.wait;
     if (seen.leaves.length) {
       chipsArea.appendChild(el('div', { class: 'chip-line' }, [
         el('span', { class: 'chip-lbl', text: '假' }),
@@ -1868,7 +1968,7 @@ function renderCalendar() {
           const covered = cv.byLeave[n];
           return el('span', {
             class: 'name-chip leave' + (isMeChip ? ' is-me' : ''),
-            title: covered ? '已有代班：' + covered : '未找到代班'
+            title: covered ? (st.lot ? '代班待抽籤：' : '已有代班：') + covered : '未找到代班'
           }, [el('span', { text: isMeChip ? n + '(我)' : n, style: 'overflow:hidden;text-overflow:ellipsis' }), covered ? null : el('span', { class: 'cover-none', text: '未代' })]);
         })
       ]));
@@ -1878,14 +1978,20 @@ function renderCalendar() {
         el('span', { class: 'chip-lbl', text: '加' }),
         ...seen.ots.map(n => {
           const isMeChip = editable && st.opp === me.shift && n === me.name;
-          return el('span', { class: 'name-chip ot' + (isMeChip ? ' is-me' : ''), text: isMeChip ? n + '(我)' : n });
+          return el('span', { class: 'name-chip ot' + (st.lot ? ' lot' : '') + (isMeChip ? ' is-me' : ''), text: isMeChip ? n + '(我)' : n });
         })
       ]));
       chipsArea.appendChild(el('div', { class: 'cover-line' }, seen.ots.map(n =>
-        el('span', { class: 'cover-pair' + (cv.status[n] === 'pending' ? ' pending' : cv.status[n] === 'cover' ? '' : ' muted'),
+        el('span', { class: 'cover-pair' + (cv.status[n] === 'pending' ? ' pending' : cv.status[n] === 'lot' ? ' lot' : cv.status[n] === 'cover' ? '' : ' muted'),
           text: cv.status[n] === 'cover' ? n + ' 代 ' + cv.byOt[n] : n + '・' + otStatusText(cv, n) }))));
     }
-    if (!st.leaves.length && !st.ots.length) {
+    if (waiting.length) {
+      chipsArea.appendChild(el('div', { class: 'chip-line' }, [
+        el('span', { class: 'chip-lbl', text: '候' }),
+        ...waiting.map(n => el('span', { class: 'name-chip wait' + (editable && st.opp === me.shift && n === me.name ? ' is-me' : ''), text: (st.wait.indexOf(n) + 1) + '. ' + n }))
+      ]));
+    }
+    if (!st.leaves.length && !st.ots.length && !st.wait.length) {
       chipsArea.appendChild(el('span', { style: 'font-size:11px;color:var(--muted)', text: '全員正常出勤' }));
     }
 
@@ -1893,7 +1999,7 @@ function renderCalendar() {
     if (editable) {
       if (isMyDuty) {
         actEl = el('div', { class: 'day-act' }, [
-          el('button', { type: 'button', class: 'act-btn ' + (myOnLeave ? 'leave-on' : 'leave-off'), text: myOnLeave ? '已請假 ✕' : '請假', onclick: () => toggleMyLeave(d) })
+          el('button', { type: 'button', class: 'act-btn ' + (myOnLeave ? 'leave-on' : 'leave-off'), disabled: noEdit, text: noEdit ? (myOnLeave ? '已請假 🔒' : '🔒 已鎖定') : myOnLeave ? '已請假 ✕' : '請假', onclick: () => toggleMyLeave(d) })
         ]);
       } else {
         const wouldNeedWknd = !myOnOt && !wknd && ((myOtCheck.total === 5 && myOtCheck.wknd < 1) || (myOtCheck.total === 6 && myOtCheck.wknd < 2));
@@ -1902,10 +2008,11 @@ function renderCalendar() {
           el('button', {
             type: 'button',
             class: 'act-btn ' + (myOnOt ? 'ot-on' : 'ot-off') + ((wouldNeedWknd || atCap) ? ' ot-hint-wknd' : ''),
-            text: myOnOt ? '已加班 ✕' : (wknd ? '+ 週末加班' : '+ 加班'),
+            disabled: noEdit && !myWait,
+            text: myWait ? '撤回候補 ✕' : noEdit ? (myOnOt ? '已加班 🔒' : '🔒 已鎖定') : myOnOt ? (st.lot ? '待抽籤 ✕' : '已加班 ✕') : (wknd ? '+ 週末加班' : '+ 加班'),
             onclick: () => toggleMyOt(d)
           }),
-          myOnOt && cv.uncovered.length && (cv.byOt[me.name] || cv.status[me.name] !== 'cover') ? el('button', {
+          myOnOt && !myWait && !noEdit && cv.uncovered.length && (cv.byOt[me.name] || cv.status[me.name] !== 'cover') ? el('button', {
             type: 'button', class: 'act-btn cover-edit' + (cv.status[me.name] === 'pending' ? ' pending' : ''), 'data-cover-edit': String(d),
             text: cv.status[me.name] === 'pending' ? '待指定代班 ✎' : cv.byOt[me.name] ? '代：' + cv.byOt[me.name] + ' ✎' : '接手代班 ✎',
             onclick: () => openCoverPicker(d, false)
@@ -1942,7 +2049,8 @@ function openDayDetail(d) {
     el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' }, [
       el('span', { class: 'pill ' + (st.short ? 'err' : 'ok'), text: '實到 ' + st.actual + ' / 基準 ' + st.baseline }),
       el('span', { class: 'pill neutral', text: '當班 ' + st.duty + ' 編制 ' + st.expected + ' 人' }),
-      el('span', { class: 'pill neutral', text: '對班 ' + st.opp + ' 支援加班 ' + st.ots.length + ' 人' })
+      el('span', { class: 'pill neutral', text: '對班 ' + st.opp + ' 支援加班 ' + st.otN + ' 人' + (st.cap === null ? '' : '／上限 ' + st.cap) }),
+      isLockedDay(monthKey, d) && el('span', { class: 'pill warn', text: '🔒 已鎖定' })
     ]),
     !isMember() && el('div', { class: 'roster-sec' }, [
       el('span', { class: 'field-lbl', text: '✅ 當班出勤（' + st.duty + '，' + workingDuty.length + ' 人）— 僅供檢視' }),
@@ -1954,7 +2062,7 @@ function openDayDetail(d) {
       el('span', { class: 'field-lbl', text: '🔴 當班請假（' + st.duty + '，' + st.leaves.length + ' 人）' }),
       el('div', { class: 'roster-chips' }, seen.leaves.length
         ? seen.leaves.map(n => el('span', { class: 'name-chip leave' + (editable && st.duty === me.shift && n === me.name ? ' is-me' : ''),
-          }, [el('span', { text: n, style: 'text-decoration:line-through' }), cv.byLeave[n] ? '｜已有代班：' + cv.byLeave[n] : '｜未找到代班']))
+          }, [el('span', { text: n, style: 'text-decoration:line-through' }), cv.byLeave[n] ? (st.lot ? '｜代班待抽籤：' : '｜已有代班：') + cv.byLeave[n] : '｜未找到代班']))
         : [el('span', { style: 'font-size:12px;color:var(--muted)', text: '無' })]
       )
     ]),
@@ -1965,9 +2073,15 @@ function openDayDetail(d) {
             text: n + '｜' + otStatusText(cv, n) }))
         : [el('span', { style: 'font-size:12px;color:var(--muted)', text: '無' })]
       )
-    ])
+    ]),
+    drawSection(st, dateOf(monthKey, d)),
+    logSection(dateOf(monthKey, d), viewGroup, [st.duty, st.opp])
   ].filter(Boolean));
-  if (editable && st.opp === me.shift && st.ots.includes(me.name) && cv.uncovered.length) {
+  if (state.rules && (isAdmin() || isLeader()) && dateOf(monthKey, d) <= taipeiNow().iso) {
+    const grp = viewGroup;
+    body.appendChild(el('button', { type: 'button', class: 'act-btn leave-off', id: 'btnNoteDay', text: '📝 標註出勤狀況', onclick: () => { $('dayDlg').close(); openNote('', dateOf(monthKey, d), grp); } }));
+  }
+  if (editable && !blocked(monthKey, d) && st.opp === me.shift && st.ots.includes(me.name) && cv.uncovered.length) {
     body.appendChild(el('button', { type: 'button', class: 'act-btn cover-edit', text: '修改我代替的人 ✎', onclick: () => { $('dayDlg').close(); openCoverPicker(d, false); } }));
   }
   $('dayDlg').showModal();
@@ -1979,7 +2093,107 @@ function openSettings() {
   $('setBaseRecipe').value = state.baselines.Recipe;
   $('setBaseInform').value = state.baselines.Inform;
   $('setBaseReview').value = state.baselines.Review;
+  const rules = state.rules;
+  $('ruleSet').hidden = !rules;
+  if (rules) {
+    const num = (id, value, min, max, label) => el('input', { type: 'number', id, min: String(min), max, value: String(value), 'aria-label': label });
+    $('capGrid').replaceChildren(el('span'), ...SHIFTS.map(s => el('span', { text: s })),
+      ...GROUPS.flatMap(g => [el('span', { text: g }), ...SHIFTS.map(s => num('cap-' + g + '-' + s, rules.caps[g][s], 0, 99, g + ' ' + s + ' 上限'))]));
+    $('lockDays').value = rules.lockDays;
+    $('penGrid').replaceChildren(...Object.entries({ ...ANOMALY, floor: '權重下限' }).map(([k, label]) =>
+      el('label', {}, [el('span', { class: 'field-lbl', text: label }), num('pen-' + k, k === 'floor' ? rules.floor : rules.penalty[k], k === 'floor' ? 1 : 0, 100, label)])));
+  }
   $('setDlg').showModal();
+}
+function readRules() {
+  const v = id => $(id).value;
+  return {
+    caps: Object.fromEntries(GROUPS.map(g => [g, Object.fromEntries(SHIFTS.map(s => [s, v('cap-' + g + '-' + s)]))])),
+    lockDays: v('lockDays'), floor: v('pen-floor'),
+    penalty: Object.fromEntries(Object.keys(ANOMALY).map(k => [k, v('pen-' + k)]))
+  };
+}
+
+/* ===================== 抽籤結果・出勤標註 ===================== */
+const ANOMALY = { uncovered: '請假未找代班', cancel: '臨時取消代班', late: '遲到', leave: '臨請', other: '其他原因' };
+const NOTE_TYPES = ['late', 'leave', 'cancel', 'other'];
+const pct = w => Math.round(w * 100) + '%';
+const line = (text, side) => el('div', { class: 'list-line' }, [el('span', { text }), side]);
+const tag = (text, cls) => el('span', { class: 'pill ' + cls, text });
+
+function drawSection(st, iso) {
+  if (!state.rules || !(st.ots.length + st.wait.length)) return null;
+  const kids = [el('h4', { text: '加班名額・抽籤' })], dr = st.dr, drawDay = md(isoAdd(iso, -14));
+  if (st.lot) {
+    kids.push(el('div', { class: 'hint', text: '登記 ' + st.ots.length + ' 人／上限 ' + st.cap + ' 人，' + drawDay + ' 開獎。' }));
+    kids.push(...st.ots.map(n => line(n, tag('待抽籤', 'neutral'))));
+  } else {
+    if (dr && dr.lottery) kids.push(el('div', { class: 'hint', text: drawDay + ' 開獎，上限 ' + st.cap + ' 人。依抽出順序中籤，其餘依序候補。' }));
+    const rank = n => (dr && dr.order.indexOf(n) + 1) || 999;
+    const name = n => n + (dr && dr.w && dr.w[n] !== undefined ? '（權重 ' + pct(dr.w[n]) + '）' : '');
+    const show = n => !isMember() || (dr && dr.lottery) || n === me.name;
+    kids.push(...[...st.ots].sort((a, b) => rank(a) - rank(b)).filter(show).map(n => line(name(n), tag(dr && dr.lottery ? '中籤' : '正取', 'ok'))));
+    kids.push(...st.wait.filter(show).map(n => line(name(n), tag('候補 ' + (st.wait.indexOf(n) + 1), 'warn'))));
+    if (dr && dr.seed) kids.push(el('div', { class: 'hint', text: '抽籤種子（稽核用）：' + dr.seed }));
+  }
+  return el('div', { id: 'drawSec' }, kids);
+}
+function logSection(iso, grp, shifts) {
+  const list = (state.log || []).filter(x => x.date === iso && x.group === grp && shifts.includes(x.shift));
+  return list.length ? el('div', {}, [el('h4', { text: '鎖定後異動' }), ...list.map(x => el('div', { class: 'hint', text: x.at.slice(5, 16) + ' ' + x.by + '：' + x.text }))]) : null;
+}
+
+function renderMine() {
+  const card = $('mineCard'), m = state.mine;
+  card.hidden = !m || !state.rules || isAdmin() || acting;
+  if (card.hidden) return;
+  const notes = (state.notes || []).filter(n => n.id === user.id);
+  const item = a => line(md(a.date) + ' ' + ANOMALY[a.type] + (a.note ? '｜' + a.note : ''),
+    el('span', { class: 'hint', text: (notes.find(n => n.date === a.date && n.type === a.type) || { by: '系統' }).by }));
+  const block = (title, list) => list.length ? [el('div', { class: 'hint', text: title }), ...list.map(item)] : [];
+  card.replaceChildren(
+    el('div', { class: 'row-wrap' }, [
+      el('b', { text: '我的抽籤權重' }),
+      tag(pct(m.weight), m.weight < 1 ? 'warn' : 'ok'),
+      el('span', { class: 'hint', text: '依 ' + +m.prevMonth.slice(5) + ' 月出勤紀錄' + (m.prev.length ? '' : '（無異常）') + '・距今 ' + state.rules.lockDays + ' 天內班表鎖定' })
+    ]),
+    ...block('上月紀錄（影響本月抽籤）', m.prev),
+    ...block('本月紀錄（影響下月抽籤）', m.current)
+  );
+}
+
+function noteTargets(grp) {
+  return (grp ? [grp] : GROUPS).flatMap(g => SHIFTS.flatMap(s => state.roster[g][s].map(n => ({ id: accountId(g, s, n), group: g, shift: s, name: n }))))
+    .filter(p => canManage(p) && p.id !== user.id);
+}
+function openNote(id, date, grp) {
+  if (!state.rules || !(isAdmin() || isLeader())) return;
+  $('noteWho').replaceChildren(...noteTargets(grp).map(p => el('option', { value: p.id, text: p.name + '（' + p.group + ' ' + p.shift + '）' })));
+  if (id) $('noteWho').value = id;
+  $('noteType').replaceChildren(...NOTE_TYPES.map(v => el('option', { value: v, text: ANOMALY[v] })));
+  $('noteDate').max = taipeiNow().iso;
+  $('noteDate').value = date && date <= taipeiNow().iso ? date : taipeiNow().iso;
+  $('noteText').value = $('noteErr').textContent = '';
+  renderNoteList();
+  $('noteDlg').showModal();
+}
+function renderNoteList() {
+  const id = $('noteWho').value;
+  const list = (state.notes || []).filter(n => n.id === id).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 20);
+  $('noteList').replaceChildren(...list.map(n => line(md(n.date) + ' ' + ANOMALY[n.type] + (n.text ? '｜' + n.text : '') + '（' + n.by + '）',
+    isAdmin() || n.by === user.name ? el('button', { type: 'button', text: '刪除', onclick: () => sendNote('del', { nid: n.nid }) }) : null)));
+}
+async function sendNote(cmd, value) {
+  try {
+    await syncNow();
+    const r = await api('note', { cmd, value });
+    if (!r.ok) { if (r.error === 'AUTH') expireSession(); else $('noteErr').textContent = r.message; return; }
+    takeServer(r, base);
+    $('noteErr').textContent = $('noteText').value = '';
+    renderNoteList();
+    refresh();
+    toast(cmd === 'del' ? '✓ 已刪除標註' : '✓ 已標註');
+  } catch (_) { $('noteErr').textContent = '需要連上雲端才能標註'; }
 }
 
 /* ===================== Supervisor: Today Attendance (read-only) ===================== */
@@ -1988,7 +2202,6 @@ let tvShown = '', tvSnap = '';
 const DN_LABEL = { day: '☀️ 日班', night: '🌙 夜班' };
 const DN_HOURS = { day: '07:20–19:20', night: '19:20–翌日 07:20' };
 const isoAdd = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * DAY_MS).toISOString().slice(0, 10);
-const md2 = iso => +iso.slice(5, 7) + '/' + +iso.slice(8);
 
 // Shift on the floor right now; a night shift is dated by the evening it starts.
 function currentShift() {
@@ -1998,10 +2211,17 @@ function currentShift() {
   return { iso: today, dn: t < '19:20' ? 'day' : 'night' };
 }
 
-function tvGroupCard(grp, c) {
+function tvGroupCard(grp, c, iso) {
   const st = c.st, open = c.uncovered.length + c.pending.length;
   const regular = state.roster[grp][st.duty].filter(n => !st.leaves.includes(n));
-  const chip = (cls, name, note) => el('span', { class: 'tv-name ' + cls }, [name, note && el('small', { text: note })]);
+  // 組長／管理員點姓名即可事後標註
+  const chip = (cls, name, note, shift) => {
+    const id = accountId(grp, shift, name);
+    const tap = Boolean(state.rules) && iso <= taipeiNow().iso && canManage({ shift }) && id !== user.id;
+    const marks = (state.notes || []).filter(n => n.id === id && n.date === iso).map(n => ANOMALY[n.type]).join('、');
+    return el(tap ? 'button' : 'span', { class: 'tv-name ' + cls, type: tap && 'button', title: tap && '標註出勤', onclick: tap ? () => openNote(id, iso) : null },
+      [name, note && el('small', { text: note }), marks && el('small', { text: '📝' + marks })]);
+  };
   return el('article', { class: 'tv-card', 'data-group': grp }, [
     el('div', { class: 'tv-head' }, [
       el('span', { class: 'pill grp', text: grp }),
@@ -2014,11 +2234,12 @@ function tvGroupCard(grp, c) {
     ]),
     el('div', { class: 'tv-sub', text: st.leaves.length ? '請假 ' + st.leaves.length : '無人請假' }),
     st.leaves.length > 0 && el('div', { class: 'tv-list' }, st.leaves.map(n =>
-      chip(c.byLeave[n] ? 'leave' : 'leave open', n, c.byLeave[n] ? c.byLeave[n] + ' 代班' : '未找到代班'))),
-    el('div', { class: 'tv-sub', text: '上班 ' + st.actual + (st.ots.length ? '（含加班 ' + st.ots.length + '）' : '') }),
+      chip(c.byLeave[n] ? 'leave' : 'leave open', n, c.byLeave[n] ? c.byLeave[n] + (st.lot ? ' 代班（待抽籤）' : ' 代班') : '未找到代班', st.duty))),
+    el('div', { class: 'tv-sub', text: '上班 ' + st.actual + (st.otN ? '（含加班 ' + st.otN + '）' : '') }),
     el('div', { class: 'tv-list' }, [
-      ...st.ots.map(o => chip(c.status[o] === 'pending' ? 'ot pending' : 'ot', o, st.opp + ' 加班・' + otStatusText(c, o))),
-      ...regular.map(n => chip('', n))
+      ...st.ots.map(o => chip(c.status[o] === 'pending' ? 'ot pending' : 'ot', o, st.opp + ' 加班・' + otStatusText(c, o), st.opp)),
+      ...st.wait.map((o, i) => chip('', o, '候補 ' + (i + 1) + '（不上班）', st.opp)),
+      ...regular.map(n => chip('', n, '', st.duty))
     ])
   ]);
 }
@@ -2030,24 +2251,24 @@ function renderToday() {
   tvShown = iso;
   tvSnap = tvKey();
   const mk = iso.slice(0, 7), d = +iso.slice(8);
-  $('tvTitle').textContent = (iso === today ? '今日出勤' : '出勤查詢') + '｜' + md2(iso) + '（' + WEEK[weekday(mk, d)] + '）' + (HOLIDAYS[iso] ? '・' + HOLIDAYS[iso] : '');
+  $('tvTitle').textContent = (iso === today ? '今日出勤' : '出勤查詢') + '｜' + md(iso) + '（' + WEEK[weekday(mk, d)] + '）' + (HOLIDAYS[iso] ? '・' + HOLIDAYS[iso] : '');
   $('tvDate').value = iso;
 
   const issues = [];
   const total = { actual: 0, expected: 0, leave: 0, ot: 0 };
-  // 組長：本班與對班（同為日班或夜班）；管理員：全部
-  const order = !isAdmin() ? [shiftDN(user.shift)] : now.iso === iso && now.dn === 'night' ? ['night', 'day'] : ['day', 'night'];
+  // 組長、管理員看全部班別（舊後端只給組長本班與對班）
+  const order = !isAdmin() && !state.rules ? [shiftDN(user.shift)] : now.iso === iso && now.dn === 'night' ? ['night', 'day'] : ['day', 'night'];
   const sections = order.map(dn => {
     let actual = 0, expected = 0;
     const cards = GROUPS.map(grp => {
       const c = dayCovers(mk, grp, dn, d), st = c.st;
       actual += st.actual; expected += st.expected;
-      total.leave += st.leaves.length; total.ot += st.ots.length;
+      total.leave += st.leaves.length; total.ot += st.otN;
       const where = DN_LABEL[dn].slice(-2) + ' ' + grp + '：';
       if (st.short) issues.push(where + '人力缺 ' + st.gap + ' 人');
       if (c.uncovered.length) issues.push(where + c.uncovered.join('、') + ' 請假未找到代班');
       if (c.pending.length) issues.push(where + c.pending.join('、') + ' 加班待指定代班');
-      return tvGroupCard(grp, c);
+      return tvGroupCard(grp, c, iso);
     });
     total.actual += actual; total.expected += expected;
     return el('section', { class: 'tv-shift tv-' + dn, 'data-dn': dn }, [
@@ -2062,11 +2283,11 @@ function renderToday() {
 
   $('tvBody').replaceChildren(...[
     iso === today && now.iso !== today && el('div', { class: 'readonly-banner' }, [
-      el('span', { text: '現在仍在班的是昨晚（' + md2(now.iso) + '）夜班' }),
+      el('span', { text: '現在仍在班的是昨晚（' + md(now.iso) + '）夜班' }),
       el('button', { type: 'button', text: '查看昨晚', onclick: () => { tvIso = ''; tvShown = now.iso; renderToday(); } })
     ]),
     el('div', { class: 'tv-sub', text: (cloud ? '依雲端排班登記推算' : '依本瀏覽器內的排班登記推算') + '，不是刷卡紀錄。應到＝當班編制；實到＝應到－請假＋加班。' }),
-    el('div', { class: 'tv-total', text: (isAdmin() ? '全天' : DN_LABEL[shiftDN(user.shift)].slice(-2)) + '實到 ' + total.actual + ' ／ 應到 ' + total.expected + '・請假 ' + total.leave + '・加班 ' + total.ot }),
+    el('div', { class: 'tv-total', text: (order.length > 1 ? '全天' : DN_LABEL[order[0]].slice(-2)) + '實到 ' + total.actual + ' ／ 應到 ' + total.expected + '・請假 ' + total.leave + '・加班 ' + total.ot }),
     el('div', { class: 'tv-alert' + (issues.length ? '' : ' ok') }, issues.length
       ? issues.map(t => el('div', { text: '⚠️ ' + t }))
       : ['✓ 各組人力足夠，沒有待處理的代班']),
@@ -2112,7 +2333,7 @@ $('btnSaveSet').addEventListener('click', () => {
   state.baselines.Recipe = Math.max(1, parseInt($('setBaseRecipe').value, 10) || 3);
   state.baselines.Inform = Math.max(1, parseInt($('setBaseInform').value, 10) || 6);
   state.baselines.Review = Math.max(1, parseInt($('setBaseReview').value, 10) || 20);
-  if (cloud) adminCmd('settings', { anchor: state.anchor, baselines: state.baselines }).then(ok => ok && toast('✓ 已更新基準設定'));
+  if (cloud) adminCmd('settings', { anchor: state.anchor, baselines: state.baselines, ...(state.rules ? readRules() : {}) }).then(ok => ok && toast('✓ 已更新基準設定'));
   else { saveState(); toast('✓ 已更新基準設定'); }
   $('setDlg').close();
   render();
@@ -2157,8 +2378,8 @@ $('btnResetDemo').addEventListener('click', () => {
 $('btnPrevM').addEventListener('click', () => { monthKey = shiftMonth(monthKey, -1); otAlertText = ''; render(); });
 $('btnNextM').addEventListener('click', () => { monthKey = shiftMonth(monthKey, 1); otAlertText = ''; render(); });
 $('grpSeg').addEventListener('click', e => { const b = e.target.closest('button[data-grp]'); if (b && !isMember()) { viewGroup = b.dataset.grp; endActing(); } });
-$('dnSeg').addEventListener('click', e => { const b = e.target.closest('button[data-dn]'); if (b && isAdmin()) { viewDN = b.dataset.dn; endActing(); } });
-function endActing() { if (isAdmin()) { acting = false; applyRole(); } else render(); }
+$('dnSeg').addEventListener('click', e => { const b = e.target.closest('button[data-dn]'); if (b && !isMember()) { viewDN = b.dataset.dn; endActing(); } });
+function endActing() { if (isAdmin() || acting) { acting = false; applyRole(); } else render(); }
 $('filterSeg').addEventListener('click', e => {
   const b = e.target.closest('button[data-f]');
   if (!b) return;
@@ -2166,7 +2387,7 @@ $('filterSeg').addEventListener('click', e => {
   if (dayFilter === 'mine' && !canEditCurrentView()) { viewGroup = me.group; viewDN = shiftDN(me.shift); }
   render();
 });
-$('btnBackMine').addEventListener('click', () => { if (isAdmin()) return endActing(); viewGroup = me.group; viewDN = shiftDN(me.shift); render(); });
+$('btnBackMine').addEventListener('click', () => { if (isAdmin()) return endActing(); if (acting) { acting = false; applyRole(); } viewGroup = me.group; viewDN = shiftDN(me.shift); render(); });
 $('authForm').addEventListener('submit', onAuthSubmit);
 $('authDlg').addEventListener('cancel', e => e.preventDefault());
 $('authDlg').addEventListener('close', () => { if (document.body.classList.contains('locked')) $('authDlg').showModal(); });
@@ -2186,6 +2407,12 @@ $('admInviteForm').addEventListener('submit', async e => {
   e.preventDefault();
   if (await adminCmd('invite', { code: $('admInvite').value })) toast('✓ 已儲存啟用碼');
 });
+$('btnCloseNote').addEventListener('click', () => $('noteDlg').close());
+$('noteWho').addEventListener('change', renderNoteList);
+$('noteForm').addEventListener('submit', e => {
+  e.preventDefault();
+  sendNote('add', { id: $('noteWho').value, date: $('noteDate').value, type: $('noteType').value, text: $('noteText').value });
+});
 $('syncChip').addEventListener('click', () => syncNow());
 window.addEventListener('online', () => syncNow());
 document.addEventListener('visibilitychange', () => { if (!document.hidden) syncNow(); });
@@ -2204,7 +2431,7 @@ $('coverDlg').addEventListener('close', () => {
   if (d != null) pendingDismissed.add(monthKey + '|' + me.name + '|' + d);
   setTimeout(() => promptMyPending(), 0);
 });
-for (const id of ['dayDlg', 'setDlg', 'coverDlg', 'todayDlg', 'pinDlg', 'adminDlg']) {
+for (const id of ['dayDlg', 'setDlg', 'coverDlg', 'todayDlg', 'pinDlg', 'adminDlg', 'noteDlg']) {
   $(id).addEventListener('click', e => { if (e.target === $(id)) $(id).close(); });
 }
 
