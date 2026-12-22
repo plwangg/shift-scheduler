@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>技術員自助排班系統｜四班二輪</title>
+<title>排班不求人</title>
 <style>
 :root{
   --bg:#f4f7fb; --bg-end:#ebf2fc; --card:#ffffff; --surface:#f8fafc;
@@ -292,6 +292,47 @@ body.theme-night #toast{background:#e2e8f0;color:#0f172a}
   body{background:#fff !important;color:#0f172a !important}
   .card,.day-card,.stat-card,.ot-bar{box-shadow:none !important;break-inside:avoid}
 }
+/* Supervisor: today attendance (read-only) */
+#todayDlg{width:min(1080px,calc(100vw - 24px));max-height:92vh;overflow-x:hidden}
+.tv-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tv-nav input{padding:6px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card);min-width:0}
+.tv-day{--card:#fff;--surface:#f8fafc;--line:#e2e8f0;--text:#0f172a;--muted:#475569;
+  --ok:#047857;--ok-bg:#ecfdf5;--ok-bd:#a7f3d0;--err:#b91c1c;--err-bg:#fef2f2;--err-bd:#fecaca;
+  --ot:#c2410c;--ot-bg:#fff7ed;--ot-bd:#fed7aa;--warn:#92400e;--warn-bg:#fffbeb;--warn-bd:#fde68a;background:#eef3fb}
+@media screen{
+.tv-night{--card:#182235;--surface:#111a2c;--line:#27354d;--text:#f1f5f9;--muted:#a8b6cb;
+  --ok:#34d399;--ok-bg:rgba(16,185,129,.16);--ok-bd:rgba(52,211,153,.38);--err:#f87171;--err-bg:rgba(239,68,68,.18);--err-bd:rgba(248,113,113,.4);
+  --ot:#fb923c;--ot-bg:rgba(249,115,22,.18);--ot-bd:rgba(251,146,60,.42);--warn:#fbbf24;--warn-bg:rgba(245,158,11,.16);--warn-bd:rgba(251,191,36,.38);background:#0b1220}
+.tv-night [data-group="Recipe"]{--grp:#818cf8;--grp-bg:rgba(99,102,241,.22);--grp-fg:#c7d2fe;--grp-bd:rgba(129,140,248,.42)}
+.tv-night [data-group="Inform"]{--grp:#2dd4bf;--grp-bg:rgba(20,184,166,.2);--grp-fg:#99f6e4;--grp-bd:rgba(45,212,191,.4)}
+.tv-night [data-group="Review"]{--grp:#d6a77a;--grp-bg:rgba(180,128,76,.22);--grp-fg:#ecd3b8;--grp-bd:rgba(214,167,122,.4)}
+}
+.tv-shift{border-radius:var(--radius);padding:12px;color:var(--text);display:flex;flex-direction:column;gap:10px}
+.tv-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tv-head h3{margin:0;font-size:16px}
+.tv-sub{font-size:12px;color:var(--muted);font-weight:600}
+.tv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.tv-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--grp);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tv-list{display:flex;flex-wrap:wrap;gap:5px}
+.tv-name{font-size:13px;font-weight:700;padding:3px 9px;border-radius:8px;background:var(--surface);border:1px solid var(--line);overflow-wrap:anywhere}
+.tv-name small{font-size:11px;font-weight:600;margin-left:6px}
+.tv-name.ot{background:var(--ot-bg);border-color:var(--ot-bd)}
+.tv-name.ot small{color:var(--ot)}
+.tv-name.pending{background:var(--warn-bg);border-color:var(--warn-bd)}
+.tv-name.pending small{color:var(--warn)}
+.tv-name.leave{background:var(--err-bg);border-color:var(--err-bd)}
+.tv-name.leave small{color:var(--ok)}
+.tv-name.leave.open small{color:var(--err);font-weight:800}
+.tv-alert{border:1px solid var(--err-bd);background:var(--err-bg);border-radius:12px;padding:9px 14px;font-size:13px;font-weight:600}
+.tv-alert.ok{border-color:var(--ok-bd);background:var(--ok-bg);color:var(--ok)}
+.tv-total{font-size:15px;font-weight:800}
+@media (max-width:960px){.tv-grid{grid-template-columns:1fr}}
+@media (max-width:520px){
+  #todayDlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}
+  #todayDlg .dlg-body{padding:12px 10px}
+  .tv-shift{padding:8px}
+  #todayDlg .dlg-head{position:sticky;top:0;z-index:2;background:var(--card)}
+}
 </style>
 </head>
 <body data-group="Recipe">
@@ -300,12 +341,13 @@ body.theme-night #toast{background:#e2e8f0;color:#0f172a}
     <div class="brand">
       <div class="brand-dot" aria-hidden="true"></div>
       <div>
-        <h1>技術員四班二輪｜自助排班</h1>
+        <h1>排班不求人</h1>
         <div class="sub">個人識別・填完直接生效・雙班人力即時同步</div>
       </div>
     </div>
     <div class="head-actions">
       <span class="id-pill" id="idPill">尚未識別身分</span>
+      <button type="button" class="primary" id="btnToday">📋 今日出勤</button>
       <button type="button" id="btnSwitchId">👤 切換身分</button>
       <button type="button" id="btnSettings" title="輪班基準日與人力基準設定">⚙️ 設定</button>
     </div>
@@ -445,6 +487,22 @@ body.theme-night #toast{background:#e2e8f0;color:#0f172a}
       </div>
       <button type="button" class="primary" id="btnSaveSet">儲存設定</button>
     </div>
+  </div>
+</dialog>
+
+<dialog id="todayDlg" aria-labelledby="tvTitle">
+  <div class="dlg-head">
+    <h2 id="tvTitle">今日出勤</h2>
+    <button type="button" class="ghost" id="btnCloseToday" aria-label="關閉">✕</button>
+  </div>
+  <div class="dlg-body">
+    <div class="tv-nav">
+      <button type="button" id="tvPrev" aria-label="前一天">‹</button>
+      <input type="date" id="tvDate" aria-label="選擇日期">
+      <button type="button" id="tvNext" aria-label="後一天">›</button>
+      <button type="button" id="tvToday">今天</button>
+    </div>
+    <div id="tvBody" style="display:flex;flex-direction:column;gap:12px"></div>
   </div>
 </dialog>
 
@@ -1389,7 +1447,122 @@ function openSettings() {
   $('setDlg').showModal();
 }
 
+/* ===================== Supervisor: Today Attendance (read-only) ===================== */
+let tvIso = ''; // '' = follow today (Asia/Taipei)
+let tvShown = '', tvSnap = '';
+const DN_LABEL = { day: '☀️ 日班', night: '🌙 夜班' };
+const DN_HOURS = { day: '07:20–19:20', night: '19:20–翌日 07:20' };
+const isoAdd = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * DAY_MS).toISOString().slice(0, 10);
+const md2 = iso => +iso.slice(5, 7) + '/' + +iso.slice(8);
+
+// Shift on the floor right now; a night shift is dated by the evening it starts.
+function currentShift() {
+  const t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
+  const today = taipeiNow().iso;
+  if (t < '07:20') return { iso: isoAdd(today, -1), dn: 'night' };
+  return { iso: today, dn: t < '19:20' ? 'day' : 'night' };
+}
+
+function tvGroupCard(grp, c) {
+  const st = c.st, open = c.uncovered.length + c.pending.length;
+  const regular = state.roster[grp][st.duty].filter(n => !st.leaves.includes(n));
+  const chip = (cls, name, note) => el('span', { class: 'tv-name ' + cls }, [name, note && el('small', { text: note })]);
+  return el('article', { class: 'tv-card', 'data-group': grp }, [
+    el('div', { class: 'tv-head' }, [
+      el('span', { class: 'pill grp', text: grp }),
+      el('span', { class: 'tv-sub', text: '當班 ' + st.duty }),
+      el('span', { class: 'pill ' + (st.short ? 'err' : open ? 'warn' : 'ok'), text: st.short ? '缺 ' + st.gap + ' 人' : open ? '代班未定' : '人力足' })
+    ]),
+    el('div', {}, [
+      el('span', { class: 'tv-total', text: '實到 ' + st.actual + ' ／ 應到 ' + st.expected }),
+      el('span', { class: 'tv-sub', text: '　基準 ' + st.baseline })
+    ]),
+    el('div', { class: 'tv-sub', text: st.leaves.length ? '請假 ' + st.leaves.length : '無人請假' }),
+    st.leaves.length > 0 && el('div', { class: 'tv-list' }, st.leaves.map(n =>
+      chip(c.byLeave[n] ? 'leave' : 'leave open', n, c.byLeave[n] ? c.byLeave[n] + ' 代班' : '未找到代班'))),
+    el('div', { class: 'tv-sub', text: '上班 ' + st.actual + (st.ots.length ? '（含加班 ' + st.ots.length + '）' : '') }),
+    el('div', { class: 'tv-list' }, [
+      ...st.ots.map(o => chip(c.status[o] === 'pending' ? 'ot pending' : 'ot', o, st.opp + ' 加班・' + otStatusText(c, o))),
+      ...regular.map(n => chip('', n))
+    ])
+  ]);
+}
+
+function renderToday() {
+  const now = currentShift(), today = taipeiNow().iso, 
+    // a night shift on screen stays on screen past midnight until it ends
+    iso = tvIso || (now.dn === 'night' && tvShown === now.iso ? now.iso : today);
+  tvShown = iso;
+  tvSnap = tvKey();
+  const mk = iso.slice(0, 7), d = +iso.slice(8);
+  $('tvTitle').textContent = (iso === today ? '今日出勤' : '出勤查詢') + '｜' + md2(iso) + '（' + WEEK[weekday(mk, d)] + '）' + (HOLIDAYS[iso] ? '・' + HOLIDAYS[iso] : '');
+  $('tvDate').value = iso;
+
+  const issues = [];
+  const total = { actual: 0, expected: 0, leave: 0, ot: 0 };
+  const order = now.iso === iso && now.dn === 'night' ? ['night', 'day'] : ['day', 'night'];
+  const sections = order.map(dn => {
+    let actual = 0, expected = 0;
+    const cards = GROUPS.map(grp => {
+      const c = dayCovers(mk, grp, dn, d), st = c.st;
+      actual += st.actual; expected += st.expected;
+      total.leave += st.leaves.length; total.ot += st.ots.length;
+      const where = DN_LABEL[dn].slice(-2) + ' ' + grp + '：';
+      if (st.short) issues.push(where + '人力缺 ' + st.gap + ' 人');
+      if (c.uncovered.length) issues.push(where + c.uncovered.join('、') + ' 請假未找到代班');
+      if (c.pending.length) issues.push(where + c.pending.join('、') + ' 加班待指定代班');
+      return tvGroupCard(grp, c);
+    });
+    total.actual += actual; total.expected += expected;
+    return el('section', { class: 'tv-shift tv-' + dn, 'data-dn': dn }, [
+      el('div', { class: 'tv-head' }, [
+        el('h3', { text: DN_LABEL[dn] + ' ' + dutyShiftFor(dn, mk, d) }),
+        el('span', { class: 'tv-sub', text: DN_HOURS[dn] + '・實到 ' + actual + ' ／ 應到 ' + expected }),
+        now.iso === iso && now.dn === dn && el('span', { class: 'pill ok', text: '現在上班中' })
+      ]),
+      el('div', { class: 'tv-grid' }, cards)
+    ]);
+  });
+
+  $('tvBody').replaceChildren(...[
+    iso === today && now.iso !== today && el('div', { class: 'readonly-banner' }, [
+      el('span', { text: '現在仍在班的是昨晚（' + md2(now.iso) + '）夜班' }),
+      el('button', { type: 'button', text: '查看昨晚', onclick: () => { tvIso = ''; tvShown = now.iso; renderToday(); } })
+    ]),
+    el('div', { class: 'tv-sub', text: '依本瀏覽器內的排班登記推算，不是刷卡紀錄。應到＝當班編制；實到＝應到－請假＋加班。' }),
+    el('div', { class: 'tv-total', text: '全天實到 ' + total.actual + ' ／ 應到 ' + total.expected + '・請假 ' + total.leave + '・加班 ' + total.ot }),
+    el('div', { class: 'tv-alert' + (issues.length ? '' : ' ok') }, issues.length
+      ? issues.map(t => el('div', { text: '⚠️ ' + t }))
+      : ['✓ 各組人力足夠，沒有待處理的代班']),
+    ...sections
+  ].filter(Boolean));
+}
+
+function openToday() {
+  if (localStorage.getItem(STATE_KEY)) { state = loadState(); render(); } // pick up edits from other tabs
+  tvIso = tvShown = '';
+  renderToday();
+  $('todayDlg').showModal();
+}
+
 /* ===================== Events ===================== */
+$('btnToday').addEventListener('click', openToday);
+$('btnCloseToday').addEventListener('click', () => $('todayDlg').close());
+const tvGo = iso => { tvShown = ''; tvIso = iso === taipeiNow().iso ? '' : iso; renderToday(); };
+$('tvPrev').addEventListener('click', () => tvGo(isoAdd(tvShown, -1)));
+$('tvNext').addEventListener('click', () => tvGo(isoAdd(tvShown, 1)));
+$('tvToday').addEventListener('click', () => tvGo(taipeiNow().iso));
+$('tvDate').addEventListener('change', e => { if (/^20\d\d-\d\d-\d\d$/.test(e.target.value)) tvGo(e.target.value); else e.target.value = tvShown; });
+// keep an open view current: other-tab edits, returning to the page, shift change
+function tvKey() { const n = currentShift(); return [localStorage.getItem(STATE_KEY), n.iso, n.dn, taipeiNow().iso].join('|'); }
+const tvRefresh = () => {
+  if (!$('todayDlg').open || document.hidden || tvKey() === tvSnap) return; // nothing changed: keep selection and focus
+  if (localStorage.getItem(STATE_KEY)) { state = loadState(); render(); }
+  renderToday();
+};
+window.addEventListener('storage', tvRefresh);
+document.addEventListener('visibilitychange', tvRefresh);
+setInterval(tvRefresh, 60000);
 $('btnSwitchId').addEventListener('click', openIdDialog);
 $('btnCloseId').addEventListener('click', () => $('idDlg').close());
 $('dlgNameSearch').addEventListener('input', renderIdDialog);
@@ -1489,12 +1662,16 @@ $('coverDlg').addEventListener('close', () => {
   if (d != null) pendingDismissed.add(monthKey + '|' + me.name + '|' + d);
   setTimeout(() => promptMyPending(), 0);
 });
-for (const id of ['idDlg', 'dayDlg', 'setDlg', 'coverDlg']) {
+for (const id of ['idDlg', 'dayDlg', 'setDlg', 'coverDlg', 'todayDlg']) {
   $(id).addEventListener('click', e => { if (e.target === $(id)) $(id).close(); });
 }
 
 render();
-if (isFirstVisit) openIdDialog(); else promptMyPending();
+const startSelf = () => { if (isFirstVisit) openIdDialog(); else promptMyPending(); };
+if (location.hash === '#today') { // supervisor bookmark: straight to the attendance view
+  openToday();
+  $('todayDlg').addEventListener('close', startSelf, { once: true });
+} else startSelf();
 })();
 </script>
 </body>
