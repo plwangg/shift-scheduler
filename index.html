@@ -202,6 +202,14 @@ main{max-width:1360px;margin:0 auto;padding:16px 18px 48px;display:flex;flex-dir
   max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 .name-chip.leave{background:var(--err-bg);border-color:var(--err-bd);color:var(--err);text-decoration:line-through}
+#dayDlgBody .name-chip.leave{text-decoration:none}
+.name-chip.leave:has(.cover-none){display:inline-flex;align-items:center;gap:2px}
+.cover-none{flex-shrink:0}
+.cover-pair.pending{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn)}
+.cover-pair.muted{background:var(--surface);border-color:var(--line);color:var(--muted)}
+.cover-item.pending{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn)}
+.act-btn.cover-edit.pending{border-color:var(--warn-bd);color:var(--warn);background:var(--warn-bg);border-style:solid}
+.cover-sub2{font-size:12px;font-weight:700;color:var(--muted)}
 .name-chip.ot{background:var(--ot-bg);border-color:var(--ot-bd);color:var(--ot)}
 .name-chip.is-me{box-shadow:0 0 0 1.5px var(--accent);font-weight:800}
 
@@ -211,6 +219,28 @@ main{max-width:1360px;margin:0 auto;padding:16px 18px 48px;display:flex;flex-dir
 .act-btn.leave-on{background:var(--err-bg);border-color:var(--err-bd);color:var(--err)}
 .act-btn.ot-on{background:var(--ot-bg);border-color:var(--ot-bd);color:var(--ot)}
 .act-btn.ot-hint-wknd{border-style:dashed;color:var(--muted)}
+
+/* OT cover (代班) */
+.cover-line{display:flex;flex-wrap:wrap;gap:3px;align-items:center;font-size:11px;color:var(--muted)}
+.cover-pair{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:6px;background:var(--ok-bg);border:1px solid var(--ok-bd);color:var(--ok);max-width:100%}
+.cover-none{display:inline-block;font-size:10px;font-weight:700;padding:0 5px;border-radius:999px;background:var(--err-bg);border:1px solid var(--err-bd);color:var(--err);text-decoration:none;margin-left:2px}
+.act-btn.cover-edit{margin-top:4px;padding:3px 8px;font-size:11px;font-weight:600;background:transparent;border-style:dashed;color:var(--muted)}
+.day-card.is-jump{animation:jumpPulse 1.6s ease}
+@keyframes jumpPulse{0%,60%{box-shadow:0 0 0 3px var(--err)}100%{box-shadow:none}}
+.cover-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--err);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.cover-card.all-ok{border-left-color:var(--ok)}
+.cover-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cover-title{font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cover-sub{font-size:12px;color:var(--muted)}
+.cover-list{display:flex;flex-wrap:wrap;gap:6px;max-height:132px;overflow-y:auto}
+.cover-item{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:9px;font-size:12px;font-weight:600;background:var(--err-bg);border:1px solid var(--err-bd);color:var(--err)}
+.cover-item.is-me{box-shadow:0 0 0 1.5px var(--accent)}
+.cover-item .who{font-weight:800}
+.cover-mine{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:4px;border-top:1px dashed var(--line)}
+.cover-opt{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;font-weight:600}
+.cover-opt.on{border-color:var(--grp,var(--accent));box-shadow:0 0 0 1.5px var(--grp,var(--accent))}
+.cover-opt .tag{font-size:11px;font-weight:700;color:var(--muted)}
+.cover-opt.taken{opacity:.6}
 
 /* Modals */
 dialog{
@@ -328,6 +358,8 @@ body.theme-night #toast{background:#e2e8f0;color:#0f172a}
     </div>
   </section>
 
+  <section class="cover-card" id="coverCard" aria-live="polite"></section>
+
   <section class="card">
     <div class="cal-head">
       <div style="font-weight:800;font-size:15px" id="calTitle"></div>
@@ -379,6 +411,14 @@ body.theme-night #toast{background:#e2e8f0;color:#0f172a}
     <button type="button" class="ghost" id="btnCloseDay" aria-label="關閉">✕</button>
   </div>
   <div class="dlg-body" id="dayDlgBody"></div>
+</dialog>
+
+<dialog id="coverDlg">
+  <div class="dlg-head">
+    <h2 id="coverDlgTitle">代替誰加班？</h2>
+    <button type="button" class="ghost" id="btnCloseCover" aria-label="關閉">✕</button>
+  </div>
+  <div class="dlg-body" id="coverDlgBody"></div>
 </dialog>
 
 <dialog id="setDlg">
@@ -467,10 +507,12 @@ function buildSeedState() {
   months[mk] = {
     Recipe: {
       '16': { leave: { DA: ['陳怡君', '張家豪'] }, ot: { DB: [] } },
-      '18': { leave: { DB: ['吳佩珊', '周哲瑋'] }, ot: { DA: ['黃郁婷'] } },
       '19': { leave: { DB: ['李冠宇', '劉雅雯'] }, ot: { DA: [] } },
-      '20': { leave: { DA: ['張家豪'] }, ot: { DB: ['李冠宇'] } },
-      '22': { leave: { DB: ['吳佩珊', '劉雅雯'] }, ot: { DA: [] } }
+      '20': { leave: { DA: ['張家豪'] }, ot: { DB: ['李冠宇'] }, cover: { DB: { '李冠宇': '張家豪' } } },
+      '22': { leave: { DB: ['吳佩珊', '劉雅雯'] }, ot: { DA: ['陳怡君'] } },
+      '17': { leave: { NA: ['鄭詩涵'] }, ot: { NB: ['楊宗翰'] }, cover: { NB: { '楊宗翰': '鄭詩涵' } } },
+      '18': { leave: { DB: ['吳佩珊', '周哲瑋'], NB: ['賴佳穎', '郭明哲'] }, ot: { DA: ['黃郁婷'], NA: ['蔡承恩'] }, cover: { DA: { '黃郁婷': '吳佩珊' } } },
+      '23': { leave: { NB: ['洪婉婷'] }, ot: { NA: [] } }
     },
     Inform: {
       '17': { leave: { DA: ['陳俊宏', '張育誠'] }, ot: { DB: [] } },
@@ -599,6 +641,53 @@ function ensureDayRec(mk, grp, d) {
 }
 function getShiftArr(map, shift) { return Array.isArray(map[shift]) ? map[shift] : []; }
 
+/* ===================== OT Cover (代班) Links ===================== */
+// rec.cover = { [otShift]: { [otPerson]: leavePerson | '@extra' } }
+// '@extra' = 補人力（登記時請假者皆已有代班）. 無紀錄的舊加班依當下狀況判定：有未代請假→待指定，否則→補人力／純加班。
+const EXTRA = '@extra';
+function coverMapOf(rec, otShift) {
+  const m = rec.cover && typeof rec.cover === 'object' ? rec.cover[otShift] : null;
+  return m && typeof m === 'object' && !Array.isArray(m) ? m : {};
+}
+function rawDayRec(mk, grp, d) {
+  return (state.months[mk] && state.months[mk][grp] && state.months[mk][grp][String(d)]) || null;
+}
+// status: cover（代某人）| plain（純加班）| extra（補人力）| pending（待指定代班）
+function dayCovers(mk, grp, dn, d) {
+  const st = dayStaffing(mk, grp, dn, d);
+  const raw = coverMapOf(rawDayRec(mk, grp, d) || {}, st.opp);
+  const byOt = Object.create(null), byLeave = Object.create(null), status = Object.create(null);
+  for (const o of st.ots) {
+    const l = typeof raw[o] === 'string' ? raw[o] : '';
+    if (l && l !== EXTRA && st.leaves.includes(l) && !byLeave[l]) { byOt[o] = l; byLeave[l] = o; }
+  }
+  const uncovered = st.leaves.filter(l => !byLeave[l]);
+  for (const o of st.ots) {
+    status[o] = byOt[o] ? 'cover' : !st.leaves.length ? 'plain' : (raw[o] === EXTRA || !uncovered.length) ? 'extra' : 'pending';
+  }
+  const pending = st.ots.filter(o => status[o] === 'pending');
+  return { st, byOt, byLeave, status, uncovered, pending, free: st.ots.filter(o => status[o] !== 'cover') };
+}
+function otStatusText(cv, o) {
+  return { cover: '代 ' + cv.byOt[o], plain: '純加班', extra: '補人力', pending: '待指定代班' }[cv.status[o]];
+}
+function monthCoverIssues(mk, grp, dn) {
+  const uncovered = [], pending = [];
+  for (let d = 1; d <= daysInMonth(mk); d++) {
+    const c = dayCovers(mk, grp, dn, d);
+    c.uncovered.forEach(name => uncovered.push({ d, name, shift: c.st.duty }));
+    c.pending.forEach(name => pending.push({ d, name, shift: c.st.opp }));
+  }
+  return { uncovered, pending };
+}
+function setCover(mk, grp, d, otShift, otName, value) {
+  const rec = ensureDayRec(mk, grp, d);
+  if (!rec.cover || typeof rec.cover !== 'object' || Array.isArray(rec.cover)) rec.cover = {};
+  const m = { ...coverMapOf(rec, otShift) };
+  if (value) m[otName] = value; else delete m[otName];
+  rec.cover[otShift] = m;
+}
+
 function dayStaffing(mk, grp, dn, d) {
   const duty = dutyShiftFor(dn, mk, d);
   const opp = OPPOSITE[duty];
@@ -676,10 +765,10 @@ function maxConsecutiveStreakInMonth(mk, person) {
   return best;
 }
 
-function streakAtDay(mk, person, d) {
+function streakAtDay(mk, person, d, assumeWorking) {
   const { y, mo } = parseMonth(mk);
   const target = Date.UTC(y, mo - 1, d);
-  if (!isPersonWorkingUtc(person, target)) return 0;
+  if (!assumeWorking && !isPersonWorkingUtc(person, target)) return 0;
   let count = 1;
   for (let i = 1; i <= 21; i++) { if (isPersonWorkingUtc(person, target - i * DAY_MS)) count++; else break; }
   for (let i = 1; i <= 21; i++) { if (isPersonWorkingUtc(person, target + i * DAY_MS)) count++; else break; }
@@ -697,19 +786,60 @@ function toggleMyLeave(d) {
   const arr = [...new Set(getShiftArr(rec.leave, me.shift))];
   const idx = arr.indexOf(me.name);
   const removing = idx >= 0;
+  const oppS = OPPOSITE[me.shift];
+  const before = dayCovers(monthKey, me.group, viewDN, d);
+  const coverer = removing ? before.byLeave[me.name] : '';
   if (removing) arr.splice(idx, 1); else arr.push(me.name);
   rec.leave[me.shift] = arr;
+  const notes = [];
+  if (removing) {
+    const after = dayCovers(monthKey, me.group, viewDN, d);
+    if (!after.st.leaves.length && rec.cover) rec.cover[oppS] = {};
+    if (!after.st.leaves.length && coverer) notes.push(coverer + ' 的加班改為純加班');
+    else if (coverer) {
+      if (after.uncovered.length) {
+      setCover(monthKey, me.group, d, oppS, coverer, '');
+      notes.push(coverer + ' 需重新指定代班對象（待指定代班）');
+    } else {
+      setCover(monthKey, me.group, d, oppS, coverer, EXTRA);
+      notes.push(coverer + ' 的加班改為補人力');
+    }
+    }
+  }
+  if (!removing) {
+    const turned = before.st.ots.filter(o => before.status[o] === 'plain');
+    if (turned.length) notes.push(turned.join('、') + ' 的加班變為待指定代班');
+  }
   saveState();
   otAlertText = '';
   render();
-  if (removing) {
-    const streak = streakAtDay(monthKey, me, d);
-    toast(streak >= 7
-      ? '✓ 已取消 ' + monthKey.slice(5) + '/' + pad2(d) + ' 請假｜⚠️ 注意：已連續上班 ' + streak + ' 天'
-      : '✓ 已取消 ' + monthKey.slice(5) + '/' + pad2(d) + ' 請假（直接生效）');
-  } else {
-    toast('✓ 已登記 ' + monthKey.slice(5) + '/' + pad2(d) + ' 請假（直接生效）');
-  }
+  const streak = removing ? streakAtDay(monthKey, me, d) : 0;
+  toast((removing ? '✓ 已取消 ' : '✓ 已登記 ') + monthKey.slice(5) + '/' + pad2(d) + ' 請假（直接生效）'
+    + (notes.length ? '｜' + notes.join('｜') : '')
+    + (streak >= 7 ? '｜⚠️ 注意：已連續上班 ' + streak + ' 天' : ''));
+  promptMyPending();
+}
+
+
+let coverDraft = null; // new OT awaiting a required cover choice
+let coverModalDay = null; // day shown in an existing-OT picker
+
+function addOtRecord(d, value) {
+  const rec = ensureDayRec(monthKey, me.group, d);
+  const arr = [...new Set(getShiftArr(rec.ot, me.shift))];
+  if (!arr.includes(me.name)) arr.push(me.name);
+  rec.ot[me.shift] = arr;
+  setCover(monthKey, me.group, d, me.shift, me.name, value);
+  saveState();
+  otAlertText = '';
+  render();
+}
+
+function otAddedToast(d, check, extra) {
+  const streak = streakAtDay(monthKey, me, d);
+  const dayTag = isWeekend(monthKey, d) ? '週末' : '平日';
+  toast('✓ 已登記 ' + monthKey.slice(5) + '/' + pad2(d) + ' ' + dayTag + '加班｜' + extra + '（本月 ' + check.total + '/7 天）'
+    + (streak >= 7 ? '｜⚠️ 注意：已連續上班 ' + streak + ' 天' : ''));
 }
 
 function toggleMyOt(d) {
@@ -727,24 +857,92 @@ function toggleMyOt(d) {
     toast('⚠️ ' + check.reason);
     return;
   }
+  if (isAdding) {
+    const c = dayCovers(monthKey, me.group, viewDN, d);
+    if (c.uncovered.length >= 2) { // rule 7: nothing recorded until a cover is chosen
+      coverDraft = { d };
+      openCoverPicker(d, true, streakAtDay(monthKey, me, d, true));
+    } else if (c.uncovered.length === 1) {
+      addOtRecord(d, c.uncovered[0]);
+      otAddedToast(d, check, '你代替 ' + c.uncovered[0] + ' 加班');
+    } else if (c.st.leaves.length) {
+      addOtRecord(d, EXTRA);
+      otAddedToast(d, check, '請假者皆已有代班，記為補人力');
+    } else {
+      addOtRecord(d, '');
+      otAddedToast(d, check, '純加班');
+    }
+    return;
+  }
+  const prevCover = dayCovers(monthKey, me.group, viewDN, d).byOt[me.name] || '';
   const rec = ensureDayRec(monthKey, me.group, d);
   const arr = [...new Set(getShiftArr(rec.ot, me.shift))];
   const idx = arr.indexOf(me.name);
-  if (isAdding && idx < 0) arr.push(me.name);
-  if (!isAdding && idx >= 0) arr.splice(idx, 1);
+  if (idx >= 0) arr.splice(idx, 1);
   rec.ot[me.shift] = arr;
+  setCover(monthKey, me.group, d, me.shift, me.name, '');
   saveState();
   otAlertText = '';
   render();
+  const after = dayCovers(monthKey, me.group, viewDN, d);
+  toast('✓ 已取消 ' + monthKey.slice(5) + '/' + pad2(d) + ' 加班（本月 ' + check.total + '/7 天）'
+    + (prevCover && after.uncovered.includes(prevCover) ? '｜原代班的 ' + prevCover + ' 變回未找到代班' : '')
+    + (after.uncovered.length && after.free.length ? '｜' + after.free.join('、') + ' 可接手代班' : '')
+   );
+  promptMyPending();
+}
 
-  if (isAdding) {
-    const streak = streakAtDay(monthKey, me, d);
-    const dayTag = isWeekend(monthKey, d) ? '週末' : '平日';
-    toast(streak >= 7
-      ? '✓ 已登記 ' + monthKey.slice(5) + '/' + pad2(d) + ' ' + dayTag + '加班｜⚠️ 注意：已連續上班 ' + streak + ' 天'
-      : '✓ 已登記 ' + monthKey.slice(5) + '/' + pad2(d) + ' ' + dayTag + '加班（直接生效，本月 ' + check.total + '/7 天）');
-  } else {
-    toast('✓ 已取消 ' + monthKey.slice(5) + '/' + pad2(d) + ' 加班（本月 ' + check.total + '/7 天）');
+function openCoverPicker(d, isNew, streak) {
+  if (!canEditCurrentView()) return;
+  const c = dayCovers(monthKey, me.group, viewDN, d);
+  if (!isNew && (c.st.opp !== me.shift || !c.st.ots.includes(me.name))) return;
+  const cur = c.byOt[me.name] || '';
+  $('coverDlgTitle').textContent = parseMonth(monthKey).mo + '/' + d + ' 加班｜代替誰加班？';
+  const body = $('coverDlgBody'); body.innerHTML = '';
+  const choose = target => {
+    coverModalDay = null;
+    if (isNew) { coverDraft = null; addOtRecord(d, target); }
+    else { setCover(monthKey, me.group, d, me.shift, me.name, target); saveState(); render(); }
+    $('coverDlg').close();
+    toast('✓ ' + (isNew ? '已登記加班：' : '已設定：') + me.name + ' 代 ' + target
+      + (streak >= 7 ? '｜⚠️ 已連續上班 ' + streak + ' 天' : ''));
+    promptMyPending(d);
+  };
+  body.appendChild(el('div', { class: 'cover-sub', text: isNew
+    ? '當天有請假同事尚未找到代班，請選擇你代替誰；未選擇就關閉，這天加班不會登記。'
+    : '請選擇你在這天代替的請假同事（' + c.st.duty + '）。' }));
+  if (streak >= 7) body.appendChild(el('div', { class: 'ot-alert' }, [el('span', { text: '⚠️ 注意：已連續上班 ' + streak + ' 天' })]));
+  const opts = el('div', { class: 'roster-sec' });
+  c.st.leaves.forEach(l => {
+    const by = c.byLeave[l];
+    const taken = by && by !== me.name;
+    opts.appendChild(el('button', {
+      type: 'button', class: 'cover-opt' + (cur === l ? ' on' : '') + (taken ? ' taken' : ''),
+      disabled: taken, 'data-cover': l, onclick: () => choose(l)
+    }, [
+      el('span', { text: l + (cur === l ? '（目前）' : '') }),
+      el('span', { class: 'tag', text: taken ? '已由 ' + by + ' 代班' : (by ? '你代班中' : '未找到代班') })
+    ]));
+  });
+  body.appendChild(opts);
+  coverModalDay = isNew ? null : d;
+  if (isNew) body.appendChild(el('button', { type: 'button', class: 'ghost', id: 'btnCancelCover', text: '取消，不登記這天加班', onclick: () => $('coverDlg').close() }));
+  else body.appendChild(el('button', { type: 'button', class: 'ghost', id: 'btnLaterCover', text: '稍後再選', onclick: () => $('coverDlg').close() }));
+  $('coverDlg').showModal();
+}
+
+// Ask the logged-in OT person to resolve their own 待指定代班 days (one at a time).
+const pendingDismissed = new Set();
+function promptMyPending(skipDay) {
+  if ($('coverDlg').open || $('idDlg').open || !canEditCurrentView()) return;
+  for (let d = 1; d <= daysInMonth(monthKey); d++) {
+    if (d === skipDay) continue;
+    const c = dayCovers(monthKey, me.group, shiftDN(me.shift), d);
+    if (c.st.opp === me.shift && c.status[me.name] === 'pending' && !pendingDismissed.has(monthKey + '|' + me.name + '|' + d)) {
+      openCoverPicker(d, false, 0);
+      $('coverDlgBody').prepend(el('div', { class: 'ot-alert' }, [el('span', { text: '⚠️ 你這天的加班尚未指定代班對象，請選擇代替誰。' })]));
+      return d;
+    }
   }
 }
 
@@ -803,8 +1001,62 @@ function render() {
 
   renderSummary();
   renderOtBar();
+  renderCoverSummary();
   renderCalendar();
 }
+
+function jumpToDay(d) {
+  if (dayFilter !== 'all') dayFilter = 'all';
+  render();
+  const card = $('calGrid').querySelector('[data-day="' + d + '"]');
+  if (!card) return;
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  card.classList.remove('is-jump');
+  void card.offsetWidth;
+  card.classList.add('is-jump');
+}
+
+function renderCoverSummary() {
+  const card = $('coverCard'); card.innerHTML = '';
+  const { uncovered: list, pending } = monthCoverIssues(monthKey, viewGroup, viewDN);
+  const dnLabel = viewDN === 'day' ? '日班 DA↔DB' : '夜班 NA↔NB';
+  const md = d => parseMonth(monthKey).mo + '/' + d + '（' + WEEK[weekday(monthKey, d)] + '）';
+  card.classList.toggle('all-ok', !list.length && !pending.length);
+  card.appendChild(el('div', { class: 'cover-head' }, [
+    el('div', { class: 'cover-title' }, [
+      el('span', { text: '代班檢查' }),
+      el('span', { class: 'pill ' + (list.length ? 'err' : 'ok'), text: '未找到代班 ' + list.length + ' 人次' }),
+      el('span', { class: 'pill ' + (pending.length ? 'warn' : 'ok'), text: '待指定代班 ' + pending.length + ' 人次' })
+    ]),
+    el('span', { class: 'cover-sub', text: viewGroup + '｜' + dnLabel + '｜請假須由對班代班，月底未找到代班即違反請假原則' })
+  ]));
+  if (list.length) {
+    card.appendChild(el('div', { class: 'cover-sub2', text: '未找到代班（請假）' }));
+    card.appendChild(el('div', { class: 'cover-list' }, list.map(x => el('button', {
+      type: 'button', class: 'cover-item' + (viewGroup === me.group && x.shift === me.shift && x.name === me.name ? ' is-me' : ''),
+      title: '前往 ' + x.d + ' 日', onclick: () => jumpToDay(x.d)
+    }, [el('span', { text: md(x.d) }), el('span', { class: 'who', text: x.name }), el('span', { text: x.shift })]))));
+  }
+  if (pending.length) {
+    card.appendChild(el('div', { class: 'cover-sub2', text: '待指定代班（加班尚未選擇代替誰）' }));
+    card.appendChild(el('div', { class: 'cover-list' }, pending.map(x => el('button', {
+      type: 'button', class: 'cover-item pending' + (viewGroup === me.group && x.shift === me.shift && x.name === me.name ? ' is-me' : ''),
+      title: '前往 ' + x.d + ' 日', onclick: () => jumpToDay(x.d)
+    }, [el('span', { text: md(x.d) }), el('span', { class: 'who', text: x.name }), el('span', { text: x.shift })]))));
+  }
+  const myDn = shiftDN(me.shift);
+  const mineAll = monthCoverIssues(monthKey, me.group, myDn);
+  const mine = mineAll.uncovered.filter(x => x.name === me.name && x.shift === me.shift);
+  const minePending = mineAll.pending.filter(x => x.name === me.name && x.shift === me.shift);
+  const go = x => () => { viewGroup = me.group; viewDN = myDn; jumpToDay(x.d); };
+  card.appendChild(el('div', { class: 'cover-mine' }, [
+    el('span', { text: '我的請假未找到代班（' + me.name + '）：' + (mine.length ? mine.length + ' 天' : '無') }),
+    ...mine.map(x => el('button', { type: 'button', class: 'cover-item is-me', onclick: go(x) }, [md(x.d)])),
+    el('span', { text: '｜我的加班待指定代班：' + (minePending.length ? minePending.length + ' 天' : '無') }),
+    ...minePending.map(x => el('button', { type: 'button', class: 'cover-item pending is-me', onclick: go(x) }, [md(x.d)]))
+  ]));
+}
+
 
 function renderSummary() {
   const grid = $('summaryGrid');
@@ -931,7 +1183,8 @@ function renderCalendar() {
 
   let shown = 0;
   for (let d = 1; d <= nDays; d++) {
-    const st = dayStaffing(monthKey, viewGroup, viewDN, d);
+    const cv = dayCovers(monthKey, viewGroup, viewDN, d);
+    const st = cv.st;
     const isMyDuty = st.duty === myShiftInView;
     const myOnLeave = editable && isMyDuty && st.leaves.includes(me.name);
     const myOnOt = editable && !isMyDuty && st.ots.includes(me.name);
@@ -971,7 +1224,11 @@ function renderCalendar() {
         el('span', { class: 'chip-lbl', text: '假' }),
         ...st.leaves.map(n => {
           const isMeChip = editable && st.duty === me.shift && n === me.name;
-          return el('span', { class: 'name-chip leave' + (isMeChip ? ' is-me' : ''), text: isMeChip ? n + '(我)' : n });
+          const covered = cv.byLeave[n];
+          return el('span', {
+            class: 'name-chip leave' + (isMeChip ? ' is-me' : ''),
+            title: covered ? '已有代班：' + covered : '未找到代班'
+          }, [el('span', { text: isMeChip ? n + '(我)' : n, style: 'overflow:hidden;text-overflow:ellipsis' }), covered ? null : el('span', { class: 'cover-none', text: '未代' })]);
         })
       ]));
     }
@@ -983,6 +1240,9 @@ function renderCalendar() {
           return el('span', { class: 'name-chip ot' + (isMeChip ? ' is-me' : ''), text: isMeChip ? n + '(我)' : n });
         })
       ]));
+      chipsArea.appendChild(el('div', { class: 'cover-line' }, st.ots.map(n =>
+        el('span', { class: 'cover-pair' + (cv.status[n] === 'pending' ? ' pending' : cv.status[n] === 'cover' ? '' : ' muted'),
+          text: cv.status[n] === 'cover' ? n + ' 代 ' + cv.byOt[n] : n + '・' + otStatusText(cv, n) }))));
     }
     if (!st.leaves.length && !st.ots.length) {
       chipsArea.appendChild(el('span', { style: 'font-size:11px;color:var(--muted)', text: '全員正常出勤' }));
@@ -1003,7 +1263,12 @@ function renderCalendar() {
             class: 'act-btn ' + (myOnOt ? 'ot-on' : 'ot-off') + ((wouldNeedWknd || atCap) ? ' ot-hint-wknd' : ''),
             text: myOnOt ? '已加班 ✕' : (wknd ? '+ 週末加班' : '+ 加班'),
             onclick: () => toggleMyOt(d)
-          })
+          }),
+          myOnOt && cv.uncovered.length && (cv.byOt[me.name] || cv.status[me.name] !== 'cover') ? el('button', {
+            type: 'button', class: 'act-btn cover-edit' + (cv.status[me.name] === 'pending' ? ' pending' : ''), 'data-cover-edit': String(d),
+            text: cv.status[me.name] === 'pending' ? '待指定代班 ✎' : cv.byOt[me.name] ? '代：' + cv.byOt[me.name] + ' ✎' : '接手代班 ✎',
+            onclick: () => openCoverPicker(d, false)
+          }) : null
         ]);
       }
     }
@@ -1058,6 +1323,7 @@ function renderIdDialog() {
 
 function selectIdentity(group, shift, name) {
   me = { group, shift, name };
+  pendingDismissed.clear();
   saveMeObj(me);
   viewGroup = group;
   viewDN = shiftDN(shift);
@@ -1065,6 +1331,7 @@ function selectIdentity(group, shift, name) {
   $('idDlg').close();
   render();
   toast('👤 已切換為 ' + name + '（' + group + ' · ' + shift + '）');
+  promptMyPending();
 }
 
 function openDayDetail(d) {
@@ -1077,6 +1344,7 @@ function openDayDetail(d) {
   const body = $('dayDlgBody'); body.innerHTML = '';
   const editable = canEditCurrentView();
   const workingDuty = (state.roster[viewGroup][st.duty] || []).filter(n => !st.leaves.includes(n));
+  const cv = dayCovers(monthKey, viewGroup, viewDN, d);
 
   body.append(
     el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' }, [
@@ -1093,18 +1361,23 @@ function openDayDetail(d) {
     el('div', { class: 'roster-sec' }, [
       el('span', { class: 'field-lbl', text: '🔴 當班請假（' + st.duty + '，' + st.leaves.length + ' 人）' }),
       el('div', { class: 'roster-chips' }, st.leaves.length
-        ? st.leaves.map(n => el('span', { class: 'name-chip leave' + (editable && st.duty === me.shift && n === me.name ? ' is-me' : ''), text: n }))
+        ? st.leaves.map(n => el('span', { class: 'name-chip leave' + (editable && st.duty === me.shift && n === me.name ? ' is-me' : ''),
+          }, [el('span', { text: n, style: 'text-decoration:line-through' }), cv.byLeave[n] ? '｜已有代班：' + cv.byLeave[n] : '｜未找到代班']))
         : [el('span', { style: 'font-size:12px;color:var(--muted)', text: '無' })]
       )
     ]),
     el('div', { class: 'roster-sec' }, [
       el('span', { class: 'field-lbl', text: '🟠 對班加班支援（' + st.opp + '，' + st.ots.length + ' 人）' }),
       el('div', { class: 'roster-chips' }, st.ots.length
-        ? st.ots.map(n => el('span', { class: 'name-chip ot' + (editable && st.opp === me.shift && n === me.name ? ' is-me' : ''), text: n }))
+        ? st.ots.map(n => el('span', { class: 'name-chip ot' + (editable && st.opp === me.shift && n === me.name ? ' is-me' : ''),
+            text: n + '｜' + otStatusText(cv, n) }))
         : [el('span', { style: 'font-size:12px;color:var(--muted)', text: '無' })]
       )
     ])
   );
+  if (editable && st.opp === me.shift && st.ots.includes(me.name) && cv.uncovered.length) {
+    body.appendChild(el('button', { type: 'button', class: 'act-btn cover-edit', text: '修改我代替的人 ✎', onclick: () => { $('dayDlg').close(); openCoverPicker(d, false); } }));
+  }
   $('dayDlg').showModal();
 }
 
@@ -1203,12 +1476,25 @@ $('filterSeg').addEventListener('click', e => {
 });
 $('btnBackMine').addEventListener('click', () => { viewGroup = me.group; viewDN = shiftDN(me.shift); render(); });
 $('btnCloseAlert').addEventListener('click', () => { otAlertText = ''; renderOtBar(); });
-for (const id of ['idDlg', 'dayDlg', 'setDlg']) {
+$('btnCloseCover').addEventListener('click', () => $('coverDlg').close());
+$('coverDlg').addEventListener('close', () => {
+  if (coverDraft) {
+    const d = coverDraft.d; coverDraft = null;
+    render();
+    toast('未選擇代替誰，' + monthKey.slice(5) + '/' + pad2(d) + ' 加班未登記');
+    return;
+  }
+  // existing OT left pending: remember dismissal of this day only, then prompt the next pending day
+  const d = coverModalDay; coverModalDay = null;
+  if (d != null) pendingDismissed.add(monthKey + '|' + me.name + '|' + d);
+  setTimeout(() => promptMyPending(), 0);
+});
+for (const id of ['idDlg', 'dayDlg', 'setDlg', 'coverDlg']) {
   $(id).addEventListener('click', e => { if (e.target === $(id)) $(id).close(); });
 }
 
 render();
-if (isFirstVisit) openIdDialog();
+if (isFirstVisit) openIdDialog(); else promptMyPending();
 })();
 </script>
 </body>
