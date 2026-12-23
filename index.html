@@ -154,6 +154,8 @@ main{max-width:1360px;margin:0 auto;padding:16px 18px 48px;display:flex;flex-dir
   display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
 .ot-alert[hidden]{display:none}
+.law-chips{display:flex;flex-wrap:wrap;gap:6px}
+.law-note{margin-top:6px;font-size:12px;color:var(--muted)}
 
 /* Calendar Grid */
 .cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
@@ -443,6 +445,7 @@ button.tv-name{cursor:pointer;font-family:inherit;color:inherit;text-align:left}
       <div class="ot-bar-title" id="otBarTitle"></div>
       <div id="otBarBadge"></div>
     </div>
+    <div id="lawStat"></div>
     <div class="ot-pips" id="otPips"></div>
     <div class="ot-alert" id="otAlert" hidden>
       <span id="otAlertMsg"></span>
@@ -1458,15 +1461,69 @@ function validateOtSet(mk, otDays) {
   return { ok: true, total, wknd, wd, reason: '' };
 }
 
-function isPersonWorkingUtc(person, utcMs) {
-  const dt = new Date(utcMs);
-  const mk = dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1);
-  const d = dt.getUTCDate();
-  const duty = (shiftDN(person.shift) === 'day' ? 'D' : 'N') + abOfUtc(utcMs);
-  const rec = getDayRec(mk, person.group, d);
-  return duty === person.shift
-    ? !getShiftArr(rec.leave, person.shift).includes(person.name)
-    : getShiftArr(rec.ot, person.shift).includes(person.name) && !isStandby(mk, d, person);
+/* ---------- 工時與出勤上限（與後端 Code.gs 同一套算法；後端為準） ---------- */
+var LAW = { dutyH: 10, otH: 12, streak: 6, rest14: 4, weekH: 54, monthH: 54, quarterH: 138, rollH: 110 };
+
+// work(n)：第 n 天（自 1970-01-01）0 未出勤／1 當班（請假照算）／2 非當班出勤。回傳「day 加上非當班出勤」違反的第一條。
+function lawRule_(work, day) {
+  var memo = {};
+  var at = function (x) { return x === day ? 2 : x in memo ? memo[x] : (memo[x] = work(x)); };
+  var count = function (a, b, kind) { var n = 0; for (var x = a; x <= b; x++) if (at(x) === kind) n++; return n; };
+  var md = function (x) { var t = new Date(x * 864e5); return (t.getUTCMonth() + 1) + '/' + t.getUTCDate(); };
+  var span = function (a, b) { return md(a) + '～' + md(b); };
+  var a = day, b = day, x, h;
+  while (day - a < 60 && at(a - 1)) a--;
+  while (b - day < 60 && at(b + 1)) b++;
+  if (b - a + 1 > LAW.streak) return '每 7 天至少休 1 天（不得連續上班 ' + (LAW.streak + 1) + ' 天）：' + span(a, b) + ' 會連上 ' + (b - a + 1) + ' 天（請假的當班日也算）';
+  for (x = day - 13; x <= day; x++) { // 二週變形：每 2 週（滾動 14 天）至少休 4 天
+    h = count(x, x + 13, 0);
+    if (h < LAW.rest14) return '每 2 週至少休 ' + LAW.rest14 + ' 天：' + span(x, x + 13) + ' 這 14 天只休 ' + h + ' 天（請假的當班日也算出勤）';
+  }
+  x = day - (day + 3) % 7; // 週一
+  h = count(x, x + 6, 1) * LAW.dutyH + count(x, x + 6, 2) * LAW.otH;
+  if (h > LAW.weekH) return '週總工時上限 ' + LAW.weekH + ' 小時（公司規定）：' + span(x, x + 6) + ' 會達 ' + h + ' 小時';
+  var now = new Date(day * 864e5), y = now.getUTCFullYear(), m = now.getUTCMonth();
+  var over = function (from, len, limit, label) {
+    var first = Date.UTC(y, from, 1) / 864e5, last = Date.UTC(y, from + len, 1) / 864e5 - 1;
+    var ot = count(first, last, 2), hours = ot * LAW.otH; // 當班日不算加班
+    return hours > limit ? label + '加班上限 ' + limit + ' 小時：' + (new Date(first * 864e5).getUTCMonth() + 1) + (len > 1 ? '～' + (new Date(last * 864e5).getUTCMonth() + 1) : '') +
+      ' 月會達 ' + hours + ' 小時（非當班出勤 ' + ot + ' 天×' + LAW.otH + '，當班日不算加班）' : '';
+  };
+  var msg = over(m, 1, LAW.monthH, '每月') || over(m - 2, 3, LAW.quarterH, '連續 3 個月') || over(m - 1, 3, LAW.quarterH, '連續 3 個月') || over(m, 3, LAW.quarterH, '連續 3 個月');
+  if (msg) return msg;
+  for (x = day - 29; x <= day; x++) {
+    h = count(x, x + 29, 2) * LAW.otH;
+    if (h > LAW.rollH) return '連續 30 天加班上限 ' + LAW.rollH + ' 小時（公司規定）：' + span(x, x + 29) + ' 會達 ' + h + ' 小時';
+  }
+  return '';
+}
+
+const dayNo = (mk, d) => Date.parse(dateOf(mk, d)) / DAY_MS;
+// 0 未出勤／1 當班（請假照算）／2 非當班出勤（候補、待抽籤不算）
+function workFor(person) {
+  return x => {
+    const t = new Date(x * DAY_MS), mk = t.toISOString().slice(0, 7), d = t.getUTCDate();
+    if ((shiftDN(person.shift) === 'day' ? 'D' : 'N') + abOfUtc(x * DAY_MS) === person.shift) return 1;
+    const ots = getShiftArr(getDayRec(mk, person.group, d).ot, person.shift);
+    if (!ots.includes(person.name)) return 0;
+    const q = otQueue(mk, person.group, d, person.shift, ots);
+    return q.lot || q.wait.includes(person.name) ? 0 : 2;
+  };
+}
+// 本人在所選月份的工時現況（各取與本月相關的最高值）
+function lawStatus(person, mk) {
+  const work = workFor(person), { y, mo } = parseMonth(mk), first = dayNo(mk, 1), last = first + daysInMonth(mk) - 1;
+  const count = (a, b, k) => { let n = 0; for (let x = a; x <= b; x++) if (work(x) === k) n++; return n; };
+  const span = (m, len) => {
+    const a = Date.UTC(y, m, 1) / DAY_MS, b = Date.UTC(y, m + len, 1) / DAY_MS - 1, ot = count(a, b, 2);
+    return { ot, h: ot * LAW.otH };
+  };
+  const month = span(mo - 1, 1), quarter = Math.max(...[-3, -2, -1].map(i => span(mo + i, 3).h));
+  let week = 0, roll = 0;
+  for (let x = first - (first + 3) % 7; x <= last; x += 7) week = Math.max(week, count(x, x + 6, 1) * LAW.dutyH + count(x, x + 6, 2) * LAW.otH);
+  for (let x = first - 29; x <= last; x++) roll = Math.max(roll, count(x, x + 29, 2) * LAW.otH);
+  const left = Math.max(0, Math.floor(Math.min(LAW.monthH - month.h, LAW.quarterH - quarter) / LAW.otH));
+  return { month, quarter, week, roll, left, streak: maxConsecutiveStreakInMonth(mk, person) };
 }
 
 function maxConsecutiveStreakInMonth(mk, person) {
@@ -1475,7 +1532,7 @@ function maxConsecutiveStreakInMonth(mk, person) {
   const mEnd = Date.UTC(y, mo - 1, daysInMonth(mk));
   let cur = 0, best = 0, inMonth = false;
   for (let t = mStart - 16 * DAY_MS; t <= mEnd + 16 * DAY_MS; t += DAY_MS) {
-    if (isPersonWorkingUtc(person, t)) {
+    if (workFor(person)(t / DAY_MS)) {
       cur++;
       if (t >= mStart && t <= mEnd) inMonth = true;
       if (inMonth && cur > best) best = cur;
@@ -1484,16 +1541,6 @@ function maxConsecutiveStreakInMonth(mk, person) {
     }
   }
   return best;
-}
-
-function streakAtDay(mk, person, d, assumeWorking) {
-  const { y, mo } = parseMonth(mk);
-  const target = Date.UTC(y, mo - 1, d);
-  if (!assumeWorking && !isPersonWorkingUtc(person, target)) return 0;
-  let count = 1;
-  for (let i = 1; i <= 21; i++) { if (isPersonWorkingUtc(person, target - i * DAY_MS)) count++; else break; }
-  for (let i = 1; i <= 21; i++) { if (isPersonWorkingUtc(person, target + i * DAY_MS)) count++; else break; }
-  return count;
 }
 
 /* ===================== Direct-Effect Mutations (Own-Only) ===================== */
@@ -1535,10 +1582,8 @@ function toggleMyLeave(d) {
   saveState();
   otAlertText = '';
   render();
-  const streak = removing ? streakAtDay(monthKey, me, d) : 0;
   toast((removing ? '✓ 已取消 ' : '✓ 已登記 ') + monthKey.slice(5) + '/' + pad2(d) + ' 請假（直接生效）'
-    + (notes.length ? '｜' + notes.join('｜') : '')
-    + (streak >= 7 ? '｜⚠️ 注意：已連續上班 ' + streak + ' 天' : ''));
+    + (notes.length ? '｜' + notes.join('｜') : ''));
   promptMyPending();
 }
 
@@ -1558,10 +1603,8 @@ function addOtRecord(d, value) {
 }
 
 function otAddedToast(d, check, extra) {
-  const streak = streakAtDay(monthKey, me, d);
   const dayTag = isWeekend(monthKey, d) ? '週末' : '平日';
-  toast('✓ 已登記 ' + monthKey.slice(5) + '/' + pad2(d) + ' ' + dayTag + '加班｜' + extra + '（本月 ' + check.total + '/7 天）'
-    + (streak >= 7 ? '｜⚠️ 注意：已連續上班 ' + streak + ' 天' : ''));
+  toast('✓ 已登記 ' + monthKey.slice(5) + '/' + pad2(d) + ' ' + dayTag + '加班｜' + extra + '（本月 ' + check.total + '/7 天）');
 }
 
 function toggleMyOt(d) {
@@ -1581,18 +1624,21 @@ function toggleMyOt(d) {
     return st.wait.includes(me.name) ? '｜名額已滿，列為候補' : st.lot ? '｜超過上限，待抽籤' : '';
   };
   const check = validateOtSet(monthKey, nextDays);
+  // 超額待抽籤的日子不算進 7 天與週末規則
+  const counted = isAdding ? validateOtSet(monthKey, nextDays.filter(x => x === d || workFor(me)(dayNo(monthKey, x)) === 2)) : check;
+  const why = !counted.ok ? counted.reason : isAdding ? lawRule_(workFor(me), dayNo(monthKey, d)) : '';
   // Allow removal if current stored state was somehow already invalid (never trap user)
-  if (!check.ok && (isAdding || curValid)) {
-    otAlertText = check.reason;
+  if (why && (isAdding || curValid)) {
+    otAlertText = (acting ? me.name + '：' : '') + why;
     renderOtBar();
-    toast('⚠️ ' + check.reason);
+    toast('⚠️ ' + otAlertText);
     return;
   }
   if (isAdding) {
     const c = dayCovers(monthKey, me.group, viewDN, d);
     if (c.uncovered.length >= 2) { // rule 7: nothing recorded until a cover is chosen
       coverDraft = { d };
-      openCoverPicker(d, true, streakAtDay(monthKey, me, d, true));
+      openCoverPicker(d, true);
     } else if (c.uncovered.length === 1) {
       addOtRecord(d, c.uncovered[0]);
       otAddedToast(d, check, '你代替 ' + c.uncovered[0] + ' 加班' + queued());
@@ -1623,7 +1669,7 @@ function toggleMyOt(d) {
   promptMyPending();
 }
 
-function openCoverPicker(d, isNew, streak) {
+function openCoverPicker(d, isNew) {
   if (!canEditCurrentView() || blocked(monthKey, d)) return;
   const c = dayCovers(monthKey, me.group, viewDN, d);
   if (!isNew && (c.st.opp !== me.shift || !c.st.ots.includes(me.name))) return;
@@ -1635,14 +1681,12 @@ function openCoverPicker(d, isNew, streak) {
     if (isNew) { coverDraft = null; addOtRecord(d, target); }
     else { setCover(monthKey, me.group, d, me.shift, me.name, target); saveState(); render(); }
     $('coverDlg').close();
-    toast('✓ ' + (isNew ? '已登記加班：' : '已設定：') + me.name + ' 代 ' + target
-      + (streak >= 7 ? '｜⚠️ 已連續上班 ' + streak + ' 天' : ''));
+    toast('✓ ' + (isNew ? '已登記加班：' : '已設定：') + me.name + ' 代 ' + target);
     promptMyPending(d);
   };
   body.appendChild(el('div', { class: 'cover-sub', text: isNew
     ? '當天有請假同事尚未找到代班，請選擇你代替誰；未選擇就關閉，這天加班不會登記。'
     : '請選擇你在這天代替的請假同事（' + c.st.duty + '）。' }));
-  if (streak >= 7) body.appendChild(el('div', { class: 'ot-alert' }, [el('span', { text: '⚠️ 注意：已連續上班 ' + streak + ' 天' })]));
   const opts = el('div', { class: 'roster-sec' });
   c.st.leaves.forEach(l => {
     const by = c.byLeave[l];
@@ -1670,7 +1714,7 @@ function promptMyPending(skipDay) {
     if (d === skipDay || blocked(monthKey, d)) continue;
     const c = dayCovers(monthKey, me.group, shiftDN(me.shift), d);
     if (c.st.opp === me.shift && c.status[me.name] === 'pending' && !pendingDismissed.has(monthKey + '|' + me.name + '|' + d)) {
-      openCoverPicker(d, false, 0);
+      openCoverPicker(d, false);
       $('coverDlgBody').prepend(el('div', { class: 'ot-alert' }, [el('span', { text: '⚠️ 你這天的加班尚未指定代班對象，請選擇代替誰。' })]));
       return d;
     }
@@ -1873,6 +1917,17 @@ function renderOtBar() {
   else if (check.total === 6 && check.wknd < 2) { statusClass = 'warn'; statusText = '🟡 符合規則（6/7）｜若加第 7 天須再勾選 1 天週末'; }
   else if (check.total === 6) { statusClass = 'ok'; statusText = '🟢 符合規則（6/7）｜已達 ≥2 週末，第 7 天平日／週末皆可'; }
   else if (check.total === 5 && check.wknd === 0) { statusClass = 'warn'; statusText = '🟡 再加第 6 天須勾選週末（週六／日）'; }
+
+  const law = lawStatus(me, monthKey);
+  if (check.ok && !law.left) { statusClass = 'warn'; statusText = '🟡 加班時數額度已滿，本月無法再加班'; }
+  const chip = (label, v, max, unit) => el('span', { class: 'pill ' + (v > max ? 'err' : v === max ? 'warn' : 'neutral'), text: label + ' ' + v + '/' + max + unit });
+  $('lawStat').replaceChildren(
+    el('div', { class: 'law-chips' }, [
+      chip('本月加班', law.month.h, LAW.monthH, 'h'), chip('3 個月', law.quarter, LAW.quarterH, 'h'), chip('最高週工時', law.week, LAW.weekH, 'h'),
+      chip('30 天加班', law.roll, LAW.rollH, 'h'), chip('最長連上', law.streak, LAW.streak, ' 天')
+    ]),
+    el('div', { class: 'law-note', text: '本月加班 ' + law.month.h + 'h＝非當班出勤 ' + law.month.ot + ' 天×' + LAW.otH + 'h（當班日不算加班；待抽籤、候補未計）｜依月／3 個月時數最多再加 ' + law.left + ' 天（各日另受週工時、每 7 天與每 2 週休假限制）' })
+  );
 
   $('otBarBadge').innerHTML = '';
   $('otBarBadge').appendChild(el('span', { class: 'pill ' + statusClass, text: statusText }));
@@ -2134,6 +2189,7 @@ function drawSection(st, iso) {
     const show = n => !isMember() || (dr && dr.lottery) || n === me.name;
     kids.push(...[...st.ots].sort((a, b) => rank(a) - rank(b)).filter(show).map(n => line(name(n), tag(dr && dr.lottery ? '中籤' : '正取', 'ok'))));
     kids.push(...st.wait.filter(show).map(n => line(name(n), tag('候補 ' + (st.wait.indexOf(n) + 1), 'warn'))));
+    kids.push(...st.wait.filter(n => show(n) && dr && dr.skip && dr.skip[n]).map(n => el('div', { class: 'hint', text: n + ' 未遞補：' + dr.skip[n] })));
     if (dr && dr.seed) kids.push(el('div', { class: 'hint', text: '抽籤種子（稽核用）：' + dr.seed }));
   }
   return el('div', { id: 'drawSec' }, kids);
